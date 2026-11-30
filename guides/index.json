@@ -1,0 +1,341 @@
+{
+ "updated": "2026-11-26",
+ "guides": [
+  {
+   "slug": "first-14-days",
+   "cats": [
+    "relocation",
+    "admin"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Your first 14 days in Japan: address registration and health insurance",
+    "ja": "来日して最初の14日間：住所の届出と健康保険",
+    "zh": "来日后的前14天：住址登记与健康保险",
+    "zh-Hant": "來日後的前14天：住址登記與健康保險"
+   },
+   "intro": {
+    "en": "The first procedures after you move in have a 14-day deadline. Do them early — most other things depend on them.",
+    "ja": "住み始めてから最初に行う手続きには、14日以内という期限があります。ほかの多くの手続きの前提になるので、早めに済ませましょう。",
+    "zh": "入住后最先要办的手续有14天的期限。很多其他手续都以此为前提，请尽早办理。",
+    "zh-Hant": "入住後最先要辦的手續有14天的期限。很多其他手續都以此為前提，請儘早辦理。"
+   },
+   "paths": {
+    "en": "/guides/first-14-days/",
+    "zh": "/zh-cn/guides/first-14-days/",
+    "zh-Hant": "/zh-tw/guides/first-14-days/",
+    "ja": "/ja/guides/first-14-days/"
+   },
+   "sources": [
+    "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/zairyu/english/move-in_move-out.html",
+    "https://www.moj.go.jp/isa/content/001450969.pdf",
+    "https://www.city.toshima.lg.jp/info/en/insurance.html",
+    "https://www.soumu.go.jp/kojinbango_card/kojin_tsutisho.html",
+    "https://www.digital.go.jp/policies/posts/moving_onestop_service"
+   ]
+  },
+  {
+   "slug": "bank-account",
+   "cats": [
+    "relocation",
+    "admin"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Opening a bank account in Japan",
+    "ja": "日本で銀行口座を開く",
+    "zh": "在日本开设银行账户",
+    "zh-Hant": "在日本開設銀行賬戶"
+   },
+   "intro": {
+    "en": "Being refused by a bank in your first months is common. It's usually about how long you've lived here, nothing personal.",
+    "ja": "来日して最初の数か月に銀行で断られるのはよくあることです。理由はたいてい、あなた自身ではなく日本に住んでいる期間です。",
+    "zh": "刚来日本的几个月里被银行拒绝很常见。原因通常不是您本人，而是您在日本居住的时间。",
+    "zh-Hant": "剛來日本的幾個月裡被銀行拒絕很常見。原因通常不是您本人，而是您在日本居住的時間。"
+   },
+   "paths": {
+    "en": "/guides/bank-account/",
+    "zh": "/zh-cn/guides/bank-account/",
+    "zh-Hant": "/zh-tw/guides/bank-account/",
+    "ja": "/ja/guides/bank-account/"
+   },
+   "sources": [
+    "https://www.jp-bank.japanpost.jp/app/tetsuzuki/app_tz_en-flow.html",
+    "https://www.jp-bank.japanpost.jp/app/tetsuzuki/app_tz_en.html",
+    "https://www.jp-bank.japanpost.jp/app/tetsuzuki/pdf/app_tz_en-caution-reasons.pdf",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "health-insurance-tax-pension",
+   "cats": [
+    "admin"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Health insurance, pension and tax: the basics",
+    "ja": "健康保険・年金・税金の基本",
+    "zh": "健康保险、养老金与税金的基础",
+    "zh-Hant": "健康保險、養老金與稅金的基礎"
+   },
+   "intro": {
+    "en": "Most residents enroll in public health insurance and the public pension system and pay income tax and resident tax. Here is how it usually works.",
+    "ja": "日本に住む人の多くは、公的な健康保険と年金に加入します。一般的な仕組みを説明します。",
+    "zh": "在日本居住的人大多要加入公共健康保险和养老金制度。以下是一般的运作方式。",
+    "zh-Hant": "在日本居住的人大多要加入公共健康保險和養老金制度。以下是一般的運作方式。"
+   },
+   "paths": {
+    "en": "/guides/health-insurance-tax-pension/",
+    "zh": "/zh-cn/guides/health-insurance-tax-pension/",
+    "zh-Hant": "/zh-tw/guides/health-insurance-tax-pension/",
+    "ja": "/ja/guides/health-insurance-tax-pension/"
+   },
+   "sources": [
+    "https://www.digital.go.jp/policies/mynumber/insurance-card",
+    "https://www.digital.go.jp/policies/mynumber/insurance-card/optional-insured-status",
+    "https://www.city.toshima.lg.jp/info/en/insurance.html",
+    "https://www.nta.go.jp/english/taxes/individual/index.htm",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "medical-care",
+   "cats": [
+    "medical"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Getting medical care in Tokyo: what to bring and who to call",
+    "ja": "東京で医療を受ける：持ち物と電話番号",
+    "zh": "在东京就医：携带物品与咨询电话",
+    "zh-Hant": "在東京就醫：攜帶物品與諮詢電話"
+   },
+   "intro": {
+    "en": "Save these numbers and steps now, before you need them.",
+    "ja": "必要になる前に、この番号と手順を保存しておきましょう。",
+    "zh": "请在需要之前，先保存这些电话号码和步骤。",
+    "zh-Hant": "請在需要之前，先儲存這些電話號碼和步驟。"
+   },
+   "paths": {
+    "en": "/guides/medical-care/",
+    "zh": "/zh-cn/guides/medical-care/",
+    "zh-Hant": "/zh-tw/guides/medical-care/",
+    "ja": "/ja/guides/medical-care/"
+   },
+   "sources": [
+    "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info_eng/himawari",
+    "https://www.tfd.metro.tokyo.lg.jp/eng/ts/sa/info_center.html",
+    "https://www.tfd.metro.tokyo.lg.jp/ts/ems_e/page03.html",
+    "https://www.digital.go.jp/policies/mynumber/insurance-card",
+    "https://www.mhlw.go.jp/file/06-Seisakujouhou-10800000-Iseikyoku/0000056828.pdf"
+   ]
+  },
+  {
+   "slug": "phone-internet",
+   "cats": [
+    "relocation",
+    "admin"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Getting a mobile number and internet in Japan",
+    "ja": "携帯電話とインターネットの契約",
+    "zh": "在日本办理手机和网络",
+    "zh-Hant": "在日本辦理手機和網路"
+   },
+   "intro": {
+    "en": "What you usually need for a contract, and what to check before you sign.",
+    "ja": "契約に一般的に必要なものと、契約前に確認したいことです。",
+    "zh": "签约一般需要的材料，以及签约前需要确认的事项。",
+    "zh-Hant": "簽約一般需要的材料，以及簽約前需要確認的事項。"
+   },
+   "paths": {
+    "en": "/guides/phone-internet/",
+    "zh": "/zh-cn/guides/phone-internet/",
+    "zh-Hant": "/zh-tw/guides/phone-internet/",
+    "ja": "/ja/guides/phone-internet/"
+   },
+   "sources": [
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "renting-a-home",
+   "cats": [
+    "housing"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Renting a home in Japan: the basics",
+    "ja": "日本で住まいを借りるときの基本",
+    "zh": "在日本租房的基础知识",
+    "zh-Hant": "在日本租房的基礎知識"
+   },
+   "intro": {
+    "en": "Most rentals in Japan follow the same flow. Here is what to prepare and check before you sign.",
+    "ja": "日本の賃貸は、たいてい同じ流れで進みます。契約前に準備・確認したいことです。",
+    "zh": "日本的租房大多按相同流程进行。以下是签约前需要准备和确认的事项。",
+    "zh-Hant": "日本的租房大多按相同流程進行。以下是簽約前需要準備和確認的事項。"
+   },
+   "paths": {
+    "en": "/guides/renting-a-home/",
+    "zh": "/zh-cn/guides/renting-a-home/",
+    "zh-Hant": "/zh-tw/guides/renting-a-home/",
+    "ja": "/ja/guides/renting-a-home/"
+   },
+   "sources": [
+    "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000017.html",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "visa-work",
+   "cats": [
+    "legal"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Work and your status of residence: key checks",
+    "ja": "仕事と在留資格：確認しておきたいこと",
+    "zh": "工作与在留资格：需要确认的要点",
+    "zh-Hant": "工作與在留資格：需要確認的要點"
+   },
+   "intro": {
+    "en": "What work you may do is defined by your status of residence. These are the basic checks — for your own case, ask a specialist.",
+    "ja": "働ける範囲は在留資格で決まります。基本の確認事項です。ご自身の状況は専門家に相談してください。",
+    "zh": "可从事的工作范围由在留资格决定。以下为基本确认事项，具体情况请咨询专业人士。",
+    "zh-Hant": "可從事的工作範圍由在留資格決定。以下為基本確認事項，具體情況請諮詢專業人士。"
+   },
+   "paths": {
+    "en": "/guides/visa-work/",
+    "zh": "/zh-cn/guides/visa-work/",
+    "zh-Hant": "/zh-tw/guides/visa-work/",
+    "ja": "/ja/guides/visa-work/"
+   },
+   "sources": [
+    "https://www.moj.go.jp/isa/applications/procedures/16-3.html",
+    "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00014.html",
+    "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00015.html",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "school-childcare",
+   "cats": [
+    "family"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "School and childcare for children in Japan",
+    "ja": "子どもの学校と保育",
+    "zh": "子女在日本的学校与保育",
+    "zh-Hant": "子女在日本的學校與保育"
+   },
+   "intro": {
+    "en": "Apply for public schools and nurseries through the city office where you live.",
+    "ja": "公立の学校と保育園は、住んでいる市区町村が窓口です。",
+    "zh": "公立学校和保育园由您居住的市区町村负责办理。",
+    "zh-Hant": "公立學校和保育園由您居住的市區町村負責辦理。"
+   },
+   "paths": {
+    "en": "/guides/school-childcare/",
+    "zh": "/zh-cn/guides/school-childcare/",
+    "zh-Hant": "/zh-tw/guides/school-childcare/",
+    "ja": "/ja/guides/school-childcare/"
+   },
+   "sources": [
+    "https://www.kyoiku.metro.tokyo.lg.jp/ja/school/japanese/learning_japanese/school_attendance_for_foreign_people",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "driving-license",
+   "cats": [
+    "relocation"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Driving in Japan: international permits and converting your licence (2025 rules)",
+    "ja": "日本で運転する：国際運転免許証と外国免許の切替（2025年からの新ルール）",
+    "zh": "在日本驾车：国际驾照与外国驾照转换（2025年新规）",
+    "zh-Hant": "在日本駕車：國際駕照與外國駕照轉換（2025年新規）"
+   },
+   "intro": {
+    "en": "The rules for converting a foreign licence became stricter on 1 October 2025. Check these points before you drive.",
+    "ja": "外国の免許を日本の免許に切り替えるルールは、2025年10月1日から厳しくなりました。運転する前に確認しましょう。",
+    "zh": "自2025年10月1日起，外国驾照转换为日本驾照的规定更加严格。驾车前请确认以下要点。",
+    "zh-Hant": "自2025年10月1日起，外國駕照轉換為日本駕照的規定更加嚴格。駕車前請確認以下要點。"
+   },
+   "paths": {
+    "en": "/guides/driving-license/",
+    "zh": "/zh-cn/guides/driving-license/",
+    "zh-Hant": "/zh-tw/guides/driving-license/",
+    "ja": "/ja/guides/driving-license/"
+   },
+   "sources": [
+    "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html",
+    "https://www.pref.hiroshima.lg.jp/site/police/license.html",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "daily-life",
+   "cats": [
+    "language"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Everyday life in Japan: rules worth knowing first",
+    "ja": "日本の日常生活：最初に知っておきたいルール",
+    "zh": "日本日常生活：先要了解的规则",
+    "zh-Hant": "日本日常生活：先要了解的規則"
+   },
+   "intro": {
+    "en": "Small rules that make daily life easier, including new bicycle rules from April 2026.",
+    "ja": "日々の暮らしを楽にする小さなルールです。2026年4月からの自転車の新しいルールも含みます。",
+    "zh": "让日常生活更顺利的小规则，包括2026年4月起的自行车新规。",
+    "zh-Hant": "讓日常生活更順利的小規則，包括2026年4月起的腳踏車新規。"
+   },
+   "paths": {
+    "en": "/guides/daily-life/",
+    "zh": "/zh-cn/guides/daily-life/",
+    "zh-Hant": "/zh-tw/guides/daily-life/",
+    "ja": "/ja/guides/daily-life/"
+   },
+   "sources": [
+    "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html",
+    "https://www.city.shinjuku.lg.jp/seikatsu/kotsu01_000001_00021.html",
+    "https://www.city.setagaya.lg.jp/01420/4485.html",
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  },
+  {
+   "slug": "getting-started",
+   "cats": [
+    "other"
+   ],
+   "checked": "2026-11-26",
+   "title": {
+    "en": "Starting life in Japan: where to begin",
+    "ja": "日本での生活の始め方：まずやること",
+    "zh": "在日本开始生活：从哪里着手",
+    "zh-Hant": "在日本開始生活：從哪裡著手"
+   },
+   "intro": {
+    "en": "Whatever your situation, the first steps are mostly the same.",
+    "ja": "どんな状況でも、最初の手順はだいたい同じです。",
+    "zh": "无论您处于什么情况，最初的步骤大体相同。",
+    "zh-Hant": "無論您處於什麼情況，最初的步驟大體相同。"
+   },
+   "paths": {
+    "en": "/guides/getting-started/",
+    "zh": "/zh-cn/guides/getting-started/",
+    "zh-Hant": "/zh-tw/guides/getting-started/",
+    "ja": "/ja/guides/getting-started/"
+   },
+   "sources": [
+    "https://www.moj.go.jp/isa/support/portal/guidebook_all.html"
+   ]
+  }
+ ]
+}

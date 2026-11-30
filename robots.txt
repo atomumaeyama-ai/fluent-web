@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ja/
+Disallow: /assets/img/index.html
+
+Sitemap: https://fluent.co.jp/sitemap.xml

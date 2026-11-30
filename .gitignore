@@ -1,0 +1,8 @@
+# 2026-11-27 機密情報・作業用ファイルを保存しない
+.env
+.env.*
+*.dev.vars
+*.pem
+*.key
+.DS_Store
+node_modules/
