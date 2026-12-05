@@ -1,28 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <!-- 2026-11-17：英語・簡体字・繁体字のトップとプライバシーポリシー。/lp/・/ja/ は紹介で渡すページのため載せない（2026-11-23：各ページは noindex。/lp/ は共有の見え方（OGP）を読めるよう robots.txt では止めない） -->
+<!-- 2026-12-05：日本語・韓国語のトップページを追加し、トップ5言語の alternate を5言語に更新。旧 /ja/（紹介ページ）は /ja/referral/ へ移し、従来どおり sitemap には載せない -->
   <url>
     <loc>https://fluent.co.jp/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fluent.co.jp/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/"/>
   </url>
   <url>
     <loc>https://fluent.co.jp/zh-cn/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fluent.co.jp/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/"/>
   </url>
   <url>
     <loc>https://fluent.co.jp/zh-tw/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fluent.co.jp/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ja/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fluent.co.jp/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fluent.co.jp/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/"/>
   </url>
   <url>
