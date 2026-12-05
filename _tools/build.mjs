@@ -1,4 +1,4 @@
-// FLUENT 公式サイト：文言（content.mjs・privacy.mjs）から、英語・簡体字・繁体字のページを作る。
+// FLUENT 公式サイト：文言（content.mjs・privacy.mjs・ko-dict.mjs）から、英語・簡体字・繁体字・日本語・韓国語のページを作る。
 //   node _tools/build.mjs
 // - index.html（英語）が元。翻訳表（T）とサービスの詳細を content.mjs の内容に更新し、
 //   zh-cn/・zh-tw/ は、その元から言語の文を書き込んで作る（中身が言語ごとにずれないように）。
@@ -7,6 +7,7 @@
 import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { fileURLToPath } from 'url';
 import { TEXT, REMOVE, SVC_DETAIL, PAGES, CONCIERGE, JA_PHRASED, EN_EISEI_20261118 } from './content.mjs';
 import { PRIVACY, UPDATED } from './privacy.mjs';
+import { KO_T } from './ko-dict.mjs';
 import { GUIDES, GUIDE_UI, GUIDES_UPDATED } from './guides.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://fluent.co.jp/';
@@ -24,12 +25,17 @@ for (let k = j; k < master.length; k++) { const c = master[k];
   if (c === '"' || c === "'") { q = c; continue; }
   if (c === '{') d++; else if (c === '}' && --d === 0) { end = k + 1; break; } }
 const T = vm.runInNewContext('(' + master.slice(j, end) + ')');
-const LANGS = ['en', 'ja', 'zh', 'zh-Hant'];
-const PRIV_PATH = { en: '/privacy/', ja: '/privacy/', zh: '/zh-cn/privacy/', 'zh-Hant': '/zh-tw/privacy/' };
+const LANGS = ['en', 'ja', 'zh', 'zh-Hant', 'ko'];
+const PRIV_PATH = { en: '/privacy/', ja: '/privacy/', zh: '/zh-cn/privacy/', 'zh-Hant': '/zh-tw/privacy/', ko: '/ko/privacy/' };
+// 韓国語の翻訳表は ko-dict.mjs が元（content.mjs の TEXT には韓国語を置かない）
+if (!T.ko) T.ko = JSON.parse(JSON.stringify(KO_T));
 for (const [k, v] of Object.entries(TEXT)) for (const l of LANGS) {
+  if (l === 'ko') continue;
   if (v[l] == null) throw new Error(`文言 ${k} の ${l} がありません`);
   T[l][k] = String(v[l]).replace('{privacy}', PRIV_PATH[l]);
 }
+// 韓国語の {privacy} だけは ko-dict 側の値に場所を差し替える
+for (const [k, v] of Object.entries(T.ko)) if (typeof v === 'string' && v.includes('{privacy}')) T.ko[k] = v.replace('{privacy}', PRIV_PATH.ko);
 for (const k of REMOVE) for (const l of LANGS) delete T[l][k];
 for (const [k, v] of Object.entries(JA_PHRASED)) T.ja[k] = v;
 for (const [k, v] of Object.entries(EN_EISEI_20261118)) { if (!(k in T.en)) throw new Error('英語の修正の対象がない：' + k); T.en[k] = v; }
@@ -45,7 +51,7 @@ function headFor(p) {
   const url = SITE + p.dir;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': SITE + '#organization', name: 'FLUENT', url: SITE, logo: SITE + 'assets/img/img01.png', email: 'hello@fluent.co.jp',
-      description: PAGES.en.desc, areaServed: { '@type': 'City', name: 'Tokyo' }, knowsLanguage: ['en', 'zh-Hans', 'zh-Hant', 'ja'],
+      description: PAGES.en.desc, areaServed: { '@type': 'City', name: 'Tokyo' }, knowsLanguage: ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko'],
       parentOrganization: { '@type': 'Organization', name: 'LEVEL U Inc.', alternateName: '株式会社LEVEL U',
         address: { '@type': 'PostalAddress', streetAddress: '8F Tri-Seven Roppongi, 7-7-7 Roppongi', addressLocality: 'Minato-ku', addressRegion: 'Tokyo', postalCode: '106-0032', addressCountry: 'JP' } } },
     { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'FLUENT', inLanguage: p.htmlLang, publisher: { '@id': SITE + '#organization' } },
@@ -93,8 +99,11 @@ function render(p) {
   if (miss.length) throw new Error(`${p.dir || 'en'}：文がないキー ${[...new Set(miss)].join(', ')}`);
   h = h.replace(/var lang = "[^"]*";/, `var lang = "${p.dictLang}";`);
   // 言語ボタン：今のページの言語を選択中に
-  const btnLang = { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant' }[p.dictLang];
+  const btnLang = { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja', ko: 'ko' }[p.dictLang];
   h = h.replace(/<button type="button" data-lang="([^"]+)" data-href="([^"]+)"( class="active")?>/g, (m, l, href) => `<button type="button" data-lang="${l}" data-href="${href}"${l === btnLang ? ' class="active"' : ''}>`);
+  // 不動産希望フォームへのリンク文（2026-12-04 に各言語版へ手で入れた文を、組み立て直しても消えないようにする）
+  const PROP_LINK = { en: 'Looking to rent or buy a home? Tell us your property preferences →', zh: '想租房或买房？告诉我们您的房产偏好 →', 'zh-Hant': '想租房或買房？告訴我們您的房產偏好 →', ja: '住まいを借りたい・買いたい方へ。ご希望の条件をお聞かせください →', ko: '임대나 매입을 찾고 계신가요? 원하시는 주거 조건을 알려 주세요 →' };
+  h = h.replace(/<a href="\/property-form\/">[^<]*<\/a>/, () => `<a href="/property-form/">${PROP_LINK[p.dictLang]}</a>`);
   // プライバシーポリシーの場所
   h = h.replace(/<a href="[^"]*" data-privacy-link/g, `<a href="${p.privacy}" data-privacy-link`);
   // AI Concierge：公開済みなら、最初から外部の入口をリンク先にする（スクリプトが動かない環境でも正しく）
@@ -140,7 +149,7 @@ h2{font-family:var(--font-display);font-weight:400;font-size:1.3rem;margin:2.4re
 p{color:var(--ink-soft);margin:0}.upd{font-size:.82rem;color:var(--ink-soft)}
 .langs a{margin-left:.8rem;font-size:.85rem}
 </style></head><body><main>
-<div class="top"><a href="/${p.dir}"><img src="/assets/img/img02.png" alt="FLUENT"></a><span class="langs">${Object.values(PAGES).map(x => `<a href="/${x.dir}privacy/"${x === p ? ' aria-current="page"' : ''}>${{ en: 'EN', zh: '简体', 'zh-Hant': '繁體' }[x.dictLang]}</a>`).join('')}</span></div>
+<div class="top"><a href="/${p.dir}"><img src="/assets/img/img02.png" alt="FLUENT"></a><span class="langs">${Object.values(PAGES).map(x => `<a href="/${x.dir}privacy/"${x === p ? ' aria-current="page"' : ''}>${{ en: 'EN', zh: '简体', 'zh-Hant': '繁體', ja: '日本語', ko: '한국어' }[x.dictLang]}</a>`).join('')}</span></div>
 <h1>${text(t(PRIVACY.title))}</h1>
 <p class="upd">${text(t(PRIVACY.updated))}: ${UPDATED}</p>
 ${body}
@@ -156,10 +165,12 @@ const GLANG = [
   { l: 'en', dir: '', htmlLang: 'en', index: true, label: 'EN' },
   { l: 'zh', dir: 'zh-cn/', htmlLang: 'zh-Hans', index: true, label: '简体' },
   { l: 'zh-Hant', dir: 'zh-tw/', htmlLang: 'zh-Hant', index: true, label: '繁體' },
-  { l: 'ja', dir: 'ja/', htmlLang: 'ja', index: false, label: '日本語' }
+  { l: 'ja', dir: 'ja/', htmlLang: 'ja', index: false, label: '日本語' },
+  { l: 'ko', dir: 'ko/', htmlLang: 'ko', index: true, label: '한국어' }
 ];
 // アンケート（アプリ）の言語コード：ガイドの言語のまま開く
-const APPLANG = { en: 'en', zh: 'hans', 'zh-Hant': 'hant', ja: 'ja' };
+// 韓国語のアンケートはまだ無いため、韓国語ガイドのCTAは英語アンケート（en）に送る（コンシェルジュの ko と同じ扱い）
+const APPLANG = { en: 'en', zh: 'hans', 'zh-Hant': 'hant', ja: 'ja', ko: 'en' };
 const GSTYLE = "<style>\n:root{--paper:#EAE5DB;--ink:#211E19;--ink-soft:#5A544B;--line:rgba(33,30,25,0.14);--accent-deep:#463829;--charcoal:#211E19;\n--font-display:\"Hoefler Text\",\"Didot\",\"Bodoni 72\",\"Hiragino Mincho ProN\",\"Yu Mincho\",\"Songti SC\",\"Source Han Serif SC\",Georgia,serif;\n--font-body:\"Helvetica Neue\",\"Hiragino Kaku Gothic ProN\",\"PingFang SC\",\"Yu Gothic\",system-ui,-apple-system,sans-serif}\n@media(prefers-color-scheme:dark){:root{--paper:#15140F;--ink:#E9E3D6;--ink-soft:#B9B1A3;--line:rgba(233,227,214,0.16);--accent-deep:#D9C9AE;--charcoal:#E9E3D6}}\n*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.8}\nmain{max-width:720px;margin:0 auto;padding:clamp(2rem,6vw,5rem) 1.5rem 4rem}\n.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2.2rem;flex-wrap:wrap}\n.top img{height:20px;width:auto}.langs a{margin-left:.8rem;font-size:.85rem}\na{color:var(--accent-deep)}nav.crumb{font-size:.82rem;color:var(--ink-soft);margin-bottom:1.6rem}nav.crumb a{color:var(--ink-soft)}\nh1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.25;margin:0 0 .8rem}\nh2{font-family:var(--font-display);font-weight:400;font-size:1.25rem;margin:2.4rem 0 .7rem;padding-top:1.4rem;border-top:1px solid var(--line)}\np,li{color:var(--ink-soft)}.lead{font-size:1.05rem;color:var(--ink)}\nol.steps{padding-left:1.3rem}ol.steps li{margin:.7rem 0;color:var(--ink)}\nul.src{padding-left:1.1rem;font-size:.9rem}ul.src li{margin:.35rem 0}\n.cta{margin:2.6rem 0;padding:1.6rem;border:1px solid var(--line)}\n.cta h2{border:0;padding:0;margin:0 0 .5rem}\n.btn{display:inline-block;margin-top:.9rem;padding:.8rem 1.4rem;background:var(--charcoal);color:var(--paper);text-decoration:none;font-size:.95rem;letter-spacing:.02em}\n.note{font-size:.8rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}\nul.list{list-style:none;padding:0}ul.list li{padding:1.1rem 0;border-top:1px solid var(--line)}ul.list a{font-family:var(--font-display);font-size:1.15rem;text-decoration:none}\nul.list p{margin:.3rem 0 0;font-size:.92rem}\n</style>";
 const gPath = (x, slug) => '/' + x.dir + 'guides/' + (slug ? slug + '/' : '');
 function gHead(x, { title, desc, url, ld, slug }) {
@@ -240,9 +251,9 @@ for (const x of GLANG) {
   for (const g of GUIDES) wr(x.dir + 'guides/' + g.slug + '/index.html', guidePage(g, x));
 }
 // 週次の点検（AI）が読む一覧。公式情報のURLと確かめた日を含む
-const L4 = o => ({ en: o.en, ja: o.ja, zh: o.zh, 'zh-Hant': o['zh-Hant'] });
+const L4 = o => ({ en: o.en, ja: o.ja, zh: o.zh, 'zh-Hant': o['zh-Hant'], ko: o.ko });
 wr('guides/index.json', JSON.stringify({ updated: GUIDES_UPDATED, guides: GUIDES.map(g => ({ slug: g.slug, cats: g.cats, checked: g.checked, title: L4(g.title), intro: L4(g.intro),
-  paths: { en: gPath(GLANG[0], g.slug), zh: gPath(GLANG[1], g.slug), 'zh-Hant': gPath(GLANG[2], g.slug), ja: gPath(GLANG[3], g.slug) }, sources: g.sources.map(s => s.url) })) }, null, 1) + '\n');
+  paths: { en: gPath(GLANG[0], g.slug), zh: gPath(GLANG[1], g.slug), 'zh-Hant': gPath(GLANG[2], g.slug), ja: gPath(GLANG[3], g.slug), ko: gPath(GLANG[4], g.slug) }, sources: g.sources.map(s => s.url) })) }, null, 1) + '\n');
 
 // ---- 4. 検索エンジン向け（公開と同時に検索に載せる方針・2026-11-17） ----
 const today = new Date().toISOString().slice(0, 10);
@@ -258,7 +269,7 @@ ${Object.values(PAGES).map(x => `    <xhtml:link rel="alternate" hreflang="${x.h
 }
 wr('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<!-- 2026-11-17：英語・簡体字・繁体字のトップとプライバシーポリシー。/lp/・/ja/ は紹介で渡すページのため載せない（2026-11-23：各ページは noindex。/lp/ は共有の見え方（OGP）を読めるよう robots.txt では止めない） -->
+<!-- 2026-12-05：英語・簡体字・繁体字・日本語・韓国語のトップ・プライバシーポリシー・生活ガイドを載せる。/lp/ は載せない。/ja/referral/（紹介ページ）も載せない -->
 ${urlset.join('\n')}
 </urlset>
 `);
