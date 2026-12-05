@@ -58,6 +58,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/privacy/"/>
   </url>
   <url>
@@ -66,6 +67,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/privacy/"/>
   </url>
   <url>
@@ -74,6 +76,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/privacy/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/privacy/"/>
   </url>
   <url>
@@ -82,6 +94,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/"/>
   </url>
   <url>
@@ -90,6 +103,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/"/>
   </url>
   <url>
@@ -98,6 +112,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/"/>
   </url>
   <url>
@@ -106,6 +130,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/first-14-days/"/>
   </url>
   <url>
@@ -114,6 +139,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/first-14-days/"/>
   </url>
   <url>
@@ -122,6 +148,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/first-14-days/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/first-14-days/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/first-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/first-14-days/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/first-14-days/"/>
   </url>
   <url>
@@ -130,6 +166,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/bank-account/"/>
   </url>
   <url>
@@ -138,6 +175,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/bank-account/"/>
   </url>
   <url>
@@ -146,6 +184,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/bank-account/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/bank-account/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/bank-account/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/bank-account/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/bank-account/"/>
   </url>
   <url>
@@ -154,6 +202,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
   </url>
   <url>
@@ -162,6 +211,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
   </url>
   <url>
@@ -170,6 +220,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/health-insurance-tax-pension/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/health-insurance-tax-pension/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/health-insurance-tax-pension/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/health-insurance-tax-pension/"/>
   </url>
   <url>
@@ -178,6 +238,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/medical-care/"/>
   </url>
   <url>
@@ -186,6 +247,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/medical-care/"/>
   </url>
   <url>
@@ -194,6 +256,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/medical-care/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/medical-care/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/medical-care/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/medical-care/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/medical-care/"/>
   </url>
   <url>
@@ -202,6 +274,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/phone-internet/"/>
   </url>
   <url>
@@ -210,6 +283,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/phone-internet/"/>
   </url>
   <url>
@@ -218,6 +292,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/phone-internet/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/phone-internet/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/phone-internet/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/phone-internet/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/phone-internet/"/>
   </url>
   <url>
@@ -226,6 +310,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/renting-a-home/"/>
   </url>
   <url>
@@ -234,6 +319,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/renting-a-home/"/>
   </url>
   <url>
@@ -242,6 +328,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/renting-a-home/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/renting-a-home/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/renting-a-home/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/renting-a-home/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/renting-a-home/"/>
   </url>
   <url>
@@ -250,6 +346,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/visa-work/"/>
   </url>
   <url>
@@ -258,6 +355,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/visa-work/"/>
   </url>
   <url>
@@ -266,6 +364,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/visa-work/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/visa-work/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/visa-work/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/visa-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/visa-work/"/>
   </url>
   <url>
@@ -274,6 +382,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/school-childcare/"/>
   </url>
   <url>
@@ -282,6 +391,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/school-childcare/"/>
   </url>
   <url>
@@ -290,6 +400,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/school-childcare/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/school-childcare/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/school-childcare/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/school-childcare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/school-childcare/"/>
   </url>
   <url>
@@ -298,6 +418,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/driving-license/"/>
   </url>
   <url>
@@ -306,6 +427,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/driving-license/"/>
   </url>
   <url>
@@ -314,6 +436,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/driving-license/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/driving-license/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/driving-license/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/driving-license/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/driving-license/"/>
   </url>
   <url>
@@ -322,6 +454,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/daily-life/"/>
   </url>
   <url>
@@ -330,6 +463,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/daily-life/"/>
   </url>
   <url>
@@ -338,6 +472,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/daily-life/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/daily-life/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/daily-life/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/daily-life/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/daily-life/"/>
   </url>
   <url>
@@ -346,6 +490,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/getting-started/"/>
   </url>
   <url>
@@ -354,6 +499,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/getting-started/"/>
   </url>
   <url>
@@ -362,6 +508,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/getting-started/"/>
+  </url>
+  <url>
+    <loc>https://fluent.co.jp/ko/guides/getting-started/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluent.co.jp/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fluent.co.jp/zh-cn/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://fluent.co.jp/zh-tw/guides/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fluent.co.jp/ko/guides/getting-started/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluent.co.jp/guides/getting-started/"/>
   </url>
 </urlset>
