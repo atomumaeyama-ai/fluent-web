@@ -156,13 +156,13 @@ export const TEXT = {
 
   // ---- フッター ----
   'foot.tagline': L('Your trusted partner for life in Japan.', '日本での暮らしの、信頼できるパートナー。', '您在日本生活的可信赖伙伴。', '您在日本生活的可信賴夥伴。'),
-  'foot.parent': L('FLUENT is a service brand of LEVEL U Inc. (株式会社LEVEL U).', 'FLUENTは株式会社LEVEL Uのサービスブランドです。', 'FLUENT 是株式会社LEVEL U（LEVEL U Inc.）旗下的服务品牌。', 'FLUENT 是株式會社LEVEL U（LEVEL U Inc.）旗下的服務品牌。'),
-  // 株式会社LEVEL U の所在地（2026-11-17 本人確認）
-  'foot.addr': L('8F Tri-Seven Roppongi, 7-7-7 Roppongi, Minato-ku, Tokyo 106-0032, Japan', '〒106-0032 東京都港区六本木7-7-7 トライセブン六本木8階', '〒106-0032 东京都港区六本木7-7-7 Tri-Seven六本木 8楼', '〒106-0032 東京都港區六本木7-7-7 Tri-Seven六本木 8樓'),
-  'foot.broker': L('FLUENT and LEVEL U Inc. are not licensed real estate brokers and do not act as real estate brokers. Real estate transactions are handled by licensed real estate agents.',
-    'FLUENT（株式会社LEVEL U）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ不動産会社が行います。',
-    'FLUENT（株式会社LEVEL U）并非持牌不动产业者，不从事不动产中介。不动产交易由持有执照的不动产公司负责。',
-    'FLUENT（株式會社LEVEL U）並非持牌不動產業者，不從事不動產仲介。不動產交易由持有執照的不動產公司負責。'),
+  'foot.parent': L('FLUENT is a service brand of EIGHTY ONE Inc. (株式会社EIGHTY ONE).', 'FLUENTは株式会社EIGHTY ONEのサービスブランドです。', 'FLUENT 是株式会社EIGHTY ONE（EIGHTY ONE Inc.）旗下的服务品牌。', 'FLUENT 是株式會社EIGHTY ONE（EIGHTY ONE Inc.）旗下的服務品牌。'),
+  // 株式会社EIGHTY ONE の所在地（2026-11-17 本人確認）
+  'foot.addr': L('902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan', '〒153-0042 東京都目黒区青葉台3-1-1-902', '〒153-0042 东京都目黑区青叶台3-1-1-902', '〒153-0042 東京都目黑區青葉台3-1-1-902'),
+  'foot.broker': L('FLUENT and EIGHTY ONE Inc. are not licensed real estate brokers and do not act as real estate brokers. Real estate transactions are handled by licensed partner companies.',
+    'FLUENT（株式会社EIGHTY ONE）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ不動産会社が行います。',
+    'FLUENT（株式会社EIGHTY ONE）并非持牌不动产业者，不从事不动产中介。不动产交易由持有执照的不动产公司负责。',
+    'FLUENT（株式會社EIGHTY ONE）並非持牌不動產業者，不從事不動產仲介。不動產交易由持有執照的合作公司負責。'),
   'foot.img': L('Photographs and images are for illustration only.', '掲載の写真・画像はイメージです。', '所载照片与图片仅供参考。', '所載照片與圖片僅供參考。'),
   'foot.e2': L('AI Concierge', 'AIコンシェルジュ', 'AI 礼宾', 'AI 禮賓'),
   'foot.e3': L('Private Concierge', 'プライベートコンシェルジュ', '私人礼宾', '私人禮賓'),
@@ -174,7 +174,7 @@ export const TEXT = {
   'foot.s5': L('Professional Network', '専門家のご紹介', '专业人士网络', '專業人士網絡'),
   'foot.c1': L('Contact', 'お問い合わせ', '联系我们', '聯絡我們'),
   'foot.privacy': L('Privacy Policy', 'プライバシーポリシー', '隐私政策', '隱私權政策'),
-  'foot.copy': L('© FLUENT · LEVEL U Inc.', '© FLUENT・株式会社LEVEL U', '© FLUENT · 株式会社LEVEL U', '© FLUENT · 株式會社LEVEL U'),
+  'foot.copy': L('© FLUENT · EIGHTY ONE Inc.', '© FLUENT・株式会社EIGHTY ONE', '© FLUENT · 株式会社EIGHTY ONE', '© FLUENT · 株式會社EIGHTY ONE'),
 };
 
 // 使わなくなったキー（8つあったサービスの6〜8、旧フッターの文、旧ナビ）

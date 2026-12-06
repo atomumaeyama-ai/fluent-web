@@ -48,7 +48,7 @@ try {
     const t0 = Date.now(); await pg.goto(site.base + page + (page === '/ja/' ? '?ref=clinic001' : '?ch=ja-share'), { waitUntil: 'load' }); const loadMs = Date.now() - t0; await pg.waitForTimeout(250);
     const txt = await pg.evaluate(() => document.body.innerText);
     for (const [re, what] of FORBID) ok(`${tag} 載せない：${what}`, !re.test(txt), (txt.match(re) || [])[0]);
-    ok(`${tag} 運営（株式会社LEVEL U・所在地）と、仲介を行わないことを示す`, /LEVEL U/.test(txt) && /7-7-7/.test(txt) && (page === '/ja/' ? /不動産の仲介は行いません/.test(txt) : /do not act as real estate brokers/.test(txt)));
+    ok(`${tag} 運営（株式会社EIGHTY ONE・所在地）と、仲介を行わないことを示す`, /EIGHTY ONE/.test(txt) && /3-1-1/.test(txt) && (page === '/ja/' ? /不動産の仲介は行いません/.test(txt) : /do not act as real estate brokers/.test(txt)));
     await pg.locator('img.portrait').scrollIntoViewIfNeeded(); await pg.waitForFunction(() => { const i = document.querySelector('img.portrait'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).catch(() => null);
     ok(`${tag} 窓口の Yumi（写真つき）`, /Yumi Maeyama/.test(txt) && await pg.$eval('img.portrait', i => i.complete && i.naturalWidth > 0));
     await pg.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await pg.waitForTimeout(150);
@@ -99,7 +99,7 @@ try {
     } else {
       if (dname !== 'PC') { await pg.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' })); await pg.waitForTimeout(450); ok(`${tag} 固定ボタン「Take the 2-minute survey」を表示`, await barShown(pg) && JSON.stringify(await visible(pg, '#stickyCta [data-cta]')) === JSON.stringify(['Take the 2-minute survey']));
         await scrollToEl(pg, 'survey'); await pg.waitForTimeout(450); ok(`${tag} アンケートの欄が見えたら固定ボタンを隠す`, !(await barShown(pg))); }
-      ok(`${tag} 日本語のかなが混ざらない（英語のページ）`, !/[ぁ-ゖァ-ヺ]/.test(txt.replace(/株式会社LEVEL U/g, '')));
+      ok(`${tag} 日本語のかなが混ざらない（英語のページ）`, !/[ぁ-ゖァ-ヺ]/.test(txt.replace(/株式会社EIGHTY ONE/g, '')));
     }
     ok(`${tag} 外部への通信がない`, ext.length === 0, ext.join(' '));
     ok(`${tag} 画面のエラーなし`, errs.length === 0, errs.join(' | '));

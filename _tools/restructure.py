@@ -158,7 +158,7 @@ rep('<div class="wrap">\n    <div class="rq-intro reveal">', '<div class="wrap">
 rep('<a class="mobile-cta" id="mobileCta" href="#contact" aria-label="Find my property">Find my property <span>&rarr;</span></a>',
     '<a class="mobile-cta" id="mobileCta" href="#ai-concierge" data-concierge><span data-i18n="mcta">AI Concierge</span> <span>&rarr;</span></a>')
 
-# ---- 10. フッター：運営は株式会社LEVEL U。アバックスの部門という表示・住所・古い免許番号は外す ----
+# ---- 10. フッター：運営は株式会社EIGHTY ONE。アバックスの部門という表示・住所・古い免許番号は外す ----
 fs = s.index('      <div class="foot-brand">'); fe = s.index('    <div class="foot-bottom">')
 s = s[:fs] + '''      <div class="foot-brand">
         <span class="brand"><img class="brandimg" src="assets/img/img02.png" alt="FLUENT"></span>

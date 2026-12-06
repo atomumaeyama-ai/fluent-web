@@ -144,8 +144,8 @@ export const KO_T = {
  "foot.s4": "매입",
  "foot.connect": "연락",
  "foot.c1": "문의",
- "foot.parent": "FLUENT는 LEVEL U Inc.(주식회사 LEVEL U)의 서비스 브랜드입니다.",
- "foot.copy": "© FLUENT · LEVEL U Inc.",
+ "foot.parent": "FLUENT는 EIGHTY ONE Inc.(주식회사 EIGHTY ONE)의 서비스 브랜드입니다.",
+ "foot.copy": "© FLUENT · EIGHTY ONE Inc.",
  "foot.loc": "미나토 · 시부야 · 도쿄",
  "nav.ai": "AI 컨시어지",
  "nav.life": "생활 지원",
@@ -179,11 +179,11 @@ export const KO_T = {
  "contact.mailBtn": "메일 쓰기",
  "contact.consent": "고객님의 정보는 문의에 답장하기 위해서만 사용하며, 명시적인 동의 없이 부동산 회사나 그 밖의 제3자에게 전달하지 않습니다. 자세한 내용은 <a href=\"/ko/privacy/\">개인정보 처리방침</a>을 확인해 주세요.",
  "mcta": "AI 컨시어지",
- "foot.broker": "FLUENT와 LEVEL U Inc.는 면허를 보유한 부동산 중개업자가 아니며, 부동산 중개를 하지 않습니다. 부동산 거래는 면허를 보유한 부동산 회사가 담당합니다.",
+ "foot.broker": "FLUENT와 EIGHTY ONE Inc.는 면허를 보유한 부동산 중개업자가 아니며, 부동산 중개를 하지 않습니다. 부동산 거래는 면허를 보유한 제휴 회사가 담당합니다.",
  "foot.img": "이미지는 예시용입니다.",
  "foot.s5": "전문가 네트워크",
  "foot.privacy": "개인정보 처리방침",
- "foot.addr": "106-0032 일본 도쿄도 미나토구 롯폰기 7-7-7 트라이세븐 롯폰기 8층"
+ "foot.addr": "153-0042 일본 도쿄도 메구로구 아오바다이 3-1-1-902"
 };
 
 export const KO_SVC_DETAIL = {

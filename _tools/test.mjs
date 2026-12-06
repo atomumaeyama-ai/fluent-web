@@ -57,7 +57,7 @@ try {
       ok(`${tag} html の言語 ${htmlLang}`, (await pg.getAttribute('html', 'lang')) === htmlLang);
       ok(`${tag} 検索に載せる設定（index, follow）・canonical・hreflang 5言語`, /<meta name="robots" content="index, follow/.test(html) && html.includes(`<link rel="canonical" href="https://fluent.co.jp${p}">`) && ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'x-default'].every(h => html.includes(`hreflang="${h}"`)));
       ok(`${tag} 題名・説明文がこの言語`, { en: /Relocation/, 'zh-cn': /移居/, 'zh-tw': /移居/, ja: /移住/, ko: /이주/ }[name].test(await pg.title()));
-      ok(`${tag} 構造化データ：運営は LEVEL U、不動産業者の型・料金帯なし`, /"parentOrganization":\{"@type":"Organization","name":"LEVEL U Inc\."/.test(html) && !/RealEstateAgent|priceRange/.test(html));
+      ok(`${tag} 構造化データ：運営は EIGHTY ONE、不動産業者の型・料金帯なし`, /"parentOrganization":\{"@type":"Organization","name":"EIGHTY ONE Inc\."/.test(html) && !/RealEstateAgent|priceRange/.test(html));
       ok(`${tag} ナビの順番：AI → 生活 → コンシェルジュ → 不動産 → 概要 → お問い合わせ`, JSON.stringify(await pg.$$eval('nav.main a.navlink', as => as.map(a => a.getAttribute('href')))) === JSON.stringify(NAV));
       const ids = await pg.$$eval('a[href^="#"]', as => as.map(a => a.getAttribute('href')).filter(h => h.length > 1));
       const missing = []; for (const h of new Set(ids)) if (!(await pg.$(h))) missing.push(h);
@@ -67,8 +67,8 @@ try {
       ok(`${tag} サイト内のリンク（言語・プライバシー）がすべて開く`, bad.length === 0 && inner.length >= 1, bad.join(' '));
       for (const [re, what] of FORBID) ok(`${tag} 載せない：${what}`, !re.test(txt), (txt.match(re) || [])[0]);
       ok(`${tag} 日本語のかなが混ざらない`, name === 'ja' || !KANA.test(txt), txt.split('\n').filter(l => KANA.test(l)).slice(0, 2).join(' / '));
-      ok(`${tag} 運営会社の所在地（港区六本木7-7-7）`, /7-7-7/.test(txt) && /106-0032/.test(txt));
-      ok(`${tag} 宅建業者ではないこと・運営が株式会社LEVEL Uであることを示す`, /LEVEL U/.test(txt) && /(not licensed real estate brokers|并非持牌不动产业者|並非持牌不動產業者|宅地建物取引業者ではなく|면허를 보유한 부동산 중개업자가 아니)/.test(txt));
+      ok(`${tag} 運営会社の所在地（目黒区青葉台3-1-1）`, /3-1-1/.test(txt) && /153-0042/.test(txt));
+      ok(`${tag} 宅建業者ではないこと・運営が株式会社EIGHTY ONEであることを示す`, /EIGHTY ONE/.test(txt) && /(not licensed real estate brokers|并非持牌不动产业者|並非持牌不動產業者|宅地建物取引業者ではなく|면허를 보유한 부동산 중개업자가 아니)/.test(txt));
       ok(`${tag} 不動産：仲介は免許を持つ不動産会社が行い、FLUENTは仲介しないと示す`, /(does not act as a real estate broker|不从事不动产中介|不從事不動產仲介|不動産の仲介は行いません|부동산 중개를 하지 않습니다)/.test(txt));
       ok(`${tag} 専門家：FLUENT が専門業務を直接行わないと示す`, /(does not provide these professional services itself|本身不提供这些专业服务|本身不提供這些專業服務|専門業務を直接行うことはありません|전문 서비스를 직접 제공하지는 않습니다)/.test(txt));
       ok(`${tag} チーム：Yumi を最初に表示（ほかの個人名なし）`, (await pg.$$eval('#team .name', e => e.map(x => x.textContent))).join() === 'Yumi Maeyama');
@@ -142,7 +142,7 @@ try {
   console.log('■ プライバシーポリシー');
   for (const [name, p, htmlLang] of PAGES) {
     const pg = await b.newPage(); await pg.goto(base + p + 'privacy/'); const t = await pg.evaluate(() => document.body.innerText);
-    ok(`[${name}] プライバシーポリシー：言語・運営者・同意なく提供しない・Cookie なし・請求先`, (await pg.getAttribute('html', 'lang')) === htmlLang && /LEVEL U/.test(t) && /7-7-7/.test(t) && /info@levelu\.jp/.test(t) && /(Cookie|cookies|쿠키)/i.test(t) && (name === 'ja' || !KANA.test(t)));
+    ok(`[${name}] プライバシーポリシー：言語・運営者・同意なく提供しない・Cookie なし・請求先`, (await pg.getAttribute('html', 'lang')) === htmlLang && /EIGHTY ONE/.test(t) && /3-1-1/.test(t) && /info@levelu\.jp/.test(t) && /(Cookie|cookies|쿠키)/i.test(t) && (name === 'ja' || !KANA.test(t)));
     await pg.close();
   }
 
