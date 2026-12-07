@@ -77,15 +77,15 @@ export const TEXT = {
     '为您与家人提供日常支持：预约、居家安排、口译与本地生活建议，低调而周到。',
     '為您與家人提供日常支援：預約、居家安排、口譯與在地生活建議，低調而周到。'),
   'svc.3t': L('Premium Leasing', '賃貸のご相談', '高端租赁咨询', '高端租賃諮詢'),
-  'svc.3d': L('Guidance on renting a home in Tokyo, on request. Property introductions and lease contracts are handled by licensed real estate agents.',
-    'ご希望に応じて、東京での賃貸住宅のご相談を承ります。物件の紹介と賃貸借契約は、宅地建物取引業の免許を持つ不動産会社が行います。',
-    '如您希望，可为您提供东京租房方面的咨询。房源介绍与租赁合同由持有执照的不动产公司负责。',
-    '如您希望，可為您提供東京租屋方面的諮詢。房源介紹與租賃契約由持有執照的不動產公司負責。'),
+  'svc.3d': L('Guidance on renting a home in Tokyo, on request. Property introductions and lease contracts are handled by licensed partner companies.',
+    'ご希望に応じて、東京での賃貸住宅のご相談を承ります。物件の紹介と賃貸借契約は、宅地建物取引業の免許を持つ提携会社が行います。',
+    '如您希望，可为您提供东京租房方面的咨询。房源介绍与租赁合同由持有执照的合作公司负责。',
+    '如您希望，可為您提供東京租屋方面的諮詢。房源介紹與租賃契約由持有執照的合作公司負責。'),
   'svc.4t': L('Property Acquisition', '購入のご相談', '购房咨询', '購屋諮詢'),
-  'svc.4d': L('Thinking about buying in Tokyo? We can talk it through with you, on request. Brokerage and contracts are handled by licensed real estate agents.',
-    '東京での住まいの購入をお考えなら、ご希望に応じてご相談を承ります。仲介と契約は、宅地建物取引業の免許を持つ不動産会社が行います。',
-    '考虑在东京购房？如您希望，我们可以与您一起梳理。中介与签约由持有执照的不动产公司负责。',
-    '考慮在東京購屋？如您希望，我們可以與您一起梳理。仲介與簽約由持有執照的不動產公司負責。'),
+  'svc.4d': L('Thinking about buying in Tokyo? We can talk it through with you, on request. Brokerage and contracts are handled by licensed partner companies.',
+    '東京での住まいの購入をお考えなら、ご希望に応じてご相談を承ります。仲介と契約は、宅地建物取引業の免許を持つ提携会社が行います。',
+    '考虑在东京购房？如您希望，我们可以与您一起梳理。中介与签约由持有执照的合作公司负责。',
+    '考慮在東京購屋？如您希望，我們可以與您一起梳理。仲介與簽約由持有執照的合作公司負責。'),
   'svc.5t': L('Professional Network', '専門家のご紹介', '专业人士网络', '專業人士網絡'),
   'svc.5d': L('For legal, tax, medical, visa and company-formation matters, we introduce qualified professionals and help you communicate with them. FLUENT does not provide these professional services itself.',
     '法律・税務・医療・在留資格・会社設立などは、資格を持つ専門家をご紹介し、やり取りをお手伝いします。FLUENTがこれらの専門業務を直接行うことはありません。',
@@ -122,10 +122,10 @@ export const TEXT = {
   // ---- 不動産 ----
   'prop.eyebrow': L('Real Estate', '不動産', '不动产', '不動產'),
   'prop.nh': L('Housing, when you need it.', '住まいのことも、必要なときに。', '住房问题，在您需要时。', '住房問題，在您需要時。'),
-  'prop.nb': L('If you wish, we can talk through renting or buying a home in Tokyo as part of your relocation. Property brokerage and contracts are handled by licensed real estate agents; FLUENT does not act as a real estate broker. The images on this website are for illustration only and do not show properties currently available.',
-    'ご希望があれば、移住のご相談の一部として、東京での賃貸・購入についてもお話を伺います。不動産の仲介と契約は宅地建物取引業の免許を持つ不動産会社が行い、FLUENTは仲介を行いません。このサイトの画像はイメージで、現在ご案内できる物件を示すものではありません。',
-    '如您希望，我们可以在移居咨询中，一并与您探讨在东京租房或购房的问题。不动产中介与签约由持有执照的不动产公司负责，FLUENT 不从事不动产中介。本网站图片仅为意象，并非目前可提供的房源。',
-    '如您希望，我們可以在移居諮詢中，一併與您探討在東京租屋或購屋的問題。不動產仲介與簽約由持有執照的不動產公司負責，FLUENT 不從事不動產仲介。本網站圖片僅為意象，並非目前可提供的房源。'),
+  'prop.nb': L('If you wish, we can talk through renting or buying a home in Tokyo as part of your relocation. Property brokerage and contracts are handled by licensed partner companies; FLUENT does not act as a real estate broker. The images on this website are for illustration only and do not show properties currently available.',
+    'ご希望があれば、移住のご相談の一部として、東京での賃貸・購入についてもお話を伺います。不動産の仲介と契約は宅地建物取引業の免許を持つ提携会社が行い、FLUENTは仲介を行いません。このサイトの画像はイメージで、現在ご案内できる物件を示すものではありません。',
+    '如您希望，我们可以在移居咨询中，一并与您探讨在东京租房或购房的问题。不动产中介与签约由持有执照的合作公司负责，FLUENT 不从事不动产中介。本网站图片仅为意象，并非目前可提供的房源。',
+    '如您希望，我們可以在移居諮詢中，一併與您探討在東京租屋或購屋的問題。不動產仲介與簽約由持有執照的合作公司負責，FLUENT 不從事不動產仲介。本網站圖片僅為意象，並非目前可提供的房源。'),
   'prop.mch': L('Thinking about where to live?', '住まいのことで、お考えはありますか？', '正在考虑住在哪里？', '正在考慮住在哪裡？'),
   'prop.mcb': L('Ask our AI Concierge, or write to us.', 'AIコンシェルジュに相談するか、メールでご連絡ください。', '可咨询 AI 礼宾，或发邮件给我们。', '可諮詢 AI 禮賓，或來信與我們聯繫。'),
   'prop.mcbtn': L('Contact us', '相談する', '联系我们', '聯絡我們'),
@@ -160,8 +160,8 @@ export const TEXT = {
   // 株式会社EIGHTY ONE の所在地（2026-11-17 本人確認）
   'foot.addr': L('902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan', '〒153-0042 東京都目黒区青葉台3-1-1-902', '〒153-0042 东京都目黑区青叶台3-1-1-902', '〒153-0042 東京都目黑區青葉台3-1-1-902'),
   'foot.broker': L('FLUENT and EIGHTY ONE Inc. are not licensed real estate brokers and do not act as real estate brokers. Real estate transactions are handled by licensed partner companies.',
-    'FLUENT（株式会社EIGHTY ONE）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ不動産会社が行います。',
-    'FLUENT（株式会社EIGHTY ONE）并非持牌不动产业者，不从事不动产中介。不动产交易由持有执照的不动产公司负责。',
+    'FLUENT（株式会社EIGHTY ONE）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ提携会社が行います。',
+    'FLUENT（株式会社EIGHTY ONE）并非持牌不动产业者，不从事不动产中介。不动产交易由持有执照的合作公司负责。',
     'FLUENT（株式會社EIGHTY ONE）並非持牌不動產業者，不從事不動產仲介。不動產交易由持有執照的合作公司負責。'),
   'foot.img': L('Photographs and images are for illustration only.', '掲載の写真・画像はイメージです。', '所载照片与图片仅供参考。', '所載照片與圖片僅供參考。'),
   'foot.e2': L('AI Concierge', 'AIコンシェルジュ', 'AI 礼宾', 'AI 禮賓'),
@@ -186,26 +186,26 @@ export const SVC_DETAIL = {
   en: { labels: { included: 'What’s included', cta: 'Ask about this', close: 'Close' }, items: {
     1: D('Our team helps you through your first weeks and months in Tokyo, coordinating appointments and paperwork with you, in your language.', ['Residence registration and My Number procedures, together with you at the ward office', 'Bank account, mobile phone and utilities', 'Schools and childcare: research and visits', 'Finding clinics and hospitals that suit you']),
     2: D('Discreet, everyday help for you and your family, so that life in Tokyo runs smoothly.', ['Restaurant and event reservations', 'Housekeeping, cleaning and other home arrangements', 'Interpreting for appointments and daily errands', 'Local know-how: neighbourhoods, culture and seasons']),
-    3: D('If you are planning to rent, we can help you think through areas, budget and timing. Property introductions and lease contracts are handled by licensed real estate agents; FLUENT does not act as a real estate broker.', ['Areas that suit your family and commute', 'Typical move-in costs and documents', 'How guarantor companies work', 'Planning your move-in']),
-    4: D('Buying a home in Japan has its own steps. We can help you understand the process and prepare. Brokerage and contracts are handled by licensed real estate agents; FLUENT does not act as a real estate broker.', ['An overview of the buying process in Japan', 'Preparing questions for agents and professionals', 'Introductions to tax and legal professionals', 'Planning life around your new home']),
+    3: D('If you are planning to rent, we can help you think through areas, budget and timing. Property introductions and lease contracts are handled by licensed partner companies; FLUENT does not act as a real estate broker.', ['Areas that suit your family and commute', 'Typical move-in costs and documents', 'How guarantor companies work', 'Planning your move-in']),
+    4: D('Buying a home in Japan has its own steps. We can help you understand the process and prepare. Brokerage and contracts are handled by licensed partner companies; FLUENT does not act as a real estate broker.', ['An overview of the buying process in Japan', 'Preparing questions for agents and professionals', 'Introductions to tax and legal professionals', 'Planning life around your new home']),
     5: D('Some matters require a licensed professional. We introduce qualified professionals and help with communication. Their services and fees are agreed directly between you and them.', ['Lawyers', 'Tax accountants', 'Doctors and dentists', 'Visa and company-formation specialists (where available)']) } },
   ja: { labels: { included: '内容', cta: 'このサービスについて相談する', close: '閉じる' }, items: {
     1: D('東京での最初の数週間・数か月を、担当者があなたの言語でサポートします。手続きや予約を一緒に整理し、進めます。', ['区役所での住民登録・マイナンバーの手続き（ご本人と一緒に）', '銀行口座・携帯電話・公共料金', '学校・保育の情報収集と見学', 'ご希望に合う医療機関探し']),
     2: D('ご本人とご家族の毎日が、東京でなめらかに回るよう、控えめにお手伝いします。', ['レストラン・イベントの予約', '家事代行・清掃など住まいまわりの手配', '手続きや日常の用事での通訳', '地域・文化・季節の暮らし方の情報']),
-    3: D('賃貸をお考えなら、エリア・ご予算・時期の整理をお手伝いします。物件の紹介と賃貸借契約は宅地建物取引業の免許を持つ不動産会社が行い、FLUENTは仲介を行いません。', ['ご家族や通勤に合うエリアの整理', '入居時の一般的な費用と必要書類', '保証会社の仕組み', '入居までの段取り']),
-    4: D('日本での住まいの購入には、独自の手順があります。流れの理解と準備をお手伝いします。仲介と契約は宅地建物取引業の免許を持つ不動産会社が行い、FLUENTは仲介を行いません。', ['日本での購入の流れの概要', '不動産会社や専門家への質問の準備', '税務・法律の専門家のご紹介', '新しい住まいを中心にした暮らしの準備']),
+    3: D('賃貸をお考えなら、エリア・ご予算・時期の整理をお手伝いします。物件の紹介と賃貸借契約は宅地建物取引業の免許を持つ提携会社が行い、FLUENTは仲介を行いません。', ['ご家族や通勤に合うエリアの整理', '入居時の一般的な費用と必要書類', '保証会社の仕組み', '入居までの段取り']),
+    4: D('日本での住まいの購入には、独自の手順があります。流れの理解と準備をお手伝いします。仲介と契約は宅地建物取引業の免許を持つ提携会社が行い、FLUENTは仲介を行いません。', ['日本での購入の流れの概要', '不動産会社や専門家への質問の準備', '税務・法律の専門家のご紹介', '新しい住まいを中心にした暮らしの準備']),
     5: D('専門の資格が必要なことは、専門家をご紹介し、やり取りをお手伝いします。業務の内容と費用は、ご本人と専門家の間で直接決まります。', ['弁護士', '税理士', '医師・歯科医師', '在留資格・会社設立の専門家（ご紹介できる場合）']) } },
   zh: { labels: { included: '服务内容', cta: '咨询此服务', close: '关闭' }, items: {
     1: D('我们的团队以您的语言，协助您度过在东京的最初几周与几个月，与您一同整理并推进各项手续与预约。', ['在区役所办理住民登记与个人编号手续（陪同您本人）', '银行账户、手机与水电燃气', '学校与托育的信息收集与参观', '寻找适合您的诊所与医院']),
     2: D('低调而贴心地为您与家人提供日常协助，让东京的生活顺畅运转。', ['餐厅与活动预约', '家政、清洁等居家安排', '手续办理与日常事务的口译', '街区、文化与四季的本地生活信息']),
-    3: D('如您计划租房，我们可协助您梳理区域、预算与时间安排。房源介绍与租赁合同由持有执照的不动产公司负责，FLUENT 不从事不动产中介。', ['适合家庭与通勤的区域', '入住时的一般费用与所需文件', '担保公司的运作方式', '入住前的安排']),
-    4: D('在日本购房有其特有的流程。我们协助您了解流程并做好准备。中介与签约由持有执照的不动产公司负责，FLUENT 不从事不动产中介。', ['日本购房流程概览', '准备向不动产公司与专业人士提出的问题', '介绍税务与法律专业人士', '围绕新居的生活准备']),
+    3: D('如您计划租房，我们可协助您梳理区域、预算与时间安排。房源介绍与租赁合同由持有执照的合作公司负责，FLUENT 不从事不动产中介。', ['适合家庭与通勤的区域', '入住时的一般费用与所需文件', '担保公司的运作方式', '入住前的安排']),
+    4: D('在日本购房有其特有的流程。我们协助您了解流程并做好准备。中介与签约由持有执照的合作公司负责，FLUENT 不从事不动产中介。', ['日本购房流程概览', '准备向不动产公司与专业人士提出的问题', '介绍税务与法律专业人士', '围绕新居的生活准备']),
     5: D('需要专业资格的事务，我们为您介绍具备资格的专业人士，并协助沟通。服务内容与费用由您与专业人士直接约定。', ['律师', '税理士（税务师）', '医生与牙医', '签证与公司设立专业人士（视情况而定）']) } },
   'zh-Hant': { labels: { included: '服務內容', cta: '諮詢此服務', close: '關閉' }, items: {
     1: D('我們的團隊以您的語言，協助您度過在東京的最初幾週與幾個月，與您一同整理並推進各項手續與預約。', ['在區役所辦理住民登記與個人編號手續（陪同您本人）', '銀行帳戶、手機與水電瓦斯', '學校與托育的資訊收集與參觀', '尋找適合您的診所與醫院']),
     2: D('低調而貼心地為您與家人提供日常協助，讓東京的生活順暢運轉。', ['餐廳與活動預約', '家事、清潔等居家安排', '手續辦理與日常事務的口譯', '街區、文化與四季的在地生活資訊']),
-    3: D('如您計劃租屋，我們可協助您整理區域、預算與時間安排。房源介紹與租賃契約由持有執照的不動產公司負責，FLUENT 不從事不動產仲介。', ['適合家庭與通勤的區域', '入住時的一般費用與所需文件', '保證公司的運作方式', '入住前的安排']),
-    4: D('在日本購屋有其特有的流程。我們協助您了解流程並做好準備。仲介與簽約由持有執照的不動產公司負責，FLUENT 不從事不動產仲介。', ['日本購屋流程概覽', '準備向不動產公司與專業人士提出的問題', '介紹稅務與法律專業人士', '圍繞新居的生活準備']),
+    3: D('如您計劃租屋，我們可協助您整理區域、預算與時間安排。房源介紹與租賃契約由持有執照的合作公司負責，FLUENT 不從事不動產仲介。', ['適合家庭與通勤的區域', '入住時的一般費用與所需文件', '保證公司的運作方式', '入住前的安排']),
+    4: D('在日本購屋有其特有的流程。我們協助您了解流程並做好準備。仲介與簽約由持有執照的合作公司負責，FLUENT 不從事不動產仲介。', ['日本購屋流程概覽', '準備向不動產公司與專業人士提出的問題', '介紹稅務與法律專業人士', '圍繞新居的生活準備']),
     5: D('需要專業資格的事務，我們為您介紹具備資格的專業人士，並協助溝通。服務內容與費用由您與專業人士直接約定。', ['律師', '稅理士（稅務師）', '醫師與牙醫', '簽證與公司設立專業人士（視情況而定）']) } },
   ko: {
     "labels": {
@@ -233,7 +233,7 @@ export const SVC_DETAIL = {
         ]
       },
       "3": {
-        "lead": "임대를 계획 중이시라면, 지역과 예산, 시기를 함께 정리해 드릴 수 있습니다. 매물 소개와 임대차 계약은 면허를 보유한 부동산 회사가 담당하며, FLUENT는 부동산 중개를 하지 않습니다.",
+        "lead": "임대를 계획 중이시라면, 지역과 예산, 시기를 함께 정리해 드릴 수 있습니다. 매물 소개와 임대차 계약은 면허를 보유한 제휴 회사가 담당하며, FLUENT는 부동산 중개를 하지 않습니다.",
         "list": [
           "가족과 통근에 맞는 지역",
           "일반적인 입주 비용과 필요 서류",
@@ -242,7 +242,7 @@ export const SVC_DETAIL = {
         ]
       },
       "4": {
-        "lead": "일본에서 집을 구입하는 데에는 고유한 절차가 있습니다. 그 과정을 이해하고 준비하실 수 있도록 도와드립니다. 중개와 계약은 면허를 보유한 부동산 회사가 담당하며, FLUENT는 부동산 중개를 하지 않습니다.",
+        "lead": "일본에서 집을 구입하는 데에는 고유한 절차가 있습니다. 그 과정을 이해하고 준비하실 수 있도록 도와드립니다. 중개와 계약은 면허를 보유한 제휴 회사가 담당하며, FLUENT는 부동산 중개를 하지 않습니다.",
         "list": [
           "일본의 매입 절차 개요",
           "부동산 회사와 전문가에게 할 질문 준비",
