@@ -85,8 +85,10 @@ canvas#sig{width:100%;height:220px;border:1.5px dashed #A89880;border-radius:12p
 .sig-img{max-width:280px;width:100%;border-bottom:1px solid var(--ink);display:block}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0}
 .kv dt{color:var(--ink2)} .kv dd{margin:0;font-weight:600;word-break:break-word;white-space:pre-wrap}
-.linkbox{display:flex;gap:8px;flex-wrap:wrap}
-.linkbox input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.linkbox{display:flex;flex-direction:column;gap:10px}
+.linkbox textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:14px;line-height:1.5;word-break:break-all;resize:none}
+.linkbtns{display:flex;gap:10px;flex-wrap:wrap}
+.linkbtns .btn{flex:1;min-width:130px;padding:14px 10px;font-size:15.5px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
 .draft-note{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:6px}
@@ -151,9 +153,13 @@ canvas#sig{width:100%;height:220px;border:1.5px dashed #A89880;border-radius:12p
         <h3 data-i18n="genDone">申込URLができました</h3>
         <p class="hint" data-i18n="genHint">このURLを申込者にお送りください。開くと料金などが入力済み（変更不可）で表示されます。</p>
         <div class="linkbox">
-          <input id="genUrl" readonly>
-          <button type="button" class="btn" id="btnCopy" data-i18n="btnCopy">コピー</button>
-          <button type="button" class="btn ghost" id="btnOpen" data-i18n="btnOpen">申込画面で開く</button>
+          <textarea id="genUrl" rows="3" readonly></textarea>
+          <div class="linkbtns">
+            <button type="button" class="btn primary" id="btnCopy" data-i18n="btnCopy">URLをコピー</button>
+            <button type="button" class="btn" id="btnShare" data-i18n="btnShare">共有する</button>
+            <button type="button" class="btn ghost" id="btnOpen" data-i18n="btnOpen">申込画面で開く</button>
+          </div>
+          <div class="note" data-i18n="genSaved">生成したURLはこの端末に保存され、次回開いたときも表示されます。</div>
         </div>
       </div>
     </div>
@@ -284,7 +290,7 @@ ja:{brandSub:"外国人向け総合生活支援サービス",modeApply:"お申�
 issueTitle:"申込リンクの発行",issueLead:"担当者が料金などを設定すると、申込者専用のURLが生成されます。金額は申込者側では変更できません。",
 issueFormTitle:"発行内容",issueHint:"入力した内容が、そのまま申込画面の「サービス内容と料金の確認」と契約書 第4条に入ります。",
 fFee:"サービス料金（円）",fFeeNote:"数字のみでも可。カンマは自動で入ります。",fTax:"消費税の取扱い",taxIn:"税込",taxEx:"税別",fDue:"支払期日",fProperty:"対象物件",fBank:"振込先",fBankFixed:"振込先は固定口座のため変更できません。申込URLにも含まれません。",
-btnGen:"申込URLを生成する",genDone:"申込URLができました",genHint:"このURLを申込者にお送りください。開くと料金などが入力済み（変更不可）で表示されます。",btnCopy:"コピー",btnOpen:"申込画面で開く",
+btnGen:"申込URLを生成する",genDone:"申込URLができました",genHint:"このURLを申込者にお送りください。開くと料金などが入力済み（変更不可）で表示されます。",btnCopy:"URLをコピー",btnShare:"共有する",shareText:"FLUENT お申込み・ご契約手続きのご案内です。こちらのURLからお手続きをお願いいたします。",genSaved:"生成したURLはこの端末に保存され、次回開いたときも表示されます。",btnOpen:"申込画面で開く",
 partyA:"甲（サービス提供者）",companyLine:"株式会社EIGHTY ONE（サービス名称：FLUENT）／ 〒153-0042 東京都目黒区青葉台3-1-1-902 ／ 代表者：前山祐摩（Yumi Maeyama）",
 disclaimer:"FLUENT（株式会社EIGHTY ONE）は不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ提携会社が行います。",
 appTitle:"サービスのお申込み・ご契約",appLead:"お客様情報の入力 → サービス内容と料金の確認 → 契約約款への同意 → ご署名 の順に進みます。入力内容はこの端末に自動保存され、途中で閉じても続きから再開できます。",
@@ -309,7 +315,7 @@ en:{brandSub:"Comprehensive Living Support Services for Foreign Nationals",modeA
 issueTitle:"Issue an application link",issueLead:"Set the fee and details to generate a dedicated application URL. The applicant cannot change the amounts.",
 issueFormTitle:"Link details",issueHint:"These values appear as-is on the applicant's fee confirmation screen and in Article 4 of the agreement.",
 fFee:"Service fee (JPY)",fFeeNote:"Digits only is fine; commas are added automatically.",fTax:"Consumption tax",taxIn:"Tax included",taxEx:"Tax excluded",fDue:"Payment due date",fProperty:"Property",fBank:"Bank transfer details",fBankFixed:"The transfer account is fixed and cannot be changed. It is not included in the application URL.",
-btnGen:"Generate application URL",genDone:"Your application URL is ready",genHint:"Send this URL to the applicant. The fee and details will be pre-filled and locked.",btnCopy:"Copy",btnOpen:"Open application form",
+btnGen:"Generate application URL",genDone:"Your application URL is ready",genHint:"Send this URL to the applicant. The fee and details will be pre-filled and locked.",btnCopy:"Copy URL",btnShare:"Share",shareText:"Please complete your FLUENT application and agreement via this link:",genSaved:"The generated URL is saved on this device and will be shown again next time you open this page.",btnOpen:"Open application form",
 partyA:"Party A (Service Provider)",companyLine:"EIGHTY ONE Inc. (service name: FLUENT) / 902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan / Representative: Yumi Maeyama (前山祐摩)",
 disclaimer:"FLUENT (EIGHTY ONE Inc.) does not act as a real estate broker. Real estate transactions are handled by licensed partner companies.",
 appTitle:"Application & Agreement",appLead:"Your information → Service details & fee → Terms & consent → Signature. Your entries are auto-saved on this device, so you can close the page and resume later.",
@@ -668,12 +674,35 @@ $("btnGen").addEventListener("click",function(){
   var url="https://fluent.co.jp/apply/?"+q.toString();
   $("genUrl").value=url;
   $("genResult").style.display="";
+  saveIssuer(url);
+  setTimeout(function(){ $("genResult").scrollIntoView({behavior:"smooth",block:"start"}); },60);
 });
 $("btnCopy").addEventListener("click",function(){
   var inp=$("genUrl"); inp.select();
   function done(){ toast(I[lang].copied); }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(inp.value).then(done).catch(function(){ document.execCommand("copy"); done(); }); }
   else{ document.execCommand("copy"); done(); }
+});
+var ISSUER_KEY="fluentApplyIssuerV1";
+function saveIssuer(url){
+  try{ localStorage.setItem(ISSUER_KEY,JSON.stringify({fee:$("i_fee").value,tax:$("i_tax").value,due:$("i_due").value,property:$("i_property").value,url:url||""})); }catch(e){}
+}
+function loadIssuer(){
+  try{
+    var d=JSON.parse(localStorage.getItem(ISSUER_KEY)||"null"); if(!d) return;
+    if(d.fee) $("i_fee").value=d.fee;
+    if(d.tax) $("i_tax").value=d.tax;
+    if(d.due) $("i_due").value=d.due;
+    if(d.property) $("i_property").value=d.property;
+    if(d.url){ $("genUrl").value=d.url; $("genResult").style.display=""; }
+  }catch(e){}
+}
+$("btnShare").addEventListener("click",function(){
+  var u=$("genUrl").value; if(!u) return;
+  var text=I[lang].shareText+"\n"+u;
+  if(navigator.share){ navigator.share({title:"FLUENT",text:text,url:u}).catch(function(){}); }
+  else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast(I[lang].copied); }).catch(function(){ var inp=$("genUrl"); inp.select(); document.execCommand("copy"); toast(I[lang].copied); }); }
+  else{ var inp=$("genUrl"); inp.select(); document.execCommand("copy"); toast(I[lang].copied); }
 });
 $("btnOpen").addEventListener("click",function(){
   var u=$("genUrl").value; if(!u) return;
@@ -686,6 +715,7 @@ $("i_fee").addEventListener("blur",function(){
 });
 
 /* init */
+loadIssuer();
 loadDraft();
 if(offer.property && $("a_property")) $("a_property").value=offer.property;
 applyI18n();
