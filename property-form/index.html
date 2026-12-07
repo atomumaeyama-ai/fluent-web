@@ -32,12 +32,6 @@ h1 .en{display:block;font-size:15px;font-weight:500;color:#c7d5e4;margin-top:4px
 .time-badge .en{font-weight:500;font-size:13px;color:var(--muted)}
 .intro{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:16px 18px;margin-top:20px;font-size:15px}
 .intro p{margin:0}
-.sharebox{background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px}
-.sharebox .share-title{margin:0 0 8px;font-weight:700;font-size:15px}
-.sharebox .share-title .en{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
-.share-url{font-size:15px;font-weight:600;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.share-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.share-btns .btn{flex:1;min-width:140px}
 .intro .en{color:var(--muted);font-size:13px}
 .draft-note{font-size:13px;color:var(--muted);margin-top:10px;position:relative;padding-left:16px}
 .draft-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);position:absolute;left:0;top:7px}
@@ -146,15 +140,6 @@ footer b{color:var(--ink)}
 <p>ほとんどの項目はタップで選ぶだけです。わからない項目は空欄のままで構いません。</p>
 <p class="en" lang="en">Most questions are tap-to-select. Feel free to leave anything you are unsure about blank.</p>
 <p class="draft-note">入力内容はこの端末に自動保存されます（途中で閉じても、同じ端末・ブラウザで続きから入力できます）<br><span lang="en">Your answers are auto-saved on this device, so you can come back and continue.</span></p>
-</div>
-
-<div class="sharebox" id="shareBox">
-<p class="share-title">このフォームをお客様に送る<span class="en">Share this form with a client</span></p>
-<div class="share-url">https://fluent.co.jp/property-form/</div>
-<div class="share-btns">
-<button type="button" class="btn btn-primary" id="shareCopyBtn"><span>URLをコピー<span class="en">Copy link</span></span></button>
-<button type="button" class="btn btn-ghost" id="shareBtn"><span>共有する<span class="en">Share</span></span></button>
-</div>
 </div>
 
 <form id="prefForm" novalidate>
@@ -777,7 +762,6 @@ var summary=buildSummary();
 document.getElementById('summaryText').textContent=summary;
 form.style.display='none';
 document.querySelector('.intro').style.display='none';
-document.getElementById('shareBox').style.display='none';
 document.getElementById('summaryView').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 sendAuto(summary);
@@ -787,28 +771,11 @@ form.addEventListener('change',function(){var f=form.querySelector('[data-field=
 form.addEventListener('input',function(){var f=form.querySelector('[data-field="'+n+'"]');if(f)f.classList.remove('error');});
 });
 
-/* ---------- share this form ---------- */
-var FORM_URL='https://fluent.co.jp/property-form/';
-function copyFormUrl(btn){
-function done(){if(btn){var sp=btn.querySelector('span');if(!sp)return;var old=sp.innerHTML;sp.innerHTML='コピーしました<span class="en">Copied</span>';setTimeout(function(){sp.innerHTML=old;},2500);}}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(FORM_URL).then(done).catch(function(){fb();});}else{fb();}
-function fb(){var ta=document.createElement('textarea');ta.value=FORM_URL;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
-}
-var scb=document.getElementById('shareCopyBtn');
-if(scb)scb.addEventListener('click',function(){copyFormUrl(scb);});
-var shb=document.getElementById('shareBtn');
-if(shb)shb.addEventListener('click',function(){
-var text='FLUENT 住まいの希望条件フォーム / Property Preference Form\n'+FORM_URL;
-if(navigator.share){navigator.share({title:'FLUENT Property Preference Form',text:text,url:FORM_URL}).catch(function(){});}
-else{copyFormUrl(shb);}
-});
-
 /* ---------- summary actions ---------- */
 document.getElementById('backBtn').addEventListener('click',function(){
 document.getElementById('summaryView').style.display='none';
 form.style.display='block';
 document.querySelector('.intro').style.display='block';
-document.getElementById('shareBox').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
 });
 document.getElementById('copyBtn').addEventListener('click',function(){
