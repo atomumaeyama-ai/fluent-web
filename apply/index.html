@@ -611,11 +611,12 @@ $("btnSubmit").addEventListener("click",function(){
     "Signed at":signedAt,
     "Signature (PNG data)":sigData.slice(0,200)+"… (full signature image is shown in the applicant's executed agreement)"
   };
-  fetch("https://formsubmit.co/ajax/hello@fluent.co.jp",{
+  fetch("https://script.google.com/macros/s/AKfycbyxhC4CDjxgt8tnSMc9eCXIqeyrD_GcFewQXHk0Qv-eg8rTDRKjVfvqV_evhq-vG4rQOA/exec",{
     method:"POST",
-    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify(payload)
-  }).then(function(r){ return r.json().catch(function(){return {};}); }).then(function(){
+  }).then(function(r){ return r.json().catch(function(){return {};}); }).then(function(d){
+    if(!d || d.success!==true){ throw new Error("send failed"); }
     clearDraft();
     goStep(5);
   }).catch(function(){
