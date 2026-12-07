@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>FLUENT 申込・契約アプリ</title>
+<style>
+:root{
+  --bg:#F4EFE9; --ink:#33281B; --ink2:#6B5D4F; --line:#D8CFC2; --card:#FFFDF9;
+  --accent:#33281B; --accent-ink:#F4EFE9; --soft:#EAE2D6; --ok:#2F5D3A; --err:#9B2C2C;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,[role="button"],select,summary{min-height:44px}
+input:not([type=checkbox]),select,textarea{min-height:48px}
+a{color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(244,239,233,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:880px;margin:0 auto;padding:14px 18px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:.42em;font-size:26px;font-weight:400;padding-left:.42em}
+.logo-sub{font-size:11px;letter-spacing:.14em;color:var(--ink2);margin-top:2px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 16px;cursor:pointer;font-size:14px;min-height:40px}
+.seg button.on{background:var(--ink);color:var(--accent-ink)}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:600;letter-spacing:.02em}
+.hero p{margin:0;color:var(--ink2);font-size:15px}
+.company{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font-size:14px}
+.company b{letter-spacing:.06em}
+.steps{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
+.step-pill{flex:1;min-width:56px;text-align:center;font-size:12px;padding:8px 4px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.step-pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step-pill.done{background:var(--soft);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:20px}
+.card h3{margin:20px 0 8px;font-size:16px}
+.hint{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.logo{font-size:22px}.hero h1{font-size:24px}}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+.field label .req{color:var(--err);font-size:12px;margin-left:4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.field input[readonly]{background:var(--soft);font-weight:600}
+.field .note{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);border-radius:999px;padding:11px 22px;cursor:pointer;background:#fff;font-weight:600;min-height:48px}
+.btn.primary{background:var(--ink);color:var(--accent-ink)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.ghost{border-color:var(--line)}
+.feebox{background:var(--soft);border-radius:12px;padding:16px 18px}
+.feebox dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:15px}
+@media(max-width:560px){.feebox dl{grid-template-columns:1fr}}
+.feebox dt{color:var(--ink2);font-size:13.5px}
+.feebox dd{margin:0;font-weight:600;word-break:break-word;white-space:pre-wrap}
+ul.svc{margin:6px 0 0;padding-left:1.2em}
+ul.svc li{margin:3px 0}
+.terms{border:1px solid var(--line);border-radius:12px;background:#fff;height:52vh;min-height:320px;overflow-y:auto;padding:20px 20px 28px;font-size:14.5px}
+.terms h3{font-size:16px;margin:22px 0 6px}
+.terms h3:first-child{margin-top:0}
+.terms h4{font-size:14.5px;margin:14px 0 4px}
+.terms p{margin:6px 0}
+.terms ul{margin:4px 0;padding-left:1.2em}
+.scroll-note{font-size:13px;color:var(--ink2);margin-top:8px}
+.scroll-note.done{color:var(--ok);font-weight:600}
+.agree{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;cursor:pointer}
+.agree input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#33281B}
+.agree span{font-size:15px;font-weight:600}
+canvas#sig{width:100%;height:220px;border:1.5px dashed #A89880;border-radius:12px;background:#fff;touch-action:none;display:block}
+.sig-meta{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.err-msg{display:none;background:#FBEBEB;border:1px solid #E3B4B4;color:var(--err);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px;white-space:pre-wrap}
+.err-msg.show{display:block}
+.done-badge{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;margin-bottom:10px}
+.contract-doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;font-size:14.5px}
+.contract-doc h3{font-size:17px;text-align:center;margin:0 0 14px}
+.contract-doc h4{margin:18px 0 4px;font-size:15px}
+.contract-doc h5{margin:12px 0 2px;font-size:14px}
+.contract-doc p,.contract-doc li{margin:4px 0}
+.contract-doc ul{padding-left:1.2em;margin:4px 0}
+.sig-img{max-width:280px;width:100%;border-bottom:1px solid var(--ink);display:block}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0}
+.kv dt{color:var(--ink2)} .kv dd{margin:0;font-weight:600;word-break:break-word;white-space:pre-wrap}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap}
+.linkbox input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.draft-note{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.view{display:none}.view.on{display:block}
+@media print{
+  body{background:#fff}
+  .topbar,.steps,.nav,.no-print,.toast{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card,.contract-doc{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div>
+      <div class="logo">FLUENT</div>
+      <div class="logo-sub" data-i18n="brandSub">外国人向け総合生活支援サービス</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="langJa">日本語</button>
+        <button type="button" id="langEn">English</button>
+      </div>
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" id="modeApply" data-i18n="modeApply">お申込み</button>
+        <button type="button" id="modeIssue" data-i18n="modeIssue">発行（FLUENT用）</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ============ ISSUER VIEW ============ -->
+  <section id="viewIssue" class="view">
+    <div class="hero">
+      <h1 data-i18n="issueTitle">申込リンクの発行</h1>
+      <p data-i18n="issueLead">担当者が料金などを設定すると、申込者専用のURLが生成されます。金額は申込者側では変更できません。</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="issueFormTitle">発行内容</h2>
+      <p class="hint" data-i18n="issueHint">入力した内容が、そのまま申込画面の「サービス内容と料金の確認」と契約書 第4条に入ります。</p>
+      <div class="grid">
+        <div class="field"><label for="i_fee" data-i18n="fFee">サービス料金（円）</label><input id="i_fee" inputmode="numeric" placeholder="例：220,000"><div class="note" data-i18n="fFeeNote">数字のみでも可。カンマは自動で入ります。</div></div>
+        <div class="field"><label for="i_tax" data-i18n="fTax">消費税の取扱い</label>
+          <select id="i_tax">
+            <option value="税込" data-i18n-opt="taxIn">税込</option>
+            <option value="税別" data-i18n-opt="taxEx">税別</option>
+            <option value="税込（消費税を含む）">税込（消費税を含む）</option>
+            <option value="税別（消費税を別途加算）">税別（消費税を別途加算）</option>
+          </select>
+        </div>
+        <div class="field"><label for="i_due" data-i18n="fDue">支払期日</label><input id="i_due" type="date"></div>
+        <div class="field"><label for="i_property" data-i18n="fProperty">対象物件</label><input id="i_property" placeholder="例：〇〇マンション 〇〇号室"></div>
+        <div class="field" style="grid-column:1/-1"><label for="i_bank" data-i18n="fBank">振込先</label><textarea id="i_bank" rows="4" readonly></textarea><div class="note" data-i18n="fBankFixed">振込先は固定口座のため変更できません。申込URLにも含まれません。</div></div>
+      </div>
+      <div class="nav">
+        <span></span>
+        <button type="button" class="btn primary" id="btnGen" data-i18n="btnGen">申込URLを生成する</button>
+      </div>
+      <div id="genResult" style="display:none;margin-top:18px">
+        <h3 data-i18n="genDone">申込URLができました</h3>
+        <p class="hint" data-i18n="genHint">このURLを申込者にお送りください。開くと料金などが入力済み（変更不可）で表示されます。</p>
+        <div class="linkbox">
+          <input id="genUrl" readonly>
+          <button type="button" class="btn" id="btnCopy" data-i18n="btnCopy">コピー</button>
+          <button type="button" class="btn ghost" id="btnOpen" data-i18n="btnOpen">申込画面で開く</button>
+        </div>
+      </div>
+    </div>
+    <div class="company">
+      <b data-i18n="partyA">甲（サービス提供者）</b><br>
+      <span data-i18n="companyLine">株式会社EIGHTY ONE（サービス名称：FLUENT）／ 〒153-0042 東京都目黒区青葉台3-1-1-902 ／ 代表者：前山祐摩（Yumi Maeyama）</span>
+    </div>
+  </section>
+
+  <!-- ============ APPLICANT VIEW ============ -->
+  <section id="viewApply" class="view on">
+    <div class="hero">
+      <h1 data-i18n="appTitle">サービスのお申込み・ご契約</h1>
+      <p data-i18n="appLead">お客様情報の入力 → サービス内容と料金の確認 → 契約約款への同意 → ご署名 の順に進みます。入力内容はこの端末に自動保存され、途中で閉じても続きから再開できます。</p>
+      <div class="company">
+        <b>FLUENT</b> — <span data-i18n="companyLine">株式会社EIGHTY ONE（サービス名称：FLUENT）／ 〒153-0042 東京都目黒区青葉台3-1-1-902 ／ 代表者：前山祐摩（Yumi Maeyama）</span><br>
+        <span style="color:var(--ink2)" data-i18n="disclaimer">FLUENT（株式会社EIGHTY ONE）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ提携会社が行います。</span>
+      </div>
+    </div>
+
+    <div class="steps" id="stepsBar">
+      <div class="step-pill" data-pill="1" data-i18n="s1">1. お客様情報</div>
+      <div class="step-pill" data-pill="2" data-i18n="s2">2. 内容・料金</div>
+      <div class="step-pill" data-pill="3" data-i18n="s3">3. 約款・同意</div>
+      <div class="step-pill" data-pill="4" data-i18n="s4">4. 署名</div>
+      <div class="step-pill" data-pill="5" data-i18n="s5">5. 完了</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="card step-view" data-step="1">
+      <h2 data-i18n="step1Title">お客様情報の入力</h2>
+      <p class="hint" data-i18n="step1Hint">契約書の「乙（サービス利用者）」として記載される情報です。パスポートの表記に合わせてご入力ください。</p>
+      <div class="grid">
+        <div class="field"><label for="a_nameEn"><span data-i18n="fNameEn">氏名（英字）</span><span class="req" data-i18n="req">必須</span></label><input id="a_nameEn" autocomplete="name" placeholder="例：JOHN SMITH"></div>
+        <div class="field"><label for="a_nameKana"><span data-i18n="fNameKana">氏名（カナ）</span><span class="req" data-i18n="req">必須</span></label><input id="a_nameKana" placeholder="例：ジョン スミス"></div>
+        <div class="field"><label for="a_nationality"><span data-i18n="fNat">国籍</span><span class="req" data-i18n="req">必須</span></label><input id="a_nationality" placeholder="例：United States / アメリカ"></div>
+        <div class="field"><label for="a_email"><span data-i18n="fEmail">メールアドレス</span><span class="req" data-i18n="req">必須</span></label><input id="a_email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="a_phone"><span data-i18n="fPhone">電話番号／WhatsApp</span><span class="req" data-i18n="req">必須</span></label><input id="a_phone" type="tel" autocomplete="tel" placeholder="+81 / +1 …"></div>
+        <div class="field"><label for="a_line"><span data-i18n="fLine">LINE ID（任意）</span></label><input id="a_line" placeholder="LINE ID"></div>
+        <div class="field" style="grid-column:1/-1"><label for="a_address"><span data-i18n="fAddress">現住所</span><span class="req" data-i18n="req">必須</span></label><textarea id="a_address" rows="2" placeholder="Address"></textarea></div>
+        <div class="field"><label for="a_property"><span data-i18n="fProperty">対象物件</span></label><input id="a_property"><div class="note" data-i18n="propNote">FLUENTから案内がある場合は自動で入っています。</div></div>
+        <div class="field"><label for="a_movein"><span data-i18n="fMovein">入居予定日</span></label><input id="a_movein" type="date"></div>
+      </div>
+      <div class="err-msg" id="err1"></div>
+      <div class="nav"><span></span><button type="button" class="btn primary" data-next="2" data-i18n="btnNext">次へ進む</button></div>
+      <p class="draft-note" data-i18n="draftNote">入力内容は自動保存されています</p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card step-view" data-step="2" style="display:none">
+      <h2 data-i18n="step2Title">サービス内容と料金の確認</h2>
+      <p class="hint" data-i18n="step2Hint">FLUENTが提供するサービス（契約書 第2条）と、本契約の料金です。料金はFLUENTが設定したもので、変更はできません。</p>
+      <h3 data-i18n="svcTitle">提供サービス（第2条）</h3>
+      <div id="svcList"></div>
+      <h3 data-i18n="feeTitle">料金（第4条）</h3>
+      <div class="feebox"><dl>
+        <dt data-i18n="fFee">サービス料金（円）</dt><dd id="v_fee">—</dd>
+        <dt data-i18n="fTax">消費税の取扱い</dt><dd id="v_tax">—</dd>
+        <dt data-i18n="fDue">支払期日</dt><dd id="v_due">—</dd>
+        <dt data-i18n="fPayMethod">支払方法</dt><dd data-i18n="payMethod">甲指定の銀行口座への振込</dd>
+        <dt data-i18n="fBank">振込先</dt><dd id="v_bank">—</dd>
+      </dl></div>
+      <p class="hint" style="margin-top:12px" data-i18n="feeNote">本料金は総合生活支援サービスの対価であり、不動産賃貸借契約の成立を条件とする仲介手数料ではありません。専門家報酬・診療費・申請費用・インフラ契約費用などは別途お客様のご負担です（第5条）。</p>
+      <div class="nav"><button type="button" class="btn ghost" data-back="1" data-i18n="btnBack">戻る</button><button type="button" class="btn primary" data-next="3" data-i18n="btnNext2">内容を確認しました。約款へ進む</button></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card step-view" data-step="3" style="display:none">
+      <h2 data-i18n="step3Title">契約約款</h2>
+      <p class="hint" data-i18n="step3Hint">「外国人向け総合生活支援サービス契約書」の全文です。最後までスクロールしてから、同意にチェックしてください。</p>
+      <div class="terms" id="termsBox"></div>
+      <p class="scroll-note" id="scrollNote" data-i18n="scrollNote">↑ 最後までスクロールすると同意チェックが有効になります</p>
+      <label class="agree"><input type="checkbox" id="agreeChk" disabled><span data-i18n="agreeText">上記の契約約款（全10条）をすべて読み、内容に同意します</span></label>
+      <div class="nav"><button type="button" class="btn ghost" data-back="2" data-i18n="btnBack">戻る</button><button type="button" class="btn primary" id="btnToSig" disabled data-i18n="btnToSig">同意して署名へ進む</button></div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="card step-view" data-step="4" style="display:none">
+      <h2 data-i18n="step4Title">ご署名</h2>
+      <p class="hint" data-i18n="step4Hint">枠内に指またはマウスでご署名ください。署名した日時が自動で記録されます。</p>
+      <canvas id="sig" width="800" height="440"></canvas>
+      <div class="nav" style="justify-content:flex-start">
+        <button type="button" class="btn ghost" id="btnClearSig" data-i18n="btnClear">書き直す</button>
+      </div>
+      <p class="sig-meta"><span data-i18n="signerLabel">署名者：</span><b id="sigName">—</b>　／　<span data-i18n="sigDateLabel">署名日時：</span><b id="sigDate">—</b></p>
+      <div class="err-msg" id="err4"></div>
+      <div class="nav"><button type="button" class="btn ghost" data-back="3" data-i18n="btnBack">戻る</button><button type="button" class="btn primary" id="btnSubmit" data-i18n="btnSubmit">署名して申し込む（送信）</button></div>
+      <p class="draft-note" data-i18n="submitNote">送信すると、入力内容と署名が FLUENT（hello@fluent.co.jp）へ送られます。</p>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="card step-view" data-step="5" style="display:none">
+      <span class="done-badge" data-i18n="doneBadge">お申込みを受け付けました</span>
+      <h2 data-i18n="step5Title">申込完了</h2>
+      <p class="hint" data-i18n="step5Hint">ご入力内容とご署名を FLUENT へ送信しました。以下が締結した契約書の全文です。ダウンロードしたファイルを開くと、印刷／PDF保存ができます。</p>
+      <div class="nav no-print" style="justify-content:flex-start;margin:0 0 16px">
+        <button type="button" class="btn primary" id="btnPrint" data-i18n="btnPrint">契約書をダウンロード</button>
+      </div>
+      <div class="contract-doc" id="finalDoc"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var DRAFT_KEY="fluent-application-draft-v1";
+var params=new URLSearchParams(location.search);
+var offer={
+  fee: params.get("fee")||"",
+  tax: params.get("tax")||"",
+  due: params.get("due")||"",
+  property: params.get("property")||""
+};
+/* 振込先は固定口座。URLパラメータでは受け付けない（旧URLの bank= は無視される） */
+var BANK={
+  ja:"ドコモSMTBネット銀行（金融機関コード 0038）\n法人第一支店（支店コード 106）\n普通 1499439\n口座名義：カ）レベルユ－",
+  en:"Docomo SMTB Net Bank (Bank code: 0038)\nHojin Daiichi Branch (Branch code: 106)\nOrdinary (Futsu) Account No. 1499439\nAccount name: Level U Inc. (カ）レベルユ－)"
+};
+function bankText(){ return BANK[lang] || BANK.ja; }
+var lang = params.get("lang")==="en" ? "en" : "ja";
+var mode = params.get("mode")==="issue" ? "issue" : "apply";
+var step=1, scrolled=false, signedAt=null, sigData=null, hasInk=false;
+
+var I={
+ja:{brandSub:"外国人向け総合生活支援サービス",modeApply:"お申込み",modeIssue:"発行（FLUENT用）",
+issueTitle:"申込リンクの発行",issueLead:"担当者が料金などを設定すると、申込者専用のURLが生成されます。金額は申込者側では変更できません。",
+issueFormTitle:"発行内容",issueHint:"入力した内容が、そのまま申込画面の「サービス内容と料金の確認」と契約書 第4条に入ります。",
+fFee:"サービス料金（円）",fFeeNote:"数字のみでも可。カンマは自動で入ります。",fTax:"消費税の取扱い",taxIn:"税込",taxEx:"税別",fDue:"支払期日",fProperty:"対象物件",fBank:"振込先",fBankFixed:"振込先は固定口座のため変更できません。申込URLにも含まれません。",
+btnGen:"申込URLを生成する",genDone:"申込URLができました",genHint:"このURLを申込者にお送りください。開くと料金などが入力済み（変更不可）で表示されます。",btnCopy:"コピー",btnOpen:"申込画面で開く",
+partyA:"甲（サービス提供者）",companyLine:"株式会社EIGHTY ONE（サービス名称：FLUENT）／ 〒153-0042 東京都目黒区青葉台3-1-1-902 ／ 代表者：前山祐摩（Yumi Maeyama）",
+disclaimer:"FLUENT（株式会社EIGHTY ONE）は宅地建物取引業者ではなく、不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ提携会社が行います。",
+appTitle:"サービスのお申込み・ご契約",appLead:"お客様情報の入力 → サービス内容と料金の確認 → 契約約款への同意 → ご署名 の順に進みます。入力内容はこの端末に自動保存され、途中で閉じても続きから再開できます。",
+s1:"1. お客様情報",s2:"2. 内容・料金",s3:"3. 約款・同意",s4:"4. 署名",s5:"5. 完了",
+step1Title:"お客様情報の入力",step1Hint:"契約書の「乙（サービス利用者）」として記載される情報です。パスポートの表記に合わせてご入力ください。",
+fNameEn:"氏名（英字）",fNameKana:"氏名（カナ）",fNat:"国籍",fEmail:"メールアドレス",fPhone:"電話番号／WhatsApp",fLine:"LINE ID（任意）",fAddress:"現住所",fMovein:"入居予定日",req:"必須",propNote:"FLUENTから案内がある場合は自動で入っています。",
+btnNext:"次へ進む",draftNote:"入力内容は自動保存されています",
+step2Title:"サービス内容と料金の確認",step2Hint:"FLUENTが提供するサービス（契約書 第2条）と、本契約の料金です。料金はFLUENTが設定したもので、変更はできません。",
+svcTitle:"提供サービス（第2条）",feeTitle:"料金（第4条）",fPayMethod:"支払方法",payMethod:"甲指定の銀行口座への振込",
+feeNote:"本料金は総合生活支援サービスの対価であり、不動産賃貸借契約の成立を条件とする仲介手数料ではありません。専門家報酬・診療費・申請費用・インフラ契約費用などは別途お客様のご負担です（第5条）。",
+btnBack:"戻る",btnNext2:"内容を確認しました。約款へ進む",
+step3Title:"契約約款",step3Hint:"「外国人向け総合生活支援サービス契約書」の全文です。最後までスクロールしてから、同意にチェックしてください。",
+scrollNote:"↑ 最後までスクロールすると同意チェックが有効になります",scrollDone:"✓ 最後までお読みいただきました",agreeText:"上記の契約約款（全10条）をすべて読み、内容に同意します",btnToSig:"同意して署名へ進む",
+step4Title:"ご署名",step4Hint:"枠内に指またはマウスでご署名ください。署名した日時が自動で記録されます。",btnClear:"書き直す",signerLabel:"署名者：",sigDateLabel:"署名日時：",
+btnSubmit:"署名して申し込む（送信）",submitNote:"送信すると、入力内容と署名が FLUENT（hello@fluent.co.jp）へ送られます。",
+doneBadge:"お申込みを受け付けました",step5Title:"申込完了",step5Hint:"ご入力内容とご署名を FLUENT へ送信しました。以下が締結した契約書の全文です。ダウンロードしたファイルを開くと、印刷／PDF保存ができます。",btnPrint:"契約書をダウンロード",
+notSet:"未設定（FLUENT担当者にご確認ください）",yen:"円",
+errRequired:"次の必須項目をご入力ください：",errEmail:"メールアドレスの形式をご確認ください。",
+errSig:"署名欄にご署名ください。",sending:"送信しています…",sendFail:"送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。内容は保存されています。",
+copied:"URLをコピーしました",genNeedFee:"料金を入力してください。",dateFmt:function(d){return d;}},
+en:{brandSub:"Comprehensive Living Support Services for Foreign Nationals",modeApply:"Apply",modeIssue:"Issue (FLUENT staff)",
+issueTitle:"Issue an application link",issueLead:"Set the fee and details to generate a dedicated application URL. The applicant cannot change the amounts.",
+issueFormTitle:"Link details",issueHint:"These values appear as-is on the applicant's fee confirmation screen and in Article 4 of the agreement.",
+fFee:"Service fee (JPY)",fFeeNote:"Digits only is fine; commas are added automatically.",fTax:"Consumption tax",taxIn:"Tax included",taxEx:"Tax excluded",fDue:"Payment due date",fProperty:"Property",fBank:"Bank transfer details",fBankFixed:"The transfer account is fixed and cannot be changed. It is not included in the application URL.",
+btnGen:"Generate application URL",genDone:"Your application URL is ready",genHint:"Send this URL to the applicant. The fee and details will be pre-filled and locked.",btnCopy:"Copy",btnOpen:"Open application form",
+partyA:"Party A (Service Provider)",companyLine:"EIGHTY ONE Inc. (service name: FLUENT) / 902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan / Representative: Yumi Maeyama (前山祐摩)",
+disclaimer:"FLUENT (EIGHTY ONE Inc.) is not a licensed real estate broker and does not act as a real estate broker. Real estate transactions are handled by licensed partner companies.",
+appTitle:"Application & Agreement",appLead:"Your information → Service details & fee → Terms & consent → Signature. Your entries are auto-saved on this device, so you can close the page and resume later.",
+s1:"1. Your details",s2:"2. Services & fee",s3:"3. Terms",s4:"4. Signature",s5:"5. Done",
+step1Title:"Your information",step1Hint:"This information will appear as Party B (Service User) in the agreement. Please enter your name as shown in your passport.",
+fNameEn:"Full name (Roman letters)",fNameKana:"Full name (Katakana)",fNat:"Nationality",fEmail:"Email address",fPhone:"Phone / WhatsApp",fLine:"LINE ID (optional)",fAddress:"Current address",fMovein:"Planned move-in date",req:"Required",propNote:"Pre-filled if FLUENT has already provided it.",
+btnNext:"Continue",draftNote:"Your entries are auto-saved",
+step2Title:"Service details & fee",step2Hint:"The services FLUENT provides (Article 2) and the fee for this agreement. The fee is set by FLUENT and cannot be changed.",
+svcTitle:"Services provided (Article 2)",feeTitle:"Fee (Article 4)",fPayMethod:"Payment method",payMethod:"Bank transfer to the account designated by Party A",
+feeNote:"This fee is consideration for the comprehensive living support services and is not a real estate brokerage fee contingent upon the conclusion of a lease agreement. Professional fees, medical expenses, government fees and utility charges are borne separately by you (Article 5).",
+btnBack:"Back",btnNext2:"I have reviewed this — go to the terms",
+step3Title:"Terms & Conditions",step3Hint:"Full text of the Comprehensive Living Support Services Agreement for Foreign Nationals. Please scroll to the end, then check the consent box.",
+scrollNote:"↑ Scroll to the end to enable the consent checkbox",scrollDone:"✓ You have reached the end",agreeText:"I have read all of the above terms (Articles 1–10) and agree to them",btnToSig:"Agree and go to signature",
+step4Title:"Your signature",step4Hint:"Please sign inside the box with your finger or mouse. The date and time of signing are recorded automatically.",btnClear:"Clear",signerLabel:"Signer: ",sigDateLabel:"Signed at: ",
+btnSubmit:"Sign & submit application",submitNote:"On submission, your information and signature are sent to FLUENT (hello@fluent.co.jp).",
+doneBadge:"Application received",step5Title:"Application complete",step5Hint:"Your information and signature have been sent to FLUENT. Below is the full executed agreement. Download it and open the file to print or save as PDF.",btnPrint:"Download agreement",
+notSet:"Not set — please ask FLUENT staff",yen:" JPY",
+errRequired:"Please complete the following required fields:",errEmail:"Please check the email address format.",
+errSig:"Please sign in the signature box.",sending:"Sending…",sendFail:"Sending failed. Please check your connection and try again. Your entries are saved.",
+copied:"URL copied",genNeedFee:"Please enter the service fee.",dateFmt:function(d){return d;}}
+};
+
+var SVC={
+ja:[
+["1．入居時のサポート",["物件内覧時の同行及び通訳","入居手続きに関する通訳及び翻訳","入居時の生活環境に関する案内","管理会社とのコミュニケーションにおける通訳支援"]],
+["2．生活インフラ整備のサポート",["電気、ガス、水道の利用開始支援","インターネット、携帯電話等の契約支援","銀行口座開設に関する支援","行政機関における各種手続きの同行及び通訳","その他、日本での生活開始に必要な通訳支援"]],
+["3．専門家及び医療機関の紹介",["在留資格及びビザ申請に対応する行政書士の紹介","法律相談に対応する弁護士の紹介","外国語対応が可能な医師及び医療機関の紹介","外国語対応が可能な歯科医師及び歯科医院の紹介","上記専門家等への初回相談予約の支援"]],
+["4．生活コンシェルジュサービス",["日本での生活に関する各種相談","日常生活における通訳及びコミュニケーション支援","その他、甲乙双方が合意した生活支援"]]],
+en:[
+["1. Move-in Support",["Accompaniment and interpretation during property viewings.","Interpretation and translation for move-in procedures.","Guidance on the local living environment upon moving in.","Interpretation support for communication with the property management company."]],
+["2. Essential Living Infrastructure Support",["Assistance with setting up electricity, gas and water services.","Assistance with internet and mobile phone service contracts.","Assistance with opening a bank account.","Accompaniment and interpretation for procedures at government offices.","Other interpretation support necessary for starting life in Japan."]],
+["3. Introductions to Professionals and Medical Institutions",["Introductions to licensed administrative scriveners (gyoseishoshi) who handle status of residence and visa applications.","Introductions to attorneys for legal consultations.","Introductions to physicians and medical institutions offering foreign-language services.","Introductions to dentists and dental clinics offering foreign-language services.","Assistance with scheduling initial consultations with the above professionals and institutions."]],
+["4. Lifestyle Concierge Services",["General consultations regarding life in Japan.","Interpretation and communication support in daily life.","Other living support services mutually agreed upon by both parties."]]]
+};
+
+function feeText(){
+  if(!offer.fee) return I[lang].notSet;
+  var n=String(offer.fee).replace(/[^\d]/g,"");
+  var disp=n? Number(n).toLocaleString("ja-JP") : offer.fee;
+  return lang==="ja" ? "金 "+disp+" 円" : "JPY "+disp;
+}
+function valOrDash(v){ return v && String(v).trim() ? v : I[lang].notSet; }
+
+function articles(){
+  var f=feeText(), tax=valOrDash(offer.tax), due=valOrDash(offer.due);
+  if(lang==="ja"){
+    return {title:"外国人向け総合生活支援サービス契約書",
+    intro:"株式会社EIGHTY ONE（サービス名称：FLUENT、以下「甲」という）と、サービス利用者（以下「乙」という）は、日本国内における生活支援サービスについて、以下のとおり契約を締結する。",
+    items:[
+    ["第1条（契約の目的）",["本契約は、乙が日本国内において円滑かつ安心して生活を開始できるよう、甲が各種生活支援、通訳及び専門家の紹介等のサービスを提供することを目的とする。"]],
+    ["第2条（サービス内容）",["甲は、乙に対して以下のサービスを提供する。"],SVC.ja],
+    ["第3条（サービス提供期間）",["入居前の同行及び通訳支援に加え、入居日から起算して1か月間、前条に定める生活支援サービスを提供する。","サービス提供期間終了後の継続支援については、別途協議するものとする。"]],
+    ["第4条（サービス料金）",["本契約に基づく総合生活支援サービスの料金は、以下のとおりとする。","サービス料金："+f,"消費税の取扱い："+tax,"支払期日："+due,"支払方法：甲指定の銀行口座への振込","本料金は、第2条に定める総合生活支援サービスの対価であり、不動産賃貸借契約の成立を条件とする仲介手数料ではない。"]],
+    ["第5条（別途発生する費用）",["以下の費用は、本サービス料金に含まれず、乙の負担とする。"],[["",["行政書士、弁護士等の専門家への報酬","医療機関及び歯科医院での診療費","行政機関への申請費用","各種インフラの契約費用及び利用料金","事前に乙の承諾を得たその他の実費"]]]],
+    ["第6条（不動産賃貸借契約との関係）",["乙は、対象物件について、運営会社に直接申し込みを行い、甲のサービスを利用することなく賃貸借契約を締結できることを確認する。","本サービスの利用は乙の任意の選択によるものであり、物件への申し込み及び賃貸借契約の条件ではない。","甲は宅地建物取引業者ではなく、不動産賃貸借契約の代理、媒介、契約条件の交渉その他免許を必要とする業務を行わない。"]],
+    ["第7条（専門家等の業務）",["法律相談、在留資格申請、医療行為その他資格を必要とする業務については、乙と各専門家又は医療機関との直接契約に基づき実施する。","甲は、専門家等の紹介及び連絡支援を行うものであり、申請の許可、診療結果その他の成果を保証するものではない。"]],
+    ["第8条（契約の解除及び返金）",["乙は、甲に通知することにより本契約を解除することができる。","契約解除時は、提供済みのサービスに相当する合理的な料金及び事前承諾済みの実費を精算し、残額がある場合には甲は乙に返金する。"]],
+    ["第9条（個人情報及び秘密保持）",["甲は、本サービスの提供に際して取得した乙の個人情報を適切に管理し、法令に基づく場合を除き、乙の同意なく第三者に提供しない。"]],
+    ["第10条（協議事項）",["本契約に定めのない事項又は疑義が生じた場合には、甲乙双方が誠意をもって協議し、解決するものとする。","本契約の成立を証するため、甲乙双方が署名する。"]]]};
+  }
+  return {title:"Comprehensive Living Support Services Agreement for Foreign Nationals",
+  intro:"EIGHTY ONE Inc. (service name: FLUENT, hereinafter referred to as \u201CParty A\u201D) and the service user (hereinafter referred to as \u201CParty B\u201D) enter into this Agreement concerning living support services in Japan as follows.",
+  items:[
+  ["Article 1 (Purpose)",["The purpose of this Agreement is for Party A to provide Party B with living support, interpretation, introductions to professionals and related services to help Party B begin living in Japan smoothly and with peace of mind."]],
+  ["Article 2 (Scope of Services)",["Party A shall provide Party B with the following services:"],SVC.en],
+  ["Article 3 (Service Period)",["In addition to accompaniment and interpretation support before move-in, Party A shall provide the living support services specified in the preceding Article for one month commencing on the move-in date.","Any continued support after the service period shall be subject to separate consultation between the parties."]],
+  ["Article 4 (Service Fee)",["The fee for the comprehensive living support services under this Agreement shall be as follows:","Service fee: "+f,"Consumption tax treatment: "+tax,"Payment due date: "+due,"Payment method: Bank transfer to the account designated by Party A.","This fee is consideration for the comprehensive living support services specified in Article 2 and is not a real estate brokerage fee contingent upon the conclusion of a lease agreement."]],
+  ["Article 5 (Additional Expenses)",["The following expenses are not included in the service fee and shall be borne by Party B:"],[["",["Fees payable to administrative scriveners, attorneys and other professionals.","Medical and dental treatment expenses.","Government application fees.","Contract charges and usage fees for utility and other infrastructure services.","Other actual expenses approved in advance by Party B."]]]],
+  ["Article 6 (Relationship to Real Estate Lease Agreements)",["Party B acknowledges that Party B may apply directly to the property operator and enter into a lease agreement without using Party A's services.","Use of these services is entirely voluntary and is not a condition of applying for the property or entering into a lease agreement.","Party A is not a licensed real estate transaction business and shall not act as an agent or intermediary in lease agreements, negotiate contractual terms, or perform any other activities requiring such a license."]],
+  ["Article 7 (Professional Services)",["Legal consultations, status of residence applications, medical treatment and other activities requiring professional qualifications shall be performed under direct agreements between Party B and the relevant professionals or medical institutions.","Party A provides introductions and communication support only and does not guarantee application approvals, treatment outcomes or any other results."]],
+  ["Article 8 (Termination and Refunds)",["Party B may terminate this Agreement by notifying Party A.","Upon termination, reasonable fees corresponding to services already provided and actual expenses approved in advance shall be settled. Party A shall refund any remaining balance to Party B."]],
+  ["Article 9 (Personal Information and Confidentiality)",["Party A shall appropriately manage Party B's personal information obtained in the course of providing the services and shall not disclose it to third parties without Party B's consent, except as required by law."]],
+  ["Article 10 (Consultation)",["Any matters not stipulated in this Agreement or any questions arising in connection with it shall be resolved through good-faith consultation between both parties.","In witness of the conclusion of this Agreement, both parties shall sign below."]]]};
+}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderArticlesHTML(withParties){
+  var a=articles(), h='<h3>'+esc(a.title)+'</h3><p>'+esc(a.intro)+'</p>';
+  a.items.forEach(function(it){
+    h+='<h4>'+esc(it[0])+'</h4>';
+    (it[1]||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>';});
+    if(it[2]){ it[2].forEach(function(g){ if(g[0])h+='<h5>'+esc(g[0])+'</h5>'; h+='<ul>'+g[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'; }); }
+  });
+  if(withParties){
+    var d=getData();
+    var dateStr=signedAt? signedAt : "";
+    if(lang==="ja"){
+      h+='<p>契約締結日：'+esc(dateStr)+'</p>'
+      +'<h4>甲：サービス提供者</h4><p>株式会社EIGHTY ONE<br>サービス名称：FLUENT<br>所在地：〒153-0042 東京都目黒区青葉台3-1-1-902<br>代表者：前山祐摩</p>'
+      +'<h4>乙：サービス利用者</h4>'
+      +'<dl class="kv"><dt>氏名</dt><dd>'+esc(d.nameEn)+(d.nameKana?'（'+esc(d.nameKana)+'）':'')+'</dd><dt>住所</dt><dd>'+esc(d.address)+'</dd><dt>国籍</dt><dd>'+esc(d.nationality)+'</dd><dt>メール</dt><dd>'+esc(d.email)+'</dd><dt>電話／WhatsApp</dt><dd>'+esc(d.phone)+'</dd>'+(d.line?'<dt>LINE</dt><dd>'+esc(d.line)+'</dd>':'')+(d.property?'<dt>対象物件</dt><dd>'+esc(d.property)+'</dd>':'')+(d.movein?'<dt>入居予定日</dt><dd>'+esc(d.movein)+'</dd>':'')+'</dl>'
+      +'<p>署名：</p>'+(sigData?'<img class="sig-img" src="'+sigData+'" alt="署名">':'')
+      +'<p class="sig-meta">署名日時：'+esc(dateStr)+'</p>';
+    }else{
+      h+='<p>Date of Agreement: '+esc(dateStr)+'</p>'
+      +'<h4>Party A: Service Provider</h4><p>EIGHTY ONE Inc.<br>Service name: FLUENT<br>Address: 902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan<br>Representative: Yumi Maeyama</p>'
+      +'<h4>Party B: Service User</h4>'
+      +'<dl class="kv"><dt>Name</dt><dd>'+esc(d.nameEn)+(d.nameKana?' ('+esc(d.nameKana)+')':'')+'</dd><dt>Address</dt><dd>'+esc(d.address)+'</dd><dt>Nationality</dt><dd>'+esc(d.nationality)+'</dd><dt>Email</dt><dd>'+esc(d.email)+'</dd><dt>Phone / WhatsApp</dt><dd>'+esc(d.phone)+'</dd>'+(d.line?'<dt>LINE</dt><dd>'+esc(d.line)+'</dd>':'')+(d.property?'<dt>Property</dt><dd>'+esc(d.property)+'</dd>':'')+(d.movein?'<dt>Move-in date</dt><dd>'+esc(d.movein)+'</dd>':'')+'</dl>'
+      +'<p>Signature:</p>'+(sigData?'<img class="sig-img" src="'+sigData+'" alt="Signature">':'')
+      +'<p class="sig-meta">Signed at: '+esc(dateStr)+'</p>';
+    }
+  }
+  return h;
+}
+
+function $(id){return document.getElementById(id);}
+var FIELDS=["nameEn","nameKana","nationality","email","phone","line","address","property","movein"];
+function getData(){
+  var d={};
+  FIELDS.forEach(function(f){ d[f]=($("a_"+f)?$("a_"+f).value:"").trim(); });
+  if(!d.property && offer.property) d.property=offer.property;
+  return d;
+}
+function saveDraft(){
+  try{
+    var d=getData();
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({data:d,lang:lang,step:step,sig:sigData,signedAt:signedAt,ts:Date.now()}));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    var raw=localStorage.getItem(DRAFT_KEY); if(!raw) return;
+    var j=JSON.parse(raw); if(!j||!j.data) return;
+    FIELDS.forEach(function(f){ if(j.data[f] && $("a_"+f)) $("a_"+f).value=j.data[f]; });
+    if(j.sig){ sigData=j.sig; hasInk=true; }
+    if(j.signedAt) signedAt=j.signedAt;
+  }catch(e){}
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+
+function applyI18n(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n"); if(I[lang][k]) el.textContent=I[lang][k];
+  });
+  document.querySelectorAll("[data-i18n-opt]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-opt"); if(I[lang][k]) el.textContent=I[lang][k];
+  });
+  $("langJa").classList.toggle("on",lang==="ja");
+  $("langEn").classList.toggle("on",lang==="en");
+  $("modeApply").classList.toggle("on",mode==="apply");
+  $("modeIssue").classList.toggle("on",mode==="issue");
+  // services
+  $("svcList").innerHTML=SVC[lang].map(function(g){
+    return '<h4 style="margin:12px 0 2px;font-size:15px">'+esc(g[0])+'</h4><ul class="svc">'+g[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+  }).join("");
+  $("v_fee").textContent=feeText();
+  $("v_tax").textContent=valOrDash(offer.tax);
+  $("v_due").textContent=valOrDash(offer.due);
+  $("v_bank").textContent=bankText();
+  $("i_bank").value=bankText();
+  $("termsBox").innerHTML=renderArticlesHTML(false);
+  scrolled=false;
+  $("agreeChk").checked=false; $("agreeChk").disabled=true; $("btnToSig").disabled=true;
+  $("scrollNote").textContent=I[lang].scrollNote; $("scrollNote").classList.remove("done");
+  updateSigMeta();
+}
+function setMode(m){
+  mode=m;
+  $("viewApply").classList.toggle("on",m==="apply");
+  $("viewIssue").classList.toggle("on",m==="issue");
+  $("modeApply").classList.toggle("on",m==="apply");
+  $("modeIssue").classList.toggle("on",m==="issue");
+  window.scrollTo({top:0});
+}
+function goStep(n){
+  step=n;
+  document.querySelectorAll(".step-view").forEach(function(el){
+    el.style.display = Number(el.getAttribute("data-step"))===n ? "" : "none";
+  });
+  document.querySelectorAll(".step-pill").forEach(function(el){
+    var p=Number(el.getAttribute("data-pill"));
+    el.classList.toggle("on",p===n); el.classList.toggle("done",p<n);
+  });
+  if(n===3){ var tb=$("termsBox"); tb.scrollTop=0; }
+  if(n===4){ initCanvas(); updateSigMeta(); }
+  if(n===5){ $("finalDoc").innerHTML=renderArticlesHTML(true); }
+  saveDraft();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2600);
+}
+function updateSigMeta(){
+  var d=getData();
+  $("sigName").textContent=(d.nameEn||"—")+(d.nameKana?"（"+d.nameKana+"）":"");
+  $("sigDate").textContent=signedAt||"—";
+}
+function nowStr(){
+  var d=new Date();
+  function p(n){return String(n).padStart(2,"0");}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+" (JST)";
+}
+
+/* ---- signature canvas ---- */
+var ctx=null, drawing=false, last=null;
+function initCanvas(){
+  var c=$("sig"); if(!c||ctx) { if(sigData) restoreSig(); return; }
+  ctx=c.getContext("2d");
+  ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#33281B";
+  function pos(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.touches? e.touches[0].clientX : e.clientX)-r.left;
+    var y=(e.touches? e.touches[0].clientY : e.clientY)-r.top;
+    return {x:x*(c.width/r.width), y:y*(c.height/r.height)};
+  }
+  function start(e){ drawing=true; last=pos(e); if(e.cancelable)e.preventDefault(); }
+  function move(e){
+    if(!drawing) return;
+    var p=pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    last=p; hasInk=true;
+    if(!signedAt){ signedAt=nowStr(); updateSigMeta(); }
+    if(e.cancelable)e.preventDefault();
+  }
+  function end(){ if(drawing){ drawing=false; sigData=$("sig").toDataURL("image/png"); saveDraft(); } }
+  c.addEventListener("pointerdown",start);
+  c.addEventListener("pointermove",move);
+  window.addEventListener("pointerup",end);
+  c.addEventListener("touchstart",start,{passive:false});
+  c.addEventListener("touchmove",move,{passive:false});
+  c.addEventListener("touchend",end);
+  if(sigData) restoreSig();
+}
+function restoreSig(){
+  if(!sigData) return;
+  var c=$("sig"); var img=new Image();
+  img.onload=function(){ var x=c.getContext("2d"); x.clearRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); };
+  img.src=sigData;
+}
+
+/* ---- events ---- */
+$("langJa").addEventListener("click",function(){ lang="ja"; applyI18n(); saveDraft(); });
+$("langEn").addEventListener("click",function(){ lang="en"; applyI18n(); saveDraft(); });
+$("modeApply").addEventListener("click",function(){ setMode("apply"); });
+$("modeIssue").addEventListener("click",function(){ setMode("issue"); });
+
+FIELDS.forEach(function(f){
+  var el=$("a_"+f); if(!el) return;
+  el.addEventListener("input",function(){ saveDraft(); updateSigMeta(); });
+});
+if(offer.property && $("a_property")){ $("a_property").value=offer.property; }
+
+document.querySelectorAll("[data-next]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var n=Number(b.getAttribute("data-next"));
+    if(n===2){
+      var d=getData(), missing=[];
+      var labels={nameEn:I[lang].fNameEn,nameKana:I[lang].fNameKana,nationality:I[lang].fNat,email:I[lang].fEmail,phone:I[lang].fPhone,address:I[lang].fAddress};
+      ["nameEn","nameKana","nationality","email","phone","address"].forEach(function(k){ if(!d[k]) missing.push(labels[k]); });
+      var err=$("err1");
+      if(missing.length){ err.textContent=I[lang].errRequired+"\n"+missing.join(" / "); err.classList.add("show"); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){ err.textContent=I[lang].errEmail; err.classList.add("show"); return; }
+      err.classList.remove("show");
+    }
+    goStep(n);
+  });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click",function(){ goStep(Number(b.getAttribute("data-back"))); });
+});
+
+$("termsBox").addEventListener("scroll",function(){
+  var tb=$("termsBox");
+  if(tb.scrollTop+tb.clientHeight>=tb.scrollHeight-24 && !scrolled){
+    scrolled=true;
+    $("agreeChk").disabled=false;
+    var sn=$("scrollNote"); sn.textContent=I[lang].scrollDone; sn.classList.add("done");
+  }
+});
+$("agreeChk").addEventListener("change",function(){ $("btnToSig").disabled=!this.checked; });
+$("btnToSig").addEventListener("click",function(){ goStep(4); });
+
+$("btnClearSig").addEventListener("click",function(){
+  var c=$("sig"); var x=c.getContext("2d"); x.clearRect(0,0,c.width,c.height);
+  hasInk=false; sigData=null; signedAt=null; updateSigMeta(); saveDraft();
+});
+
+$("btnSubmit").addEventListener("click",function(){
+  var err=$("err4");
+  if(!hasInk || !sigData){
+    if(sigData){ /* restored */ } else { err.textContent=I[lang].errSig; err.classList.add("show"); return; }
+  }
+  err.classList.remove("show");
+  if(!signedAt){ signedAt=nowStr(); }
+  sigData=$("sig").toDataURL("image/png");
+  var d=getData();
+  var btn=$("btnSubmit"); btn.disabled=true; btn.textContent=I[lang].sending;
+  var payload={
+    _subject:"[FLUENT] Application & Agreement signed — "+d.nameEn,
+    _template:"table",
+    "Name (EN)":d.nameEn,"Name (Kana)":d.nameKana,"Nationality":d.nationality,
+    "Email":d.email,"Phone / WhatsApp":d.phone,"LINE":d.line||"-",
+    "Address":d.address,"Property":d.property||"-","Move-in date":d.movein||"-",
+    "Service fee":feeText(),"Tax treatment":offer.tax||"-","Payment due date":offer.due||"-",
+    "Bank transfer":BANK.ja,
+    "Agreed to terms":"Yes (all 10 articles, scrolled to end + checkbox)",
+    "Signed at":signedAt,
+    "Signature (PNG data)":sigData.slice(0,200)+"… (full signature image is shown in the applicant's executed agreement)"
+  };
+  fetch("https://formsubmit.co/ajax/hello@fluent.co.jp",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(payload)
+  }).then(function(r){ return r.json().catch(function(){return {};}); }).then(function(){
+    clearDraft();
+    goStep(5);
+  }).catch(function(){
+    btn.disabled=false; btn.textContent=I[lang].btnSubmit;
+    err.textContent=I[lang].sendFail; err.classList.add("show");
+  });
+});
+
+$("btnPrint").addEventListener("click",function(){
+  var docHtml='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>FLUENT Agreement</title>'
+  +'<style>body{font-family:sans-serif;color:#33281B;line-height:1.7;padding:32px;max-width:760px;margin:0 auto}h3{text-align:center}h4{margin:18px 0 4px}h5{margin:12px 0 2px}p,li{margin:4px 0}ul{padding-left:1.2em}.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px}.kv dt{color:#6B5D4F}.kv dd{margin:0;font-weight:600}.sig-img{max-width:280px;border-bottom:1px solid #33281B}</style></head><body>'
+  +$("finalDoc").innerHTML
+  +'</body></html>';
+  var blob=new Blob([docHtml],{type:"text/html"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="FLUENT-agreement.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+});
+
+/* issuer */
+$("btnGen").addEventListener("click",function(){
+  var fee=$("i_fee").value.replace(/[^\d]/g,"");
+  if(!fee){ toast(I[lang].genNeedFee); return; }
+  var q=new URLSearchParams();
+  q.set("fee",fee); q.set("tax",$("i_tax").value);
+  if($("i_due").value) q.set("due",$("i_due").value);
+  if($("i_property").value.trim()) q.set("property",$("i_property").value.trim());
+  q.set("lang",lang);
+  var url="https://fluent.co.jp/apply/?"+q.toString();
+  $("genUrl").value=url;
+  $("genResult").style.display="";
+});
+$("btnCopy").addEventListener("click",function(){
+  var inp=$("genUrl"); inp.select();
+  function done(){ toast(I[lang].copied); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(inp.value).then(done).catch(function(){ document.execCommand("copy"); done(); }); }
+  else{ document.execCommand("copy"); done(); }
+});
+$("btnOpen").addEventListener("click",function(){
+  var u=$("genUrl").value; if(!u) return;
+  var a=document.createElement("a"); a.href=u; a.target="_self";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+$("i_fee").addEventListener("blur",function(){
+  var n=this.value.replace(/[^\d]/g,"");
+  if(n) this.value=Number(n).toLocaleString("ja-JP");
+});
+
+/* init */
+loadDraft();
+if(offer.property && $("a_property")) $("a_property").value=offer.property;
+applyI18n();
+setMode(mode);
+goStep(1);
+updateSigMeta();
+})();
+</script>
+</body>
+</html>
