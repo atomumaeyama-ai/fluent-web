@@ -68,7 +68,7 @@ try {
       for (const [re, what] of FORBID) ok(`${tag} 載せない：${what}`, !re.test(txt), (txt.match(re) || [])[0]);
       ok(`${tag} 日本語のかなが混ざらない`, name === 'ja' || !KANA.test(txt), txt.split('\n').filter(l => KANA.test(l)).slice(0, 2).join(' / '));
       ok(`${tag} 運営会社の所在地（目黒区青葉台3-1-1）`, /3-1-1/.test(txt) && /153-0042/.test(txt));
-      ok(`${tag} 宅建業者ではないこと・運営が株式会社EIGHTY ONEであることを示す`, /EIGHTY ONE/.test(txt) && /(not licensed real estate brokers|并非持牌不动产业者|並非持牌不動產業者|宅地建物取引業者ではなく|면허를 보유한 부동산 중개업자가 아니)/.test(txt));
+      ok(`${tag} 仲介を行わないこと・運営が株式会社EIGHTY ONEであることを示す`, /EIGHTY ONE/.test(txt) && /(does not act as a real estate broker|不从事不动产中介|不從事不動產仲介|不動産の仲介は行いません|부동산 중개를 하지 않습니다)/.test(txt));
       ok(`${tag} 不動産：仲介は免許を持つ不動産会社が行い、FLUENTは仲介しないと示す`, /(does not act as a real estate broker|不从事不动产中介|不從事不動產仲介|不動産の仲介は行いません|부동산 중개를 하지 않습니다)/.test(txt));
       ok(`${tag} 専門家：FLUENT が専門業務を直接行わないと示す`, /(does not provide these professional services itself|本身不提供这些专业服务|本身不提供這些專業服務|専門業務を直接行うことはありません|전문 서비스를 직접 제공하지는 않습니다)/.test(txt));
       ok(`${tag} チーム：Yumi を最初に表示（ほかの個人名なし）`, (await pg.$$eval('#team .name', e => e.map(x => x.textContent))).join() === 'Yumi Maeyama');

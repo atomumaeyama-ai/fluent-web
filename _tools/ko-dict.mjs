@@ -179,7 +179,7 @@ export const KO_T = {
  "contact.mailBtn": "메일 쓰기",
  "contact.consent": "고객님의 정보는 문의에 답장하기 위해서만 사용하며, 명시적인 동의 없이 부동산 회사나 그 밖의 제3자에게 전달하지 않습니다. 자세한 내용은 <a href=\"/ko/privacy/\">개인정보 처리방침</a>을 확인해 주세요.",
  "mcta": "AI 컨시어지",
- "foot.broker": "FLUENT와 EIGHTY ONE Inc.는 면허를 보유한 부동산 중개업자가 아니며, 부동산 중개를 하지 않습니다. 부동산 거래는 면허를 보유한 제휴 회사가 담당합니다.",
+ "foot.broker": "FLUENT와 EIGHTY ONE Inc.는 부동산 중개를 하지 않습니다. 부동산 거래는 면허를 보유한 제휴 회사가 담당합니다.",
  "foot.img": "이미지는 예시용입니다.",
  "foot.s5": "전문가 네트워크",
  "foot.privacy": "개인정보 처리방침",
