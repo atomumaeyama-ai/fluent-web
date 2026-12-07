@@ -699,9 +699,9 @@ copyBtnEl.style.display='none';
 backBtnEl.style.display='none';
 var ctrl=('AbortController' in window)?new AbortController():null;
 var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
-fetch('https://formsubmit.co/ajax/hello@fluent.co.jp',{
+fetch('https://script.google.com/macros/s/AKfycbyxhC4CDjxgt8tnSMc9eCXIqeyrD_GcFewQXHk0Qv-eg8rTDRKjVfvqV_evhq-vG4rQOA/exec',{
 method:'POST',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
+headers:{'Content-Type':'text/plain;charset=utf-8'},
 body:JSON.stringify({
 name:txt('name'),
 email:txt('email'),
