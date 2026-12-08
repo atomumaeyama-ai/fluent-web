@@ -283,6 +283,7 @@ var BANK={
 function bankText(){ return BANK[lang] || BANK.ja; }
 var lang = params.get("lang")==="en" ? "en" : "ja";
 var mode = params.get("mode")==="issue" ? "issue" : "apply";
+var staffMode = (mode==="issue");
 var step=1, scrolled=false, signedAt=null, sigData=null, hasInk=false;
 
 var I={
@@ -474,6 +475,7 @@ function applyI18n(){
   updateSigMeta();
 }
 function setMode(m){
+  if(m==="issue" && !staffMode) m="apply";
   mode=m;
   $("viewApply").classList.toggle("on",m==="apply");
   $("viewIssue").classList.toggle("on",m==="issue");
@@ -719,6 +721,7 @@ loadIssuer();
 loadDraft();
 if(offer.property && $("a_property")) $("a_property").value=offer.property;
 applyI18n();
+if(!staffMode){ var mseg=$("modeIssue").parentElement; if(mseg) mseg.style.display="none"; }
 setMode(mode);
 goStep(1);
 updateSigMeta();
