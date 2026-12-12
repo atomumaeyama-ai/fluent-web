@@ -269,6 +269,8 @@ canvas#sig{width:100%;height:220px;border:1.5px dashed #A89880;border-radius:12p
 "use strict";
 var DRAFT_KEY="fluent-application-draft-v1";
 var params=new URLSearchParams(location.search);
+var RECEIVER="https://script.google.com/macros/s/AKfycbyxhC4CDjxgt8tnSMc9eCXIqeyrD_GcFewQXHk0Qv-eg8rTDRKjVfvqV_evhq-vG4rQOA/exec";
+var linkCode=params.get("c")||"";
 var offer={
   fee: params.get("fee")||"",
   tax: params.get("tax")||"",
@@ -619,7 +621,7 @@ $("btnSubmit").addEventListener("click",function(){
     "Signed at":signedAt,
     "Signature (PNG data)":sigData.slice(0,200)+"… (full signature image is shown in the applicant's executed agreement)"
   };
-  fetch("https://script.google.com/macros/s/AKfycbyxhC4CDjxgt8tnSMc9eCXIqeyrD_GcFewQXHk0Qv-eg8rTDRKjVfvqV_evhq-vG4rQOA/exec",{
+  fetch(RECEIVER,{
     method:"POST",
     headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify(payload)
@@ -668,16 +670,31 @@ $("btnPrint").addEventListener("click",function(){
 $("btnGen").addEventListener("click",function(){
   var fee=$("i_fee").value.replace(/[^\d]/g,"");
   if(!fee){ toast(I[lang].genNeedFee); return; }
-  var q=new URLSearchParams();
-  q.set("fee",fee); q.set("tax",$("i_tax").value);
-  if($("i_due").value) q.set("due",$("i_due").value);
-  if($("i_property").value.trim()) q.set("property",$("i_property").value.trim());
-  q.set("lang",lang);
-  var url="https://fluent.co.jp/apply/?"+q.toString();
-  $("genUrl").value=url;
-  $("genResult").style.display="";
-  saveIssuer(url);
-  setTimeout(function(){ $("genResult").scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  var tax=$("i_tax").value, due=$("i_due").value, prop=$("i_property").value.trim();
+  function longUrl(){
+    var q=new URLSearchParams();
+    q.set("fee",fee); q.set("tax",tax);
+    if(due) q.set("due",due);
+    if(prop) q.set("property",prop);
+    q.set("lang",lang);
+    return "https://fluent.co.jp/apply/?"+q.toString();
+  }
+  function show(url){
+    $("genUrl").value=url;
+    $("genResult").style.display="";
+    saveIssuer(url);
+    setTimeout(function(){ $("genResult").scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
+  var btn=$("btnGen"); btn.disabled=true;
+  fetch(RECEIVER,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({type:"issue",fee:fee,tax:tax,due:due,property:prop,lang:lang})})
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    btn.disabled=false;
+    if(j && j.success && j.code){ show("https://fluent.co.jp/apply/?c="+j.code); }
+    else { show(longUrl()); }
+  })
+  .catch(function(){ btn.disabled=false; show(longUrl()); });
 });
 $("btnCopy").addEventListener("click",function(){
   var inp=$("genUrl"); inp.select();
@@ -717,14 +734,51 @@ $("i_fee").addEventListener("blur",function(){
 });
 
 /* init */
-loadIssuer();
-loadDraft();
-if(offer.property && $("a_property")) $("a_property").value=offer.property;
-applyI18n();
-if(!staffMode){ var mseg=$("modeIssue").parentElement; if(mseg) mseg.style.display="none"; }
-setMode(mode);
-goStep(1);
-updateSigMeta();
+function initPage(){
+  loadIssuer();
+  loadDraft();
+  if(offer.property && $("a_property")) $("a_property").value=offer.property;
+  applyI18n();
+  if(!staffMode){ var mseg=$("modeIssue").parentElement; if(mseg) mseg.style.display="none"; }
+  setMode(mode);
+  goStep(1);
+  updateSigMeta();
+}
+if(linkCode && !offer.fee && !staffMode){
+  var wrap=document.querySelector(".wrap");
+  var loadMsg=document.createElement("div");
+  loadMsg.className="card";
+  loadMsg.style.cssText="text-align:center;padding:32px 16px;margin:16px";
+  loadMsg.textContent="読み込み中… / Loading…";
+  if(wrap){ wrap.style.display="none"; wrap.parentNode.insertBefore(loadMsg,wrap); }
+  var cbName="fluentLinkCb"+Math.floor(Math.random()*1e9);
+  var linkDone=false;
+  function linkFail(){
+    if(linkDone) return; linkDone=true;
+    loadMsg.innerHTML="このリンクは無効か、読み込みに失敗しました。お手数ですが、ページを再読み込みするか、FLUENT担当者へご連絡ください。<br><br>This link may be invalid, or loading failed. Please reload the page or contact your FLUENT representative.";
+  }
+  window[cbName]=function(j){
+    if(linkDone) return;
+    if(j && j.success){
+      linkDone=true;
+      offer.fee=j.fee||""; offer.tax=j.tax||""; offer.due=j.due||""; offer.property=j.property||"";
+      if(offer.due && !/^\d{4}-\d{2}-\d{2}/.test(offer.due)){
+        var dd=new Date(offer.due);
+        if(!isNaN(dd)) offer.due=dd.toLocaleDateString("en-CA",{timeZone:"Asia/Tokyo"});
+      }
+      if(j.lang==="en"||j.lang==="ja") lang=j.lang;
+      loadMsg.remove(); if(wrap) wrap.style.display="";
+      initPage();
+    }else{ linkFail(); }
+  };
+  var sc=document.createElement("script");
+  sc.src=RECEIVER+"?code="+encodeURIComponent(linkCode)+"&callback="+cbName;
+  sc.onerror=linkFail;
+  document.body.appendChild(sc);
+  setTimeout(linkFail,15000);
+}else{
+  initPage();
+}
 })();
 </script>
 </body>
