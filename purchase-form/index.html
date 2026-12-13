@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="FLUENT マンション・戸建 購入希望フォーム。購入希望物件の条件と資金・ローンのご希望をお聞かせください。Home Purchase Preference Form by FLUENT (EIGHTY ONE).">
+<link rel="icon" href="data:,">
+<title>FLUENT マンション・戸建 購入希望フォーム / Home Purchase Preference Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0f2a44; --navy2:#16395c; --ink:#1c2733; --muted:#5c6b7a; --line:#d7dee6;
+--bg:#f2f4f7; --card:#fff; --accent:#0f2a44; --accent-soft:#e8eef4; --red:#b3261e; --red-bg:#fdf0ef;
+--ok:#146c43; --radius:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+
+/* Header */
+header{background:var(--navy);color:#fff;padding:28px 0 24px}
+header.wrap{padding-bottom:0}
+.brand{font-weight:900;letter-spacing:.28em;font-size:22px}
+.brand small{display:block;letter-spacing:.08em;font-weight:500;font-size:11px;color:#b9c9da;margin-top:2px}
+h1{font-size:26px;line-height:1.35;margin:18px 0 4px;font-weight:900}
+h1 .en{display:block;font-size:15px;font-weight:500;color:#c7d5e4;margin-top:4px;letter-spacing:.02em}
+.lead{font-size:15px;color:#dbe6f1;margin:10px 0 0}
+.time-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;padding:8px 14px;border-radius:4px;margin-top:16px}
+.time-badge .en{font-weight:500;font-size:13px;color:var(--muted)}
+.intro{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:16px 18px;margin-top:20px;font-size:15px}
+.intro p{margin:0}
+.intro .en{color:var(--muted);font-size:13px}
+.draft-note{font-size:13px;color:var(--muted);margin-top:10px;position:relative;padding-left:16px}
+.draft-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);position:absolute;left:0;top:7px}
+
+/* Sections */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin-top:18px}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.sec-num{background:var(--navy);color:#fff;font-weight:900;width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:16px;margin-top:2px}
+.sec-head h2{font-size:19px;margin:0;line-height:1.4}
+.sec-head h2 .en{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.req{color:var(--red);font-size:12px;font-weight:700;border:1px solid var(--red);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.opt-tag{color:var(--muted);font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.field{margin-top:18px}
+.field:first-of-type{margin-top:0}
+label.flabel{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+label.flabel .en{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 8px}
+
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{
+width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius);
+background:#fff;color:var(--ink);font-size:17px;appearance:none}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid #bcd2ea;outline-offset:1px;border-color:var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.row2,.row3{grid-template-columns:1fr}}
+
+/* Big toggle */
+.toggle2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle2 label{cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.toggle2 input{width:22px;height:22px;flex:none;margin:12px 0 -34px;position:relative;z-index:2;accent-color:var(--navy)}
+.toggle2 .box{border:2px solid var(--line);border-radius:var(--radius);padding:42px 12px 16px;width:100%;text-align:center;min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:border-color .15s,background.15s}
+.toggle2 .box b{font-size:22px;display:block}
+.toggle2 .box span{font-size:13px;color:var(--muted)}
+.toggle2 input:checked+.box{border-color:var(--navy);background:var(--accent-soft)}
+.toggle2 input:focus-visible+.box{outline:3px solid #bcd2ea;outline-offset:2px}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{cursor:pointer;display:inline-flex;align-items:center}
+.chips input{width:20px;height:20px;flex:none;margin:0 -36px 0 16px;position:relative;z-index:2;accent-color:var(--navy)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px 10px 48px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:16px;font-weight:500;line-height:1.3;text-align:center}
+.chip small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.chips input:checked+.chip{border-color:var(--navy);background:var(--navy);color:#fff}
+.chips input:checked+.chip small{color:#c7d5e4}
+.chips input:focus-visible+.chip{outline:3px solid #bcd2ea;outline-offset:2px}
+
+/* Errors */
+.field.error input[type=text],.field.error input[type=email],.field.error input[type=tel]{border-color:var(--red);background:var(--red-bg)}
+.field.error .chips,.field.error .toggle2{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.err-msg{display:none;color:var(--red);font-size:14px;font-weight:700;margin-top:8px}
+.field.error .err-msg{display:block}
+.consent.error{background:var(--red-bg);border-color:var(--red)!important}
+
+/* Consent */
+.consent{border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;background:#fbfcfd}
+.consent label{display:flex;gap:12px;cursor:pointer;align-items:flex-start;min-height:48px}
+.consent input[type=checkbox]{width:26px;height:26px;flex:none;margin-top:4px;accent-color:var(--navy)}
+.consent .ct{font-weight:700;font-size:16px}
+.consent .ct .en{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:var(--radius);border:2px solid var(--navy);font-weight:900;font-size:18px;cursor:pointer;text-decoration:none;padding:14px 16px;text-align:center}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:active{background:var(--navy2)}
+.btn-ghost{background:#fff;color:var(--navy)}
+.btn-line{background:#06c755;border-color:#06c755;color:#fff}
+.btn.is-disabled{opacity:.55;pointer-events:none}
+.send-error{background:var(--red-bg);border:1.5px solid var(--red);color:var(--red);border-radius:var(--radius);padding:12px 14px;font-weight:700;font-size:14.5px;margin-top:14px;line-height:1.6}
+.btn .en{font-weight:500;font-size:13px;display:block}
+.submit-area{margin-top:22px}
+.submit-note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* Summary */
+#summaryView{display:none}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-top:18px}
+.summary-box h2{margin:0 0 4px;font-size:20px}
+.summary-box h2 .en{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+pre#summaryText{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15.5px;background:#f7f9fb;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0 0;line-height:1.7}
+.done-banner{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 18px;margin-top:20px}
+.done-banner h2{margin:0;font-size:21px}
+.done-banner p{margin:8px 0 0;font-size:14.5px;color:#dbe6f1}
+.stack{display:grid;gap:12px;margin-top:16px}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--radius);font-size:15px;text-align:center;margin-top:12px;display:none}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+footer b{color:var(--ink)}
+@media(min-width:640px){h1{font-size:30px}section.card{padding:26px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.calc-box{background:#eef3f8;border:1.5px solid var(--navy);border-radius:var(--radius);padding:16px 18px;margin-top:18px}
+.calc-box b{font-size:17px}
+.calc-row{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.calc-row:last-of-type{border-bottom:none}
+.calc-row .v{font-weight:900;white-space:nowrap}
+.calc-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.unit-wrap{display:flex;align-items:center;gap:10px}
+.unit-wrap input{flex:1}
+.unit{font-weight:700;white-space:nowrap}
+.privacy-note{background:#fbfcfd;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px;margin-top:16px}
+.privacy-note .en{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="brand">FLUENT<small>by EIGHTY ONE</small></div>
+<h1>マンション・戸建 購入希望フォーム<span class="en">Home Purchase Preference Form</span></h1>
+<p class="lead">購入をご希望の物件の条件と、資金・ローンのご希望をお聞かせください。内容はFLUENTが提携不動産会社へお渡しし、条件に合う物件をご提案します。</p>
+<p class="lead" lang="en" style="font-size:13.5px">Tell us the home you would like to buy in Japan, and your budget and loan preferences. FLUENT will pass your preferences to a partner real estate agent, who will propose properties that match.</p>
+<div><span class="time-badge">約5分で完了 <span class="en">/ Takes about 5 minutes</span></span></div>
+</div>
+</header>
+
+<div class="wrap">
+<div class="intro">
+<p>ほとんどの項目はタップで選ぶだけです。わからない項目は空欄のままで構いません。</p>
+<p class="en" lang="en">Most questions are tap-to-select. Feel free to leave anything you are unsure about blank.</p>
+<p class="draft-note">入力内容はこの端末に自動保存されます（途中で閉じても、同じ端末・ブラウザで続きから入力できます）<br><span lang="en">Your answers are auto-saved on this device, so you can come back and continue.</span></p>
+</div>
+
+<form id="prefForm" novalidate>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">1</div><h2>ご連絡先・現在の状況<span class="en">Your Contact Details &amp; Current Situation</span></h2></div>
+<div class="field" data-field="name">
+<label class="flabel" for="f-name">お名前<span class="req">必須</span><span class="en">Full name</span></label>
+<input type="text" id="f-name" name="name" autocomplete="name" placeholder="e.g. Yamada Taro">
+<p class="err-msg">お名前を入力してください / Please enter your name.</p></div>
+<div class="field" data-field="email">
+<label class="flabel" for="f-email">メールアドレス<span class="req">必須</span><span class="en">Email address</span></label>
+<input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="e.g. taro@example.com">
+<p class="err-msg">メールアドレスを入力してください / Please enter a valid email address.</p></div>
+<div class="field" data-field="phone">
+<label class="flabel" for="f-phone">電話番号 / WhatsApp<span class="opt-tag">任意</span><span class="en">Phone / WhatsApp (optional)</span></label>
+<input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. +81 90-0000-0000">
+</div>
+<div class="field" data-field="contact">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">連絡希望方法<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Preferred contact method</span></span>
+<div class="chips">
+<label><input type="radio" name="contact" value="メール"><span class="chip">メール<small>Email</small></span></label>
+<label><input type="radio" name="contact" value="LINE"><span class="chip">LINE</span></label>
+<label><input type="radio" name="contact" value="WhatsApp"><span class="chip">WhatsApp</span></label>
+<label><input type="radio" name="contact" value="電話"><span class="chip">電話<small>Phone</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="lineNameField" style="display:none">
+<div class="field" data-field="lineName">
+<label class="flabel" for="f-lineName">LINEの表示名<span class="opt-tag">任意</span><span class="en">Your LINE display name (optional)</span></label>
+<p class="hint">LINEでご連絡する際に、あなたのアカウントを見つけるために使います。<br><span lang="en">We use this to find your account when we contact you on LINE.</span></p><input type="text" id="f-lineName" name="lineName" placeholder="e.g. Taro Y.">
+</div>
+</div>
+<div class="field" data-field="referrer">
+<label class="flabel" for="f-referrer">紹介者<span class="opt-tag">任意</span><span class="en">Referred by (optional)</span></label>
+<input type="text" id="f-referrer" name="referrer" placeholder="e.g. Mr. Tanaka, ABC Company">
+</div>
+<div class="field" data-field="nationality">
+<label class="flabel" for="f-nationality">国籍<span class="opt-tag">任意</span><span class="en">Nationality (optional)</span></label>
+<input type="text" id="f-nationality" name="nationality" placeholder="e.g. United States">
+</div>
+<div class="field" data-field="residence">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">現在のお住まい<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Where do you live now?</span></span>
+<div class="chips">
+<label><input type="radio" name="residence" value="日本"><span class="chip">日本<small>Japan</small></span></label>
+<label><input type="radio" name="residence" value="海外"><span class="chip">海外<small>Outside Japan</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="visa">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">在留資格<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Residence status in Japan</span></span>
+<div class="chips">
+<label><input type="radio" name="visa" value="永住者"><span class="chip">永住者<small>Permanent resident</small></span></label>
+<label><input type="radio" name="visa" value="定住者"><span class="chip">定住者<small>Long-term resident</small></span></label>
+<label><input type="radio" name="visa" value="日本人の配偶者等"><span class="chip">日本人の配偶者等<small>Spouse of Japanese national</small></span></label>
+<label><input type="radio" name="visa" value="就労系（技術・人文知識・国際業務など）"><span class="chip">就労系<small>Work visa</small></span></label>
+<label><input type="radio" name="visa" value="経営・管理"><span class="chip">経営・管理<small>Business manager</small></span></label>
+<label><input type="radio" name="visa" value="高度専門職"><span class="chip">高度専門職<small>Highly skilled professional</small></span></label>
+<label><input type="radio" name="visa" value="留学"><span class="chip">留学<small>Student</small></span></label>
+<label><input type="radio" name="visa" value="短期滞在・観光"><span class="chip">短期滞在・観光<small>Temporary visitor</small></span></label>
+<label><input type="radio" name="visa" value="海外在住（在留資格なし）"><span class="chip">海外在住<small>Living overseas</small></span></label>
+<label><input type="radio" name="visa" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="yearsJapan">
+<label class="flabel" for="f-yearsJapan">日本在住年数<span class="opt-tag">任意</span><span class="en">Years living in Japan (optional)</span></label>
+<input type="number" id="f-yearsJapan" name="yearsJapan" inputmode="decimal" step="any" placeholder="e.g. 5">
+</div>
+<div class="field" data-field="language">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望言語<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Preferred language</span></span>
+<div class="chips">
+<label><input type="radio" name="language" value="日本語"><span class="chip">日本語<small>Japanese</small></span></label>
+<label><input type="radio" name="language" value="英語"><span class="chip">英語<small>English</small></span></label>
+<label><input type="radio" name="language" value="韓国語"><span class="chip">韓国語<small>Korean</small></span></label>
+<label><input type="radio" name="language" value="中国語（簡体字）"><span class="chip">中国語（簡体字）<small>Chinese (Simplified)</small></span></label>
+<label><input type="radio" name="language" value="中国語（繁体字）"><span class="chip">中国語（繁体字）<small>Chinese (Traditional)</small></span></label>
+<label><input type="radio" name="language" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</section>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">2</div><h2>購入の目的・時期<span class="en">Purpose &amp; Timing</span></h2></div>
+<div class="field" data-field="purpose">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">購入目的<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Purpose of purchase</span></span>
+<div class="chips">
+<label><input type="radio" name="purpose" value="自宅用"><span class="chip">自宅用<small>Own home</small></span></label>
+<label><input type="radio" name="purpose" value="セカンドハウス"><span class="chip">セカンドハウス<small>Second home</small></span></label>
+<label><input type="radio" name="purpose" value="投資用"><span class="chip">投資用<small>Investment</small></span></label>
+<label><input type="radio" name="purpose" value="家族用"><span class="chip">家族用<small>For family</small></span></label>
+<label><input type="radio" name="purpose" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="timing">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">購入希望時期<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">When would you like to buy?</span></span>
+<div class="chips">
+<label><input type="radio" name="timing" value="できるだけ早く"><span class="chip">できるだけ早く<small>ASAP</small></span></label>
+<label><input type="radio" name="timing" value="3ヶ月以内"><span class="chip">3ヶ月以内<small>Within 3 months</small></span></label>
+<label><input type="radio" name="timing" value="半年以内"><span class="chip">半年以内<small>Within 6 months</small></span></label>
+<label><input type="radio" name="timing" value="1年以内"><span class="chip">1年以内<small>Within 1 year</small></span></label>
+<label><input type="radio" name="timing" value="未定・情報収集中"><span class="chip">未定・情報収集中<small>Not decided yet</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="payment">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">購入方法<span class="req">必須</span><span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">How will you pay?</span></span>
+<div class="chips">
+<label><input type="radio" name="payment" value="住宅ローン希望"><span class="chip">住宅ローン希望<small>Mortgage loan</small></span></label>
+<label><input type="radio" name="payment" value="現金購入"><span class="chip">現金購入<small>Cash</small></span></label>
+<label><input type="radio" name="payment" value="未定・相談したい"><span class="chip">未定・相談したい<small>Not sure yet</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="preapprovalField" style="display:none">
+<div class="field" data-field="preapproval">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">住宅ローンの事前審査<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Mortgage pre-approval</span></span>
+<div class="chips">
+<label><input type="radio" name="preapproval" value="承認済み"><span class="chip">承認済み<small>Approved</small></span></label>
+<label><input type="radio" name="preapproval" value="申請中"><span class="chip">申請中<small>In progress</small></span></label>
+<label><input type="radio" name="preapproval" value="まだ"><span class="chip">まだ<small>Not yet</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">3</div><h2>希望物件<span class="en">The Property You Are Looking For</span></h2></div>
+<div class="field" data-field="ptype">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">物件タイプ<span class="req">必須</span><span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Property type</span></span>
+<div class="toggle2" role="radiogroup" aria-label="マンションか戸建か">
+<label><input type="radio" name="ptype" value="マンション"><span class="box"><b>マンション</b><span>Condominium</span></span></label>
+<label><input type="radio" name="ptype" value="戸建"><span class="box"><b>戸建</b><span>House</span></span></label>
+</div>
+<div style="margin-top:12px"><div class="chips">
+<label><input type="radio" name="ptype" value="どちらでも"><span class="chip">どちらでも<small>Either is fine</small></span></label>
+</div></div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="newUsed">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">新築・中古<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">New or pre-owned</span></span>
+<div class="chips">
+<label><input type="radio" name="newUsed" value="新築"><span class="chip">新築<small>Newly built</small></span></label>
+<label><input type="radio" name="newUsed" value="中古"><span class="chip">中古<small>Pre-owned</small></span></label>
+<label><input type="radio" name="newUsed" value="どちらでも"><span class="chip">どちらでも<small>Either</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="ward">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望エリア（複数選択可）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Preferred area — Tokyo wards (select all that apply)</span></span>
+<p class="hint">対応エリアは東京23区が中心です。その他の地域は「その他」を選んでご記入ください。<br><span lang="en">We mainly serve Tokyo’s 23 special wards. For other areas, select “Other” and tell us where.</span></p><div class="chips">
+<label><input type="checkbox" name="ward" value="港区"><span class="chip">港区<small>Minato</small></span></label>
+<label><input type="checkbox" name="ward" value="渋谷区"><span class="chip">渋谷区<small>Shibuya</small></span></label>
+<label><input type="checkbox" name="ward" value="目黒区"><span class="chip">目黒区<small>Meguro</small></span></label>
+<label><input type="checkbox" name="ward" value="世田谷区"><span class="chip">世田谷区<small>Setagaya</small></span></label>
+<label><input type="checkbox" name="ward" value="品川区"><span class="chip">品川区<small>Shinagawa</small></span></label>
+<label><input type="checkbox" name="ward" value="新宿区"><span class="chip">新宿区<small>Shinjuku</small></span></label>
+<label><input type="checkbox" name="ward" value="中央区"><span class="chip">中央区<small>Chuo</small></span></label>
+<label><input type="checkbox" name="ward" value="千代田区"><span class="chip">千代田区<small>Chiyoda</small></span></label>
+<label><input type="checkbox" name="ward" value="文京区"><span class="chip">文京区<small>Bunkyo</small></span></label>
+<label><input type="checkbox" name="ward" value="江東区"><span class="chip">江東区<small>Koto</small></span></label>
+<label><input type="checkbox" name="ward" value="大田区"><span class="chip">大田区<small>Ota</small></span></label>
+<label><input type="checkbox" name="ward" value="豊島区"><span class="chip">豊島区<small>Toshima</small></span></label>
+<label><input type="checkbox" name="ward" value="台東区"><span class="chip">台東区<small>Taito</small></span></label>
+<label><input type="checkbox" name="ward" value="中野区"><span class="chip">中野区<small>Nakano</small></span></label>
+<label><input type="checkbox" name="ward" value="杉並区"><span class="chip">杉並区<small>Suginami</small></span></label>
+<label><input type="checkbox" name="ward" value="練馬区"><span class="chip">練馬区<small>Nerima</small></span></label>
+<label><input type="checkbox" name="ward" value="板橋区"><span class="chip">板橋区<small>Itabashi</small></span></label>
+<label><input type="checkbox" name="ward" value="北区"><span class="chip">北区<small>Kita</small></span></label>
+<label><input type="checkbox" name="ward" value="荒川区"><span class="chip">荒川区<small>Arakawa</small></span></label>
+<label><input type="checkbox" name="ward" value="墨田区"><span class="chip">墨田区<small>Sumida</small></span></label>
+<label><input type="checkbox" name="ward" value="江戸川区"><span class="chip">江戸川区<small>Edogawa</small></span></label>
+<label><input type="checkbox" name="ward" value="足立区"><span class="chip">足立区<small>Adachi</small></span></label>
+<label><input type="checkbox" name="ward" value="葛飾区"><span class="chip">葛飾区<small>Katsushika</small></span></label>
+<label><input type="checkbox" name="ward" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="areaOtherField" style="display:none">
+<div class="field" data-field="areaOther">
+<label class="flabel" for="f-areaOther">その他のエリア<span class="opt-tag">任意</span><span class="en">Other area (optional)</span></label>
+<input type="text" id="f-areaOther" name="areaOther" placeholder="e.g. Yokohama, Kamakura, a specific neighbourhood">
+</div>
+</div>
+<div class="field" data-field="station">
+<label class="flabel" for="f-station">最寄り駅・沿線<span class="opt-tag">任意</span><span class="en">Nearest station / train line (optional)</span></label>
+<input type="text" id="f-station" name="station" placeholder="e.g. Roppongi Station, along the Yamanote Line">
+</div>
+<div class="field" data-field="walk">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">駅からの徒歩<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Walk from the station</span></span>
+<div class="chips">
+<label><input type="radio" name="walk" value="5分以内"><span class="chip">5分以内<small>≤ 5 min</small></span></label>
+<label><input type="radio" name="walk" value="10分以内"><span class="chip">10分以内<small>≤ 10 min</small></span></label>
+<label><input type="radio" name="walk" value="15分以内"><span class="chip">15分以内<small>≤ 15 min</small></span></label>
+<label><input type="radio" name="walk" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="mansionSizeField">
+<div class="field" data-field="sizeMansion">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">広さ（マンション・専有面積）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Size — condominium floor area</span></span>
+<div class="chips">
+<label><input type="radio" name="sizeMansion" value="〜50㎡"><span class="chip">〜50㎡</span></label>
+<label><input type="radio" name="sizeMansion" value="50〜70㎡"><span class="chip">50〜70㎡</span></label>
+<label><input type="radio" name="sizeMansion" value="70〜100㎡"><span class="chip">70〜100㎡</span></label>
+<label><input type="radio" name="sizeMansion" value="100〜150㎡"><span class="chip">100〜150㎡</span></label>
+<label><input type="radio" name="sizeMansion" value="150㎡〜"><span class="chip">150㎡〜</span></label>
+<label><input type="radio" name="sizeMansion" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</div>
+<div id="houseSizeField" style="display:none">
+<div class="field" data-field="sizeHouseLand">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">広さ（戸建・土地面積）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Size — house land area</span></span>
+<div class="chips">
+<label><input type="radio" name="sizeHouseLand" value="〜100㎡"><span class="chip">〜100㎡</span></label>
+<label><input type="radio" name="sizeHouseLand" value="100〜150㎡"><span class="chip">100〜150㎡</span></label>
+<label><input type="radio" name="sizeHouseLand" value="150〜200㎡"><span class="chip">150〜200㎡</span></label>
+<label><input type="radio" name="sizeHouseLand" value="200㎡〜"><span class="chip">200㎡〜</span></label>
+<label><input type="radio" name="sizeHouseLand" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="sizeHouseBuilding">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">広さ（戸建・建物面積）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Size — house building area</span></span>
+<div class="chips">
+<label><input type="radio" name="sizeHouseBuilding" value="〜80㎡"><span class="chip">〜80㎡</span></label>
+<label><input type="radio" name="sizeHouseBuilding" value="80〜120㎡"><span class="chip">80〜120㎡</span></label>
+<label><input type="radio" name="sizeHouseBuilding" value="120〜180㎡"><span class="chip">120〜180㎡</span></label>
+<label><input type="radio" name="sizeHouseBuilding" value="180㎡〜"><span class="chip">180㎡〜</span></label>
+<label><input type="radio" name="sizeHouseBuilding" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</div>
+<div class="field" data-field="sizeFree">
+<label class="flabel" for="f-sizeFree">希望の広さ（目安でOK）<span class="opt-tag">任意</span><span class="en">Ideal size, if you have one (optional)</span></label>
+<input type="text" id="f-sizeFree" name="sizeFree" placeholder="e.g. around 120 sqm">
+</div>
+<div class="field" data-field="layout">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">間取り（複数選択可）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Layout — tap all that apply</span></span>
+<div class="chips">
+<label><input type="checkbox" name="layout" value="1LDK"><span class="chip">1LDK</span></label>
+<label><input type="checkbox" name="layout" value="2LDK"><span class="chip">2LDK</span></label>
+<label><input type="checkbox" name="layout" value="3LDK"><span class="chip">3LDK</span></label>
+<label><input type="checkbox" name="layout" value="4LDK"><span class="chip">4LDK</span></label>
+<label><input type="checkbox" name="layout" value="5LDK以上"><span class="chip">5LDK以上<small>5LDK or more</small></span></label>
+<label><input type="checkbox" name="layout" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="floorField">
+<div class="field" data-field="floor">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望階数（マンション）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Preferred floor (condominium)</span></span>
+<div class="chips">
+<label><input type="radio" name="floor" value="低層（1〜3階）"><span class="chip">低層（1〜3階）<small>Low floor</small></span></label>
+<label><input type="radio" name="floor" value="中層（4〜9階）"><span class="chip">中層（4〜9階）<small>Mid floor</small></span></label>
+<label><input type="radio" name="floor" value="高層（10階以上）"><span class="chip">高層（10階以上）<small>High floor</small></span></label>
+<label><input type="radio" name="floor" value="最上階"><span class="chip">最上階<small>Top floor</small></span></label>
+<label><input type="radio" name="floor" value="1階でも可"><span class="chip">1階でも可<small>Ground floor OK</small></span></label>
+<label><input type="radio" name="floor" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="floorFree">
+<label class="flabel" for="f-floorFree">具体的な希望階があれば<span class="opt-tag">任意</span><span class="en">Specific floor, if any (optional)</span></label>
+<input type="text" id="f-floorFree" name="floorFree" placeholder="e.g. 10th floor or above">
+</div>
+</div>
+<div class="field" data-field="age">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">築年数<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Building age</span></span>
+<div class="chips">
+<label><input type="radio" name="age" value="新築・築5年以内"><span class="chip">新築・築5年以内<small>New / within 5 years</small></span></label>
+<label><input type="radio" name="age" value="築10年以内"><span class="chip">築10年以内<small>Within 10 years</small></span></label>
+<label><input type="radio" name="age" value="築20年以内"><span class="chip">築20年以内<small>Within 20 years</small></span></label>
+<label><input type="radio" name="age" value="築20年超でも可"><span class="chip">築20年超でも可<small>Over 20 years OK</small></span></label>
+<label><input type="radio" name="age" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="direction">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">向き<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Direction the unit faces</span></span>
+<div class="chips">
+<label><input type="radio" name="direction" value="南向き"><span class="chip">南向き<small>South</small></span></label>
+<label><input type="radio" name="direction" value="東向き"><span class="chip">東向き<small>East</small></span></label>
+<label><input type="radio" name="direction" value="西向き"><span class="chip">西向き<small>West</small></span></label>
+<label><input type="radio" name="direction" value="北向きでも可"><span class="chip">北向きでも可<small>North OK</small></span></label>
+<label><input type="radio" name="direction" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="parking">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">駐車場<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Parking</span></span>
+<div class="chips">
+<label><input type="radio" name="parking" value="必要"><span class="chip">必要<small>Needed</small></span></label>
+<label><input type="radio" name="parking" value="不要"><span class="chip">不要<small>Not needed</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="parkingDetail" style="display:none">
+<div class="field" data-field="vcount">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">駐車台数<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Number of spaces</span></span>
+<div class="chips">
+<label><input type="radio" name="vcount" value="1台"><span class="chip">1台<small>1</small></span></label>
+<label><input type="radio" name="vcount" value="2台"><span class="chip">2台<small>2</small></span></label>
+<label><input type="radio" name="vcount" value="3台以上"><span class="chip">3台以上<small>3 or more</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</div>
+<div class="field" data-field="pet">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">ペット（複数選択可）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Pets — tap all that apply</span></span>
+<div class="chips">
+<label><input type="checkbox" name="pet" value="なし"><span class="chip">なし<small>None</small></span></label>
+<label><input type="checkbox" name="pet" value="犬"><span class="chip">犬<small>Dog</small></span></label>
+<label><input type="checkbox" name="pet" value="猫"><span class="chip">猫<small>Cat</small></span></label>
+<label><input type="checkbox" name="pet" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="renovation">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">リノベーション<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Renovation</span></span>
+<div class="chips">
+<label><input type="radio" name="renovation" value="リノベーション済み希望"><span class="chip">リノベーション済み希望<small>Renovated</small></span></label>
+<label><input type="radio" name="renovation" value="未リノベーションでも可（自分で直す）"><span class="chip">未リノベーションでも可<small>Unrenovated OK</small></span></label>
+<label><input type="radio" name="renovation" value="どちらでも"><span class="chip">どちらでも<small>Either</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+</section>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">4</div><h2>資金・ローン条件<span class="en">Budget &amp; Loan Preferences</span></h2></div>
+<div class="field" data-field="priceMax">
+<label class="flabel" for="f-priceMax">希望価格（上限）<span class="en">Maximum purchase price</span></label>
+<p class="hint">万円単位でご入力ください。例：8,000万円の場合は「8000」<br><span lang="en">Please enter in units of ¥10,000. For ¥80,000,000, enter “8000”.</span></p><div class="unit-wrap"><input type="number" id="f-priceMax" name="priceMax" inputmode="decimal" min="0" step="any" placeholder="e.g. 8000 (= ¥80,000,000)"><span class="unit">万円</span></div>
+</div>
+<div class="field" data-field="downPayment">
+<label class="flabel" for="f-downPayment">予定頭金<span class="en">Planned down payment</span></label>
+<div class="unit-wrap"><input type="number" id="f-downPayment" name="downPayment" inputmode="decimal" min="0" step="any" placeholder="e.g. 1600 (= ¥16,000,000)"><span class="unit">万円</span></div>
+</div>
+<div id="loanFields" style="display:none">
+<div class="field" data-field="monthly">
+<label class="flabel" for="f-monthly">希望月額支払額<span class="en">Preferred monthly payment</span></label>
+<div class="unit-wrap"><input type="number" id="f-monthly" name="monthly" inputmode="decimal" min="0" step="any" placeholder="e.g. 25 (= ¥250,000 / month)"><span class="unit">万円</span></div>
+</div>
+<div class="field" data-field="monthlyIncludes">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望月額に管理費・修繕積立金は含みますか<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Does that monthly amount include management / repair reserve fees?</span></span>
+<div class="chips">
+<label><input type="radio" name="monthlyIncludes" value="含む"><span class="chip">含む<small>Included</small></span></label>
+<label><input type="radio" name="monthlyIncludes" value="含まない（ローン返済のみ）"><span class="chip">含まない<small>Loan repayment only</small></span></label>
+<label><input type="radio" name="monthlyIncludes" value="未定"><span class="chip">未定<small>Not sure</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="term">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望返済期間<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Preferred loan term</span></span>
+<div class="chips">
+<label><input type="radio" name="term" value="20年"><span class="chip">20年<small>20 years</small></span></label>
+<label><input type="radio" name="term" value="25年"><span class="chip">25年<small>25 years</small></span></label>
+<label><input type="radio" name="term" value="30年"><span class="chip">30年<small>30 years</small></span></label>
+<label><input type="radio" name="term" value="35年"><span class="chip">35年<small>35 years</small></span></label>
+<label><input type="radio" name="term" value="できるだけ長く"><span class="chip">できるだけ長く<small>As long as possible</small></span></label>
+<label><input type="radio" name="term" value="未定"><span class="chip">未定<small>Not sure</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="calc-box" id="calcBox" style="display:none" aria-live="polite">
+<b>入力内容からの目安 / A rough guide from your answers</b>
+<div class="calc-row"><span>借入希望額（希望価格－頭金）<br><span lang="en" style="color:var(--muted);font-size:13px">Loan amount (price − down payment)</span></span><span class="v" id="calcLoan">—</span></div>
+<div class="calc-row"><span>概算月額返済額<br><span lang="en" style="color:var(--muted);font-size:13px">Estimated monthly repayment</span></span><span class="v" id="calcMonthly">—</span></div>
+<div class="calc-row" id="calcDiffRow" style="display:none"><span>希望月額との差<br><span lang="en" style="color:var(--muted);font-size:13px">Difference from your preferred monthly payment</span></span><span class="v" id="calcDiff">—</span></div>
+<p class="calc-note">金利年1.0％・元利均等返済で計算した概算です（管理費・修繕積立金・固定資産税などは含みません）。実際の金利・借入可否は金融機関の審査によります。<br><span lang="en">Estimated at 1.0% annual interest, equal monthly payments, excluding management fees and taxes. Actual rates and approval depend on the lender’s screening.</span></p>
+</div>
+<div class="field" data-field="income">
+<label class="flabel" for="f-income">昨年度年収<span class="en">Last year’s annual income</span></label>
+<div class="unit-wrap"><input type="number" id="f-income" name="income" inputmode="decimal" min="0" step="any" placeholder="e.g. 1000 (= ¥10,000,000)"><span class="unit">万円</span></div>
+</div>
+<div class="field" data-field="tenure">
+<label class="flabel" for="f-tenure">勤続年数<span class="en">Years at current employer</span></label>
+<p class="hint">現在の勤務先での勤続年数をご入力ください（例：3年6ヶ月は「3.5」）<br><span lang="en">Years with your current employer (e.g. 3 years 6 months = “3.5”).</span></p><input type="number" id="f-tenure" name="tenure" inputmode="decimal" step="any" placeholder="e.g. 5">
+</div>
+<div class="field" data-field="employment">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">雇用形態<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Employment type</span></span>
+<div class="chips">
+<label><input type="radio" name="employment" value="正社員"><span class="chip">正社員<small>Full-time employee</small></span></label>
+<label><input type="radio" name="employment" value="契約社員・派遣社員"><span class="chip">契約社員・派遣社員<small>Contract / dispatched</small></span></label>
+<label><input type="radio" name="employment" value="公務員"><span class="chip">公務員<small>Public servant</small></span></label>
+<label><input type="radio" name="employment" value="会社経営者・役員"><span class="chip">会社経営者・役員<small>Company owner / executive</small></span></label>
+<label><input type="radio" name="employment" value="自営業・フリーランス"><span class="chip">自営業・フリーランス<small>Self-employed / freelance</small></span></label>
+<label><input type="radio" name="employment" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div class="field" data-field="otherDebt">
+<label class="flabel" for="f-otherDebt">他の借入の月額返済額<span class="en">Monthly repayments on other loans (optional)</span></label>
+<p class="hint">自動車ローン・カードローンなど。なければ空欄で構いません。<br><span lang="en">Car loans, card loans, etc. Leave blank if none.</span></p><div class="unit-wrap"><input type="number" id="f-otherDebt" name="otherDebt" inputmode="decimal" min="0" step="any" placeholder="e.g. 3 (= ¥30,000 / month)"><span class="unit">万円</span></div>
+</div>
+<div class="field" data-field="coBorrower">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">共同購入者・連帯債務者<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Co-buyer / joint borrower</span></span>
+<div class="chips">
+<label><input type="radio" name="coBorrower" value="あり"><span class="chip">あり<small>Yes</small></span></label>
+<label><input type="radio" name="coBorrower" value="なし"><span class="chip">なし<small>No</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
+<div id="coBorrowerDetail" style="display:none">
+<div class="field" data-field="coIncome">
+<label class="flabel" for="f-coIncome">共同購入者の昨年度年収<span class="en">Co-buyer’s last year’s annual income</span></label>
+<div class="unit-wrap"><input type="number" id="f-coIncome" name="coIncome" inputmode="decimal" min="0" step="any" placeholder="e.g. 600 (= ¥6,000,000)"><span class="unit">万円</span></div>
+</div>
+<div class="field" data-field="coRelation">
+<label class="flabel" for="f-coRelation">共同購入者との関係<span class="opt-tag">任意</span><span class="en">Relationship to co-buyer (optional)</span></label>
+<input type="text" id="f-coRelation" name="coRelation" placeholder="e.g. Spouse">
+</div>
+</div>
+<div class="privacy-note">
+<p style="margin:0">年収・勤続年数などの情報は、住宅ローンの相談と物件提案のためにのみ使用し、同意なく第三者へ提供しません。</p>
+<p class="en" lang="en" style="margin:4px 0 0">Your income and employment details are used only for mortgage consultation and property proposals, and are not shared with third parties without your consent.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">5</div><h2>その他の希望・こだわり<span class="opt-tag">任意</span><span class="en">Anything Else? (optional)</span></h2></div>
+<div class="field">
+<label class="flabel" for="f-notes">自由記入<span class="en">Free text</span></label>
+<textarea id="f-notes" name="notes" placeholder="e.g. South-facing, auto-lock required, near an international school, quiet residential area, view of Tokyo Tower"></textarea>
+</div>
+</section>
+
+<section class="card">
+<div class="sec-head"><div class="sec-num">6</div><h2>情報提供への同意<span class="req">必須</span><span class="en">Consent</span></h2></div>
+<div class="field consent" data-field="consent" style="margin-top:0">
+<label>
+<input type="checkbox" id="f-consent" name="consent">
+<span class="ct">入力内容を、提携不動産会社への紹介および住宅ローン相談のために、提携不動産会社・金融機関へ提供することに同意します
+<span class="en">I agree that the details I provide may be shared with partner real estate agents and financial institutions for property introductions and mortgage consultation.</span>
+</span>
+</label>
+<p class="err-msg">送信には同意が必要です / Your consent is required to continue.</p>
+</div>
+</section>
+
+<div class="submit-area">
+<button type="submit" class="btn btn-primary"><span>入力内容を確認する<span class="en">Review my answers</span></span></button>
+<p class="submit-note">確認画面が表示されると、内容はそのまま自動で送信されます。メールアプリを開く必要はありません。<br><span lang="en">Once you submit, your answers are sent automatically — no need to open a mail app.</span></p>
+</div>
+</form>
+
+<div id="summaryView">
+<div class="done-banner">
+<h2 id="doneTitle">送信しています…</h2>
+<p lang="en" id="doneMsgEn">Sending your request to FLUENT…</p>
+<p id="doneMsgJa">そのままお待ちください。メールアプリを開く必要はありません。</p>
+<p lang="en" id="doneMsgEn2">Please wait — there is no need to open a mail app.</p>
+</div>
+
+<div id="lineConnect" style="display:none;margin-top:16px;background:#fff;border:2px solid #06c755;border-radius:6px;padding:18px">
+<a class="btn btn-line" id="lineSendBtn" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:20px"><span>LINEで入力内容を送る<span class="en">Send my answers on LINE</span></span></a>
+<a class="btn btn-line" id="lineBtn" href="https://line.me/R/ti/p/@060grjth" target="_blank" rel="noopener" style="min-height:56px;font-size:17px;margin-top:10px;background:#fff;color:#06c755;border:2px solid #06c755"><span>LINEでつながる（友だち追加）<span class="en">Connect on LINE (add us first)</span></span></a>
+<p class="submit-note" style="text-align:left;margin-top:12px">一番上のボタンを押すと、LINEのトーク画面に、ご入力内容が入った状態で開きます。そのまま送信していただければ、担当者がトークで内容を確認できます。年収などの詳しい情報はLINEには含まれません。まだ友だち追加をしていない方は、先に2番目のボタンからFLUENTのLINEアカウント（FLUENT AI Concierge）を友だち追加してください。<br><span lang="en">Tap the top button to open a LINE chat with your answers already filled in — just press send. Detailed information such as income is not included in the LINE message. If you have not added us yet, please use the second button to add FLUENT on LINE first.</span></p>
+</div>
+
+<div class="summary-box">
+<h2>入力内容のまとめ<span class="en">Summary of your answers</span></h2>
+<pre id="summaryText"></pre>
+<div class="send-error" id="sendError" style="display:none">自動送信できませんでした。お手数ですが、下のボタンからメールでお送りください。<br><span lang="en">Automatic sending failed. Please send your answers using the email button below instead.</span></div>
+<div class="stack">
+<a class="btn btn-primary" id="mailBtn" href="#"><span>メールで送信する<span class="en">Send by email (opens your mail app)</span></span></a>
+<button type="button" class="btn btn-ghost" id="copyBtn"><span>内容をコピー<span class="en">Copy the summary</span></span></button>
+<button type="button" class="btn btn-ghost" id="backBtn"><span>戻って修正する<span class="en">Back to the form</span></span></button>
+</div>
+<div class="toast" id="toast">コピーしました / Copied</div>
+<p class="submit-note">送信先：FLUENT（hello@fluent.co.jp）。内容は提携不動産会社へお渡しします。<br><span lang="en">Recipient: FLUENT (hello@fluent.co.jp). Your summary will be forwarded to the partner agent.</span></p>
+</div>
+</div>
+
+<footer>
+運営：<b>FLUENT</b>（株式会社EIGHTY ONE）<br>
+<span lang="en">Operated by FLUENT (EIGHTY ONE Inc.)</span><br>
+FLUENTは不動産仲介および融資の保証を行いません。物件の紹介・契約は提携会社が、融資の審査は金融機関が行います。<br>
+<span lang="en">FLUENT does not act as a real estate broker and does not guarantee any loan. Property introductions and contracts are handled by partner companies, and loan screening by financial institutions.</span>
+</footer>
+</div>
+
+
+<script>
+(function(){
+const LINE_ADD_URL = "https://line.me/R/ti/p/@060grjth";
+var KEY='fluent-purchase-preferences-v1';
+var form=document.getElementById('prefForm');
+
+function val(name){var el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function vals(name){var out=[];form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){out.push(el.value);});return out;}
+function txt(name){var el=form.querySelector('[name="'+name+'"]');return el?el.value.trim():'';}
+function num(name){var v=parseFloat(txt(name).replace(/,/g,''));return isNaN(v)?null:v;}
+function dash(s){return s?s:'—（未記入）';}
+function fmtMan(man){
+if(man===null||man===undefined||isNaN(man))return '—';
+if(man>0&&man<1)return Math.round(man*10000).toLocaleString()+'円';
+var yen=Math.round(man*10000);
+if(man>=10000){var oku=Math.floor(man/10000);var rest=Math.round(man%10000);
+return oku.toLocaleString()+'億'+(rest?rest.toLocaleString()+'万':'')+'円';}
+return Math.round(man).toLocaleString()+'万円';
+}
+function fmtMan1(man){
+  if(man===null||man===undefined||isNaN(man))return '—';
+  return (Math.round(man*10)/10).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+'万円';
+}
+function termYears(){
+var t=val('term');
+if(t==='20年')return 20; if(t==='25年')return 25; if(t==='30年')return 30;
+return 35;
+}
+function loanCalc(){
+var price=num('priceMax'), down=num('downPayment');
+if(price===null)return null;
+var loan=price-(down||0);
+if(loan<0)loan=0;
+var years=termYears(), r=0.01/12, n=years*12;
+var monthlyMan=loan>0? loan*r/(1-Math.pow(1+r,-n)): 0;
+return {loan:loan, monthlyMan:monthlyMan, years:years};
+}
+
+/* ---------- conditional UI ---------- */
+function syncAll(){
+var ptype=val('ptype');
+var isHouse=(ptype==='戸建'), isMansion=(ptype==='マンション');
+document.getElementById('floorField').style.display=isHouse?'none':'block';
+document.getElementById('mansionSizeField').style.display=isHouse?'none':'block';
+document.getElementById('houseSizeField').style.display=isMansion?'none':'block';
+var pay=val('payment');
+var isLoan=(pay==='住宅ローン希望');
+document.getElementById('loanFields').style.display=isLoan?'block':'none';
+document.getElementById('preapprovalField').style.display=isLoan?'block':'none';
+document.getElementById('coBorrowerDetail').style.display=(val('coBorrower')==='あり')?'block':'none';
+document.getElementById('parkingDetail').style.display=(val('parking')==='必要')?'block':'none';
+document.getElementById('lineNameField').style.display=(val('contact')==='LINE')?'block':'none';
+var other=form.querySelector('input[name="ward"][value="その他"]');
+document.getElementById('areaOtherField').style.display=(other&&other.checked)?'block':'none';
+syncCalc();
+}
+function syncCalc(){
+var box=document.getElementById('calcBox');
+var c=loanCalc();
+if(!c||val('payment')!=='住宅ローン希望'){box.style.display='none';return;}
+box.style.display='block';
+document.getElementById('calcLoan').textContent=fmtMan(c.loan);
+document.getElementById('calcMonthly').textContent='約'+fmtMan1(c.monthlyMan)+'／月（'+c.years+'年返済）';
+var want=num('monthly'), row=document.getElementById('calcDiffRow');
+if(want!==null){
+row.style.display='flex';
+var diff=c.monthlyMan-want;
+var sign=diff>0?'概算が約'+fmtMan(diff)+'上回ります':(diff<0?'希望月額の範囲内です（約'+fmtMan(-diff)+'の余裕）':'ほぼ一致します');
+document.getElementById('calcDiff').textContent=sign;
+}else{row.style.display='none';}
+}
+function syncPets(changed){
+var none=form.querySelector('input[name="pet"][value="なし"]');
+var others=form.querySelectorAll('input[name="pet"]:not([value="なし"])');
+if(changed===none&&none.checked){others.forEach(function(o){o.checked=false;});}
+else if(changed&&changed!==none&&changed.checked){none.checked=false;}
+}
+
+/* ---------- draft persistence ---------- */
+function collect(){
+var d={};
+form.querySelectorAll('input,textarea').forEach(function(el){
+if(!el.name)return;
+if(el.type==='radio'){if(el.checked)d[el.name]=el.value;}
+else if(el.type==='checkbox'){
+if(el.name==='consent'){d.consent=el.checked;}
+else{d[el.name]=d[el.name]||[];if(el.checked)d[el.name].push(el.value);}
+}else{d[el.name]=el.value;}
+});
+return d;
+}
+var saveTimer=null;
+var sentOk=false;
+function save(){
+  if(sentOk)return;
+clearTimeout(saveTimer);
+saveTimer=setTimeout(function(){
+if(sentOk)return;
+try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}
+},200);
+}
+function restore(){
+var raw=null;
+try{raw=localStorage.getItem(KEY);}catch(e){}
+if(!raw)return;
+var d; try{d=JSON.parse(raw);}catch(e){return;}
+Object.keys(d).forEach(function(name){
+var v=d[name];
+form.querySelectorAll('[name="'+name+'"]').forEach(function(el){
+if(el.type==='radio'){el.checked=(el.value===v);}
+else if(el.type==='checkbox'){
+if(name==='consent'){el.checked=!!v;}
+else{el.checked=Array.isArray(v)&&v.indexOf(el.value)>-1;}
+}else{el.value=v||'';}
+});
+});
+}
+restore(); syncAll();
+form.addEventListener('input',function(){syncCalc();save();});
+form.addEventListener('change',function(e){
+if(e.target.name==='pet')syncPets(e.target);
+syncAll(); save();
+});
+
+/* ---------- summary ---------- */
+function areaStr(){
+var list=vals('ward').filter(function(w){return w!=='その他';});
+var s=list.join('、');
+if(vals('ward').indexOf('その他')>-1){s+=(s?'、':'')+'その他'+(txt('areaOther')?'：'+txt('areaOther'):'');}
+return s;
+}
+function buildSummary(){
+var L=[];
+L.push('マンション・戸建 購入希望条件');
+L.push('──────────────────');
+L.push('■ お名前：'+dash(txt('name')));
+L.push('■ メールアドレス：'+dash(txt('email')));
+L.push('■ 電話番号／WhatsApp：'+dash(txt('phone')));
+L.push('■ 連絡希望方法：'+dash(val('contact')));
+if(txt('lineName'))L.push('■ LINEの表示名：'+txt('lineName'));
+if(txt('referrer'))L.push('■ 紹介者：'+txt('referrer'));
+if(txt('nationality'))L.push('■ 国籍：'+txt('nationality'));
+L.push('■ 現在のお住まい：'+dash(val('residence')));
+L.push('■ 在留資格：'+dash(val('visa')));
+if(txt('yearsJapan'))L.push('■ 日本在住年数：'+txt('yearsJapan')+'年');
+L.push('■ 希望言語：'+dash(val('language')));
+L.push('');
+L.push('■ 購入目的：'+dash(val('purpose')));
+L.push('■ 購入希望時期：'+dash(val('timing')));
+L.push('■ 購入方法：'+dash(val('payment')));
+if(val('payment')==='住宅ローン希望')L.push('■ 事前審査：'+dash(val('preapproval')));
+L.push('');
+L.push('■ 物件タイプ：'+dash(val('ptype')));
+L.push('■ 新築・中古：'+dash(val('newUsed')));
+L.push('■ 希望エリア：'+dash(areaStr()));
+L.push('■ 最寄り駅・沿線：'+dash(txt('station')));
+L.push('■ 駅徒歩：'+dash(val('walk')));
+if(val('ptype')!=='戸建')L.push('■ 広さ（専有面積）：'+dash(val('sizeMansion')));
+if(val('ptype')!=='マンション'){
+L.push('■ 広さ（土地面積）：'+dash(val('sizeHouseLand')));
+L.push('■ 広さ（建物面積）：'+dash(val('sizeHouseBuilding')));
+}
+if(txt('sizeFree'))L.push('　希望の広さ（目安）：'+txt('sizeFree'));
+L.push('■ 間取り：'+dash(vals('layout').join('、')));
+if(val('ptype')!=='戸建'){
+L.push('■ 希望階数：'+dash(val('floor'))+(txt('floorFree')?'（'+txt('floorFree')+'）':''));
+}
+L.push('■ 築年数：'+dash(val('age')));
+L.push('■ 向き：'+dash(val('direction')));
+L.push('■ 駐車場：'+dash(val('parking'))+(val('parking')==='必要'&&val('vcount')?'（'+val('vcount')+'）':''));
+L.push('■ ペット：'+dash(vals('pet').join('、')));
+L.push('■ リノベーション：'+dash(val('renovation')));
+L.push('');
+L.push('■ 希望価格（上限）：'+(num('priceMax')!==null?fmtMan(num('priceMax')):'—（未記入）'));
+L.push('■ 予定頭金：'+(num('downPayment')!==null?fmtMan(num('downPayment')):'—（未記入）'));
+if(val('payment')==='住宅ローン希望'){
+var c=loanCalc();
+if(c){
+L.push('■ 借入希望額（価格－頭金）：'+fmtMan(c.loan));
+L.push('■ 概算月額返済額：約'+fmtMan1(c.monthlyMan)+'／月（金利年1.0％・'+c.years+'年・元利均等の概算）');
+}
+L.push('■ 希望月額支払額：'+(num('monthly')!==null?fmtMan(num('monthly'))+'／月':'—（未記入）'));
+L.push('■ 希望月額に管理費等を含むか：'+dash(val('monthlyIncludes')));
+L.push('■ 希望返済期間：'+dash(val('term')));
+L.push('■ 昨年度年収：'+(num('income')!==null?fmtMan(num('income')):'—（未記入）'));
+L.push('■ 勤続年数：'+(txt('tenure')?txt('tenure')+'年':'—（未記入）'));
+L.push('■ 雇用形態：'+dash(val('employment')));
+L.push('■ 他の借入の月額返済額：'+(num('otherDebt')!==null?fmtMan(num('otherDebt'))+'／月':'—（未記入）'));
+L.push('■ 共同購入者・連帯債務者：'+dash(val('coBorrower')));
+if(val('coBorrower')==='あり'){
+L.push('　共同購入者の昨年度年収：'+(num('coIncome')!==null?fmtMan(num('coIncome')):'—（未記入）'));
+if(txt('coRelation'))L.push('　共同購入者との関係：'+txt('coRelation'));
+}
+}
+L.push('');
+L.push('■ その他の希望・こだわり：');
+L.push(txt('notes')?txt('notes'):'—（未記入）');
+L.push('──────────────────');
+L.push('※本内容は、提携不動産会社への紹介および住宅ローン相談のため、提携不動産会社・金融機関へ提供することに本人が同意済みです。');
+return L.join('\n');
+}
+/* LINE summary excludes income / employment details for privacy. */
+function buildLineSummary(){
+var L=[''];
+function add(label,v){if(v)L.push(label+'：'+v);}
+add('名前',txt('name')); add('メール',txt('email')); add('電話',txt('phone'));
+add('連絡希望',val('contact')); add('LINE表示名',txt('lineName')); add('紹介者',txt('referrer'));
+add('在留資格',val('visa')); add('購入目的',val('purpose')); add('時期',val('timing'));
+add('購入方法',val('payment')); add('タイプ',val('ptype')); add('新築・中古',val('newUsed'));
+add('エリア',areaStr()); add('最寄り駅・沿線',txt('station')); add('駅徒歩',val('walk'));
+if(val('ptype')!=='戸建')add('広さ（専有）',val('sizeMansion'));
+if(val('ptype')!=='マンション'){add('土地面積',val('sizeHouseLand'));add('建物面積',val('sizeHouseBuilding'));}
+add('間取り',vals('layout').join('、'));
+if(val('ptype')!=='戸建')add('希望階数',val('floor'));
+if(num('priceMax')!==null)add('希望価格（上限）',fmtMan(num('priceMax')));
+if(num('downPayment')!==null)add('予定頭金',fmtMan(num('downPayment')));
+if(val('payment')==='住宅ローン希望'&&num('monthly')!==null)add('希望月額',fmtMan(num('monthly'))+'／月');
+add('その他',txt('notes'));
+L.push('※年収等の詳細はフォーム送信内容をご確認ください');
+return L.join('\n');
+}
+function setLineLinks(){
+if(LINE_ADD_URL){
+document.getElementById('lineBtn').href=LINE_ADD_URL;
+document.getElementById('lineConnect').style.display='block';
+var lb=document.getElementById('lineSendBtn');
+if(lb)lb.href='https://line.me/R/oaMessage/@060grjth/?'+encodeURIComponent(buildLineSummary());
+}
+}
+
+/* ---------- automatic sending (Google Apps Script receiver) ---------- */
+var mailBtn=document.getElementById('mailBtn');
+var copyBtnEl=document.getElementById('copyBtn');
+var backBtnEl=document.getElementById('backBtn');
+var sendErrorEl=document.getElementById('sendError');
+var sending=false;
+function setBtnLabel(btn,ja,en){btn.innerHTML='<span>'+ja+'<span class="en">'+en+'</span></span>';}
+function setBanner(title,en,ja,en2){
+document.getElementById('doneTitle').textContent=title;
+document.getElementById('doneMsgEn').textContent=en;
+document.getElementById('doneMsgJa').textContent=ja;
+document.getElementById('doneMsgEn2').textContent=en2;
+}
+function sendAuto(summary){
+if(sending)return;
+sending=true;
+sendErrorEl.style.display='none';
+setLineLinks();
+setBanner('送信しています…','Sending your request to FLUENT…','そのままお待ちください。メールアプリを開く必要はありません。','Please wait — there is no need to open a mail app.');
+mailBtn.style.display='';
+mailBtn.removeAttribute('href');
+mailBtn.classList.add('is-disabled');
+setBtnLabel(mailBtn,'送信中…','Sending…');
+copyBtnEl.style.display='none';
+backBtnEl.style.display='none';
+var ctrl=('AbortController' in window)?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+fetch('https://script.google.com/macros/s/AKfycbyxhC4CDjxgt8tnSMc9eCXIqeyrD_GcFewQXHk0Qv-eg8rTDRKjVfvqV_evhq-vG4rQOA/exec',{
+method:'POST',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify({
+name:txt('name'),
+email:txt('email'),
+message:summary,
+_subject:'\u3010FLUENT\u3011購入希望条件 / Home Purchase Preferences',
+_template:'table',
+_captcha:'false'
+}),
+signal:ctrl?ctrl.signal:undefined
+}).then(function(res){
+if(timer)clearTimeout(timer);
+if(!res.ok)throw new Error('send failed');
+return res.json().catch(function(){return {};});
+}).then(function(data){
+if(data&&data.success==='false')throw new Error('send failed');
+sending=false;
+sentOk=true;
+clearTimeout(saveTimer);
+try{localStorage.removeItem(KEY);}catch(e){}
+setBanner('送信が完了しました','Your request has been sent.','ご入力ありがとうございました。内容を受け付けました。FLUENTより、ご希望の連絡方法にてご連絡いたします。','Thank you. FLUENT will be in touch via your preferred contact method.');
+mailBtn.style.display='none';
+copyBtnEl.style.display='none';
+backBtnEl.style.display='none';
+setLineLinks();
+}).catch(function(){
+if(timer)clearTimeout(timer);
+sending=false;
+setBanner('送信できませんでした','We could not send your request automatically.','お手数ですが、下の「メールで送信する」ボタンからお送りください。','Please use the “Send by email” button below instead.');
+sendErrorEl.style.display='block';
+mailBtn.classList.remove('is-disabled');
+setBtnLabel(mailBtn,'メールで送信する','Send by email (opens your mail app)');
+var subject='購入希望条件 / Home Purchase Preferences';
+mailBtn.href='mailto:hello@fluent.co.jp?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(summary);
+copyBtnEl.style.display='';
+backBtnEl.style.display='';
+});
+}
+
+/* ---------- validation & submit ---------- */
+function setErr(name,bad){
+var f=form.querySelector('[data-field="'+name+'"]');
+if(f)f.classList.toggle('error',bad);
+return!bad;
+}
+form.addEventListener('submit',function(e){
+e.preventDefault();
+var ok=true, firstBad=null;
+if(!setErr('name',!txt('name'))){ok=false;firstBad=firstBad||'name';}
+var em=txt('email');
+if(!setErr('email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))){ok=false;firstBad=firstBad||'email';}
+if(!setErr('payment',!val('payment'))){ok=false;firstBad=firstBad||'payment';}
+if(!setErr('ptype',!val('ptype'))){ok=false;firstBad=firstBad||'ptype';}
+var consent=document.getElementById('f-consent');
+if(!setErr('consent',!consent.checked)){ok=false;firstBad=firstBad||'consent';}
+if(!ok){
+var target=form.querySelector('[data-field="'+firstBad+'"]');
+if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+return;
+}
+var summary=buildSummary();
+document.getElementById('summaryText').textContent=summary;
+form.style.display='none';
+document.querySelector('.intro').style.display='none';
+document.getElementById('summaryView').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+sendAuto(summary);
+});
+['name','email','payment','ptype','consent'].forEach(function(n){
+form.addEventListener('change',function(){var f=form.querySelector('[data-field="'+n+'"]');if(f)f.classList.remove('error');});
+form.addEventListener('input',function(){var f=form.querySelector('[data-field="'+n+'"]');if(f)f.classList.remove('error');});
+});
+
+/* ---------- summary actions ---------- */
+document.getElementById('backBtn').addEventListener('click',function(){
+document.getElementById('summaryView').style.display='none';
+form.style.display='block';
+document.querySelector('.intro').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+var text=document.getElementById('summaryText').textContent;
+var toast=document.getElementById('toast');
+function done(){toast.style.display='block';setTimeout(function(){toast.style.display='none';},2500);}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+}else{fallback();}
+function fallback(){
+var ta=document.createElement('textarea');
+ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');done();}catch(e){}
+document.body.removeChild(ta);
+}
+});
+})();
+</script>
+</body>
+</html>
+
