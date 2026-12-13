@@ -60,14 +60,14 @@ input:focus,textarea:focus,select:focus{outline:3px solid #bcd2ea;outline-offset
 @media(max-width:520px){.row2,.row3{grid-template-columns:1fr}}
 
 /* Big toggle */
-.toggle2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.toggle2 label{cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.toggle2 input{width:22px;height:22px;flex:none;margin:12px 0 -34px;position:relative;z-index:2;accent-color:var(--navy)}
-.toggle2 .box{border:2px solid var(--line);border-radius:var(--radius);padding:42px 12px 16px;width:100%;text-align:center;min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:border-color .15s,background.15s}
-.toggle2 .box b{font-size:22px;display:block}
-.toggle2 .box span{font-size:13px;color:var(--muted)}
-.toggle2 input:checked+.box{border-color:var(--navy);background:var(--accent-soft)}
-.toggle2 input:focus-visible+.box{outline:3px solid #bcd2ea;outline-offset:2px}
+.toggle3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.toggle3 label{cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.toggle3 input{width:22px;height:22px;flex:none;margin:12px 0 -34px;position:relative;z-index:2;accent-color:var(--navy)}
+.toggle3 .box{border:2px solid var(--line);border-radius:var(--radius);padding:42px 6px 14px;width:100%;text-align:center;min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:border-color .15s,background.15s}
+.toggle3 .box b{font-size:19px;display:block}
+.toggle3 .box span{font-size:13px;color:var(--muted)}
+.toggle3 input:checked+.box{border-color:var(--navy);background:var(--accent-soft)}
+.toggle3 input:focus-visible+.box{outline:3px solid #bcd2ea;outline-offset:2px}
 
 /* Chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -81,7 +81,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid #bcd2ea;outline-offset
 
 /* Errors */
 .field.error input[type=text],.field.error input[type=email],.field.error input[type=tel]{border-color:var(--red);background:var(--red-bg)}
-.field.error .chips,.field.error .toggle2{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.field.error .chips,.field.error .toggle3{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
 .err-msg{display:none;color:var(--red);font-size:14px;font-weight:700;margin-top:8px}
 .field.error .err-msg{display:block}
 .consent.error{background:var(--red-bg);border-color:var(--red)!important}
@@ -146,11 +146,12 @@ footer b{color:var(--ink)}
 
 <!-- 1 種類 -->
 <section class="card">
-<div class="sec-head"><div class="sec-num">1</div><h2>ご希望の種類<span class="req">必須</span><span class="en">Rent or Buy</span></h2></div>
+<div class="sec-head"><div class="sec-num">1</div><h2>ご希望の種類<span class="req">必須</span><span class="en">Rent, Buy or Sell</span></h2></div>
 <div class="field" data-field="type">
-<div class="toggle2" role="radiogroup" aria-label="賃貸か売買か">
+<div class="toggle3" role="radiogroup" aria-label="賃貸・購入・売却">
 <label><input type="radio" name="type" value="賃貸"><span class="box"><b>賃貸</b><span>Rent</span></span></label>
-<label><input type="radio" name="type" value="売買（購入）"><span class="box"><b>売買</b><span>Buy</span></span></label>
+<label><input type="radio" name="type" value="購入希望"><span class="box"><b>買いたい</b><span>Buy</span></span></label>
+<label><input type="radio" name="type" value="売却希望"><span class="box"><b>売りたい</b><span>Sell</span></span></label>
 </div>
 <p class="err-msg">選択してください / Please select one.</p>
 </div>
@@ -194,10 +195,10 @@ footer b{color:var(--ink)}
 </section>
 
 <!-- 3 エリア -->
-<section class="card">
-<div class="sec-head"><div class="sec-num">3</div><h2>希望エリア<span class="en">Preferred Area</span></h2></div>
+<section class="card" id="secArea">
+<div class="sec-head"><div class="sec-num">3</div><h2><span id="areaTitle">希望エリア</span><span class="en" id="areaTitleEn">Preferred Area</span></h2></div>
 <div class="field">
-<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望の区（複数選択可）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Ward(s) in Tokyo (you can select more than one)</span></span>
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px"><span id="wardLabel">希望の区（複数選択可）</span><span style="display:block;font-weight:500;font-size:13px;color:var(--muted)" id="wardLabelEn">Ward(s) in Tokyo (you can select more than one)</span></span>
 <p class="hint">対応エリアは東京23区です<br><span lang="en">We serve Tokyo's 23 special wards.</span></p>
 <div class="chips">
 <label><input type="checkbox" name="ward" value="港区"><span class="chip">港区<small>Minato</small></span></label>
@@ -246,8 +247,8 @@ footer b{color:var(--ink)}
 </section>
 
 <!-- 4 予算 -->
-<section class="card">
-<div class="sec-head"><div class="sec-num">4</div><h2>ご予算<span class="en">Budget</span></h2></div>
+<section class="card" id="secBudget">
+<div class="sec-head"><div class="sec-num">4</div><h2><span id="budgetTitle">ご予算</span><span class="en" id="budgetTitleEn">Budget</span></h2></div>
 <div class="field">
 <span class="flabel" style="font-weight:700;display:block;margin-bottom:8px"><span id="budgetLabel">月額家賃の上限</span><span style="display:block;font-weight:500;font-size:13px;color:var(--muted)" id="budgetLabelEn">Maximum monthly rent</span></span>
 <div class="chips" id="budgetRent">
@@ -276,8 +277,8 @@ footer b{color:var(--ink)}
 </section>
 
 <!-- 5 広さ -->
-<section class="card">
-<div class="sec-head"><div class="sec-num">5</div><h2>広さ<span class="en">Size</span></h2></div>
+<section class="card" id="secSize">
+<div class="sec-head"><div class="sec-num">5</div><h2><span id="sizeTitle">広さ</span><span class="en" id="sizeTitleEn">Size</span></h2></div>
 <div class="field">
 <div class="chips">
 <label><input type="radio" name="size" value="〜50㎡"><span class="chip">〜50㎡</span></label>
@@ -289,7 +290,7 @@ footer b{color:var(--ink)}
 </div>
 </div>
 <div class="field">
-<label class="flabel" for="f-sizeFree">希望の広さ（目安でOK）<span class="opt-tag">任意</span><span class="en">Ideal size, if you have one (optional)</span></label>
+<label class="flabel" for="f-sizeFree"><span id="sizeFreeLabel">希望の広さ（目安でOK）</span><span class="opt-tag">任意</span><span class="en" id="sizeFreeLabelEn">Ideal size, if you have one (optional)</span></label>
 <input type="text" id="f-sizeFree" name="sizeFree" inputmode="numeric" placeholder="e.g. around 120 sqm">
 </div>
 </section>
@@ -314,13 +315,58 @@ footer b{color:var(--ink)}
 <label><input type="radio" name="ptype" value="戸建て"><span class="chip">戸建て<small>House</small></span></label>
 <label><input type="radio" name="ptype" value="アパート"><span class="chip">アパート<small>Apartment</small></span></label>
 <label><input type="radio" name="ptype" value="タウンハウス"><span class="chip">タウンハウス<small>Townhouse</small></span></label>
+<label><input type="radio" name="ptype" value="土地"><span class="chip">土地<small>Land</small></span></label>
 <label><input type="radio" name="ptype" value="こだわらない"><span class="chip">こだわらない<small>No preference</small></span></label>
 </div>
 </div>
 </section>
 
+<!-- 6b 売却物件の詳細（売りたい場合のみ） -->
+<section class="card" id="secSellDetail" style="display:none">
+<div class="sec-head"><div class="sec-num">7</div><h2>売却物件の詳細<span class="opt-tag">任意</span><span class="en">About the Property You Want to Sell (optional)</span></h2></div>
+<div class="field">
+<label class="flabel" for="f-sellAddress">物件名・所在地<span class="opt-tag">任意</span><span class="en">Property name / location — city or ward is fine (optional)</span></label>
+<input type="text" id="f-sellAddress" name="sellAddress" autocomplete="off" placeholder="e.g. Park Habio Shibuya Cross, Shibuya-ku">
+</div>
+<div class="field">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">築年数<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Building age</span></span>
+<div class="chips">
+<label><input type="radio" name="sellAge" value="〜5年"><span class="chip">〜5年<small>≤ 5 yrs</small></span></label>
+<label><input type="radio" name="sellAge" value="5〜10年"><span class="chip">5〜10年</span></label>
+<label><input type="radio" name="sellAge" value="10〜20年"><span class="chip">10〜20年</span></label>
+<label><input type="radio" name="sellAge" value="20〜30年"><span class="chip">20〜30年</span></label>
+<label><input type="radio" name="sellAge" value="30年以上"><span class="chip">30年以上<small>30+ yrs</small></span></label>
+<label><input type="radio" name="sellAge" value="不明"><span class="chip">不明<small>Not sure</span></span></label>
+</div>
+</div>
+<div class="field">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">現在の利用状況<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Current use</span></span>
+<div class="chips">
+<label><input type="radio" name="sellUse" value="居住中"><span class="chip">居住中<small>Owner-occupied</small></span></label>
+<label><input type="radio" name="sellUse" value="空室"><span class="chip">空室<small>Vacant</small></span></label>
+<label><input type="radio" name="sellUse" value="賃貸中"><span class="chip">賃貸中<small>Tenanted</small></span></label>
+<label><input type="radio" name="sellUse" value="その他"><span class="chip">その他<small>Other</small></span></label>
+</div>
+</div>
+<div class="field">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">駐車場<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Parking</span></span>
+<div class="chips">
+<label><input type="radio" name="sellParking" value="あり"><span class="chip">あり<small>Yes</small></span></label>
+<label><input type="radio" name="sellParking" value="なし"><span class="chip">なし<small>No</small></span></label>
+</div>
+</div>
+<div class="field">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">住宅ローン残債<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Outstanding mortgage</span></span>
+<div class="chips">
+<label><input type="radio" name="sellLoan" value="なし"><span class="chip">なし<small>None</small></span></label>
+<label><input type="radio" name="sellLoan" value="あり"><span class="chip">あり<small>Yes</small></span></label>
+<label><input type="radio" name="sellLoan" value="不明"><span class="chip">不明<small>Not sure</small></span></label>
+</div>
+</div>
+</section>
+
 <!-- 7 駐車場 -->
-<section class="card">
+<section class="card" id="secParking">
 <div class="sec-head"><div class="sec-num">7</div><h2>駐車場<span class="en">Parking</span></h2></div>
 <div class="field">
 <div class="chips">
@@ -359,8 +405,8 @@ footer b{color:var(--ink)}
 </section>
 
 <!-- 8 時期 -->
-<section class="card">
-<div class="sec-head"><div class="sec-num">8</div><h2>入居・購入希望時期<span class="en">When Do You Want to Move In / Buy?</span></h2></div>
+<section class="card" id="secTiming">
+<div class="sec-head"><div class="sec-num">8</div><h2><span id="timingTitle">入居・購入希望時期</span><span class="en" id="timingTitleEn">When Do You Want to Move In / Buy?</span></h2></div>
 <div class="field">
 <div class="chips">
 <label><input type="radio" name="timing" value="できるだけ早く"><span class="chip">できるだけ早く<small>ASAP</small></span></label>
@@ -373,7 +419,7 @@ footer b{color:var(--ink)}
 </section>
 
 <!-- 9 家族・ペット・家具 -->
-<section class="card">
+<section class="card" id="secHousehold">
 <div class="sec-head"><div class="sec-num">9</div><h2>同居人数・ペット・家具<span class="en">Household, Pets &amp; Furniture</span></h2></div>
 <div class="field">
 <span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">同居人数<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Number of people</span></span>
@@ -484,11 +530,37 @@ var form=document.getElementById('prefForm');
 /* ---------- conditional UI ---------- */
 function syncType(){
 var t=form.querySelector('input[name="type"]:checked');
-var isBuy=t&&t.value.indexOf('売買')===0;
-document.getElementById('budgetRent').style.display=isBuy?'none':'flex';
-document.getElementById('budgetBuy').style.display=isBuy?'flex':'none';
-document.getElementById('budgetLabel').textContent=isBuy?'購入予算':'月額家賃の上限';
-document.getElementById('budgetLabelEn').textContent=isBuy?'Purchase budget':'Maximum monthly rent';
+var type=t?t.value:'';
+var isBuy=type==='購入希望';
+var isSell=type==='売却希望';
+document.getElementById('budgetRent').style.display=(!isBuy&&!isSell)?'flex':'none';
+document.getElementById('budgetBuy').style.display=(isBuy||isSell)?'flex':'none';
+document.getElementById('budgetLabel').textContent=isSell?'希望売却価格':(isBuy?'購入予算':'月額家賃の上限');
+document.getElementById('budgetLabelEn').textContent=isSell?'Asking price':(isBuy?'Purchase budget':'Maximum monthly rent');
+document.getElementById('budgetTitle').textContent=isSell?'希望価格':'ご予算';
+document.getElementById('budgetTitleEn').textContent=isSell?'Asking Price':'Budget';
+document.getElementById('areaTitle').textContent=isSell?'物件の所在地エリア':'希望エリア';
+document.getElementById('areaTitleEn').textContent=isSell?'Property Location':'Preferred Area';
+document.getElementById('wardLabel').textContent=isSell?'物件のある区（複数選択可）':'希望の区（複数選択可）';
+document.getElementById('wardLabelEn').textContent=isSell?'Ward(s) where the property is located':'Ward(s) in Tokyo (you can select more than one)';
+document.getElementById('sizeTitle').textContent=isSell?'物件の広さ':'広さ';
+document.getElementById('sizeTitleEn').textContent=isSell?'Property Size':'Size';
+document.getElementById('sizeFreeLabel').textContent=isSell?'実際の広さ（目安でOK）':'希望の広さ（目安でOK）';
+document.getElementById('sizeFreeLabelEn').textContent=isSell?'Actual size, if you know it (optional)':'Ideal size, if you have one (optional)';
+document.getElementById('timingTitle').textContent=isSell?'売却希望時期':'入居・購入希望時期';
+document.getElementById('timingTitleEn').textContent=isSell?'When Do You Want to Sell?':'When Do You Want to Move In / Buy?';
+document.getElementById('secSellDetail').style.display=isSell?'':'none';
+document.getElementById('secParking').style.display=isSell?'none':'';
+document.getElementById('secHousehold').style.display=isSell?'none':'';
+renumber();
+}
+function renumber(){
+var n=0;
+form.querySelectorAll('section.card').forEach(function(sec){
+if(sec.style.display==='none')return;
+var num=sec.querySelector('.sec-num');
+if(num){n++;num.textContent=n;}
+});
 }
 function syncParking(){
 var p=form.querySelector('input[name="parking"]:checked');
@@ -537,6 +609,7 @@ if(!raw)return;
 var d; try{d=JSON.parse(raw);}catch(e){return;}
 Object.keys(d).forEach(function(name){
 var v=d[name];
+if(name==='type'&&v==='売買（購入）')v='購入希望';
 form.querySelectorAll('[name="'+name+'"]').forEach(function(el){
 if(el.type==='radio'){el.checked=(el.value===v);}
 else if(el.type==='checkbox'){
@@ -566,8 +639,9 @@ function txt(name){var el=form.querySelector('[name="'+name+'"]');return el?el.v
 function dash(s){return s?s:'—（未記入）';}
 
 function buildSummary(){
-var isBuy=val('type').indexOf('売買')===0;
-var budget=isBuy?val('budgetBuy'):val('budgetRent');
+var isBuy=val('type')==='購入希望';
+var isSell=val('type')==='売却希望';
+var budget=(isBuy||isSell)?val('budgetBuy'):val('budgetRent');
 var lines=[];
 lines.push('不動産希望条件');
 lines.push('──────────────────');
@@ -584,16 +658,23 @@ var wardList=vals('ward').filter(function(w){return w!=='その他';});
 var otherSel=vals('ward').indexOf('その他')>-1;
 var areaStr=wardList.join('、');
 if(otherSel){areaStr+=(areaStr?'、':'')+'その他'+(txt('areaOther')?'：'+txt('areaOther'):'');}
-lines.push('■ 希望エリア：'+dash(areaStr));
+lines.push('■ '+(isSell?'物件所在地エリア':'希望エリア')+'：'+dash(areaStr));
 lines.push('■ 最寄り駅・沿線：'+dash(txt('station')));
 lines.push('■ 駅徒歩：'+dash(val('walk')));
 lines.push('');
-lines.push('■ 予算（'+(isBuy?'購入予算':'月額家賃')+'）：'+dash(budget));
+lines.push('■ 予算（'+(isSell?'希望売却価格':(isBuy?'購入予算':'月額家賃'))+'）：'+dash(budget));
 if(txt('budgetFree'))lines.push('　具体的な金額：'+txt('budgetFree'));
 lines.push('■ 広さ：'+dash(val('size'))+(txt('sizeFree')?'（目安：'+txt('sizeFree')+'）':''));
 lines.push('■ 間取り：'+dash(vals('layout').join('、')));
 lines.push('■ 物件タイプ：'+dash(val('ptype')));
 lines.push('');
+if(isSell){
+lines.push('■ 駐車場：'+dash(val('sellParking')));
+if(txt('sellAddress'))lines.push('■ 物件名・所在地：'+txt('sellAddress'));
+if(val('sellAge'))lines.push('■ 築年数：'+val('sellAge'));
+if(val('sellUse'))lines.push('■ 現在の利用状況：'+val('sellUse'));
+if(val('sellLoan'))lines.push('■ 住宅ローン残債：'+val('sellLoan'));
+}else{
 lines.push('■ 駐車場：'+dash(val('parking')));
 if(val('parking')==='必要'){
 lines.push('　車両の大きさ：'+dash(vals('vsize').join('、')));
@@ -604,12 +685,15 @@ if(txt('vhei'))dims.push('車高 '+txt('vhei')+'mm');
 if(dims.length)lines.push('　車両サイズ：'+dims.join(' / '));
 lines.push('　台数：'+dash(val('vcount')));
 }
-lines.push('■ 入居・購入希望時期：'+dash(val('timing')));
+}
+lines.push('■ '+(isSell?'売却希望時期':'入居・購入希望時期')+'：'+dash(val('timing')));
+if(!isSell){
 lines.push('');
 lines.push('■ 同居人数：'+dash(val('people')));
 if(txt('family'))lines.push('■ 家族構成：'+txt('family'));
 lines.push('■ ペット：'+dash(vals('pet').join('、')));
 lines.push('■ 家具付き希望：'+dash(val('furniture')));
+}
 lines.push('');
 lines.push('■ その他の希望・こだわり：');
 lines.push(txt('notes')?txt('notes'):'—（未記入）');
@@ -622,7 +706,8 @@ return lines.join('\n');
    Used as the pre-filled message text of the LINE send button, so the
    customer's answers land inside their LINE chat with FLUENT. */
 function buildLineSummary(){
-var isBuy=val('type').indexOf('売買')===0;
+var isBuy=val('type')==='購入希望';
+var isSell=val('type')==='売却希望';
 var L=[];
 L.push('【不動産希望条件】');
 function add(label,v){if(v)L.push(label+'：'+v);}
@@ -636,15 +721,21 @@ add('紹介者',txt('referrer'));
 var wardList=vals('ward').filter(function(w){return w!=='その他';});
 var areaStr=wardList.join('、');
 if(vals('ward').indexOf('その他')>-1){areaStr+=(areaStr?'、':'')+'その他'+(txt('areaOther')?'：'+txt('areaOther'):'');}
-add('エリア',areaStr);
+add(isSell?'物件エリア':'エリア',areaStr);
 add('最寄り駅・沿線',txt('station'));
 add('駅徒歩',val('walk'));
-add(isBuy?'購入予算':'家賃上限',isBuy?val('budgetBuy'):val('budgetRent'));
+add(isSell?'希望売却価格':(isBuy?'購入予算':'家賃上限'),(isBuy||isSell)?val('budgetBuy'):val('budgetRent'));
 add('金額メモ',txt('budgetFree'));
 add('広さ',val('size')+(txt('sizeFree')?'（'+txt('sizeFree')+'）':''));
 add('間取り',vals('layout').join('、'));
 add('タイプ',val('ptype'));
-if(val('parking')==='必要'){
+if(isSell){
+add('駐車場',val('sellParking'));
+add('物件名・所在地',txt('sellAddress'));
+add('築年数',val('sellAge'));
+add('利用状況',val('sellUse'));
+add('ローン残債',val('sellLoan'));
+}else if(val('parking')==='必要'){
 var p='必要';
 var vs=vals('vsize').join('、');if(vs)p+='／車両：'+vs;
 var dims=[];
@@ -656,10 +747,12 @@ if(val('vcount'))p+='／'+val('vcount');
 add('駐車場',p);
 }else{add('駐車場',val('parking'));}
 add('時期',val('timing'));
+if(!isSell){
 add('同居人数',val('people'));
 add('家族構成',txt('family'));
 add('ペット',vals('pet').join('、'));
 add('家具付き',val('furniture'));
+}
 add('その他',txt('notes'));
 return L.join('\n');
 }
@@ -706,7 +799,7 @@ body:JSON.stringify({
 name:txt('name'),
 email:txt('email'),
 message:summary,
-_subject:'【FLUENT】不動産希望条件 / Property Preferences',
+_subject:'【FLUENT】不動産希望条件（'+val('type')+'） / Property Preferences',
 _template:'table',
 _captcha:'false'
 }),
