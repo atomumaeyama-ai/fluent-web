@@ -503,6 +503,10 @@ footer b{color:var(--ink)}
 <label class="flabel" for="f-monthly">希望月額支払額<span class="en">Preferred monthly payment</span></label>
 <div class="unit-wrap"><input type="number" id="f-monthly" name="monthly" inputmode="decimal" min="0" step="any" placeholder="e.g. 25 (= ¥250,000 / month)"><span class="unit">万円</span></div>
 </div>
+<div class="field" data-field="bonus">
+<label class="flabel" for="f-bonus">ボーナス払い（1回あたり・年2回）<span class="en">Bonus payment (per payment, twice a year, optional)</span></label>
+<p class="hint">ボーナス払いを希望する場合のみご入力ください。なければ空欄で構いません。<br><span lang="en">Only if you would like bonus payments. Leave blank if not.</span></p><div class="unit-wrap"><input type="number" id="f-bonus" name="bonus" inputmode="decimal" min="0" step="any" placeholder="e.g. 50 (= ¥500,000 each time)"><span class="unit">万円</span></div>
+</div>
 <div class="field" data-field="monthlyIncludes">
 <span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">希望月額に管理費・修繕積立金は含みますか<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Does that monthly amount include management / repair reserve fees?</span></span>
 <div class="chips">
@@ -524,12 +528,23 @@ footer b{color:var(--ink)}
 </div>
 <p class="err-msg">選択してください / Please select one.</p>
 </div>
+<div class="field" data-field="rate">
+<span class="flabel" style="font-weight:700;display:block;margin-bottom:8px">想定金利（購入可能額の計算用）<span style="display:block;font-weight:500;font-size:13px;color:var(--muted)">Assumed interest rate (for the estimate)</span></span>
+<p class="hint">実際の金利は金融機関・審査条件により異なります。分からない場合は標準の2.0％のままで構いません。<br><span lang="en">Actual rates vary by lender and screening. If unsure, leave the standard 2.0% selected.</span></p><div class="chips">
+<label><input type="radio" name="rate" value="1.5％"><span class="chip">1.5％<small>Variable-rate guide</small></span></label>
+<label><input type="radio" name="rate" value="2.0％"><span class="chip">2.0％（標準）<small>Standard</small></span></label>
+<label><input type="radio" name="rate" value="3.5％"><span class="chip">3.5％<small>Fixed-rate guide</small></span></label>
+</div>
+<p class="err-msg">選択してください / Please select one.</p>
+</div>
 <div class="calc-box" id="calcBox" style="display:none" aria-live="polite">
 <b>入力内容からの目安 / A rough guide from your answers</b>
-<div class="calc-row"><span>借入希望額（希望価格－頭金）<br><span lang="en" style="color:var(--muted);font-size:13px">Loan amount (price − down payment)</span></span><span class="v" id="calcLoan">—</span></div>
-<div class="calc-row"><span>概算月額返済額<br><span lang="en" style="color:var(--muted);font-size:13px">Estimated monthly repayment</span></span><span class="v" id="calcMonthly">—</span></div>
+<div class="calc-row" id="calcPurchaseRow" style="display:none"><span><b>購入可能額の目安</b>（頭金＋借入可能額）<br><span lang="en" style="color:var(--muted);font-size:13px">Estimated affordable purchase price (down payment + loan)</span></span><span class="v" id="calcPurchase">—</span></div>
+<div class="calc-row" id="calcAffordableRow" style="display:none"><span>借入可能額の目安（月額・ボーナス払いから逆算）<br><span lang="en" style="color:var(--muted);font-size:13px">Estimated loan amount from your monthly / bonus payments</span></span><span class="v" id="calcAffordable">—</span></div>
+<div class="calc-row" id="calcLoanRow" style="display:none"><span>借入希望額（希望価格－頭金）<br><span lang="en" style="color:var(--muted);font-size:13px">Loan amount (price − down payment)</span></span><span class="v" id="calcLoan">—</span></div>
+<div class="calc-row" id="calcMonthlyRow" style="display:none"><span>概算月額返済額<br><span lang="en" style="color:var(--muted);font-size:13px">Estimated monthly repayment</span></span><span class="v" id="calcMonthly">—</span></div>
 <div class="calc-row" id="calcDiffRow" style="display:none"><span>希望月額との差<br><span lang="en" style="color:var(--muted);font-size:13px">Difference from your preferred monthly payment</span></span><span class="v" id="calcDiff">—</span></div>
-<p class="calc-note">金利年1.0％・元利均等返済で計算した概算です（管理費・修繕積立金・固定資産税などは含みません）。実際の金利・借入可否は金融機関の審査によります。<br><span lang="en">Estimated at 1.0% annual interest, equal monthly payments, excluding management fees and taxes. Actual rates and approval depend on the lender’s screening.</span></p>
+<p class="calc-note">選択した想定金利・元利均等返済で計算した概算です（管理費・修繕積立金・固定資産税などは含みません）。購入可能額は物件価格の目安です。登記・仲介手数料などの諸費用（目安として価格の7〜10％）は別途必要です。実際の金利・借入可否は金融機関の審査によります。<br><span lang="en">Estimated at the selected interest rate, equal monthly payments, excluding management fees and taxes. The affordable price is a guide for the property price; purchase costs (roughly 7–10% of the price) are extra. Actual rates and approval depend on the lender’s screening.</span></p>
 </div>
 <div class="field" data-field="income">
 <label class="flabel" for="f-income">昨年度年収<span class="en">Last year’s annual income</span></label>
@@ -673,13 +688,19 @@ if(t==='20年')return 20; if(t==='25年')return 25; if(t==='30年')return 30;
 return 35;
 }
 function loanCalc(){
-var price=num('priceMax'), down=num('downPayment');
-if(price===null)return null;
-var loan=price-(down||0);
-if(loan<0)loan=0;
-var years=termYears(), r=0.01/12, n=years*12;
-var monthlyMan=loan>0? loan*r/(1-Math.pow(1+r,-n)): 0;
-return {loan:loan, monthlyMan:monthlyMan, years:years};
+var years=termYears();
+var rate=parseFloat(val('rate'))/100;
+if(isNaN(rate)||rate<=0)rate=0.02;
+var rm=rate/12, rs=rate/2;
+var aM=(1-Math.pow(1+rm,-years*12))/rm;
+var aS=(1-Math.pow(1+rs,-years*2))/rs;
+var price=num('priceMax'), down=num('downPayment')||0;
+var want=num('monthly'), bonus=num('bonus')||0;
+var affordableLoan=(want!==null)?(want*aM+bonus*aS):null;
+var purchasePossible=(affordableLoan!==null)?(affordableLoan+down):null;
+var loan=(price!==null)?Math.max(price-down,0):null;
+var monthlyMan=(loan!==null)?Math.max((loan-bonus*aS)/aM,0):null;
+return {loan:loan, monthlyMan:monthlyMan, years:years, affordableLoan:affordableLoan, purchasePossible:purchasePossible, bonus:bonus, rate:rate};
 }
 
 /* ---------- conditional UI ---------- */
@@ -703,17 +724,24 @@ syncCalc();
 function syncCalc(){
 var box=document.getElementById('calcBox');
 var c=loanCalc();
-if(!c||val('payment')!=='住宅ローン希望'){box.style.display='none';return;}
+var show=(val('payment')==='住宅ローン希望')&&(c.purchasePossible!==null||c.loan!==null);
+if(!show){box.style.display='none';return;}
 box.style.display='block';
-document.getElementById('calcLoan').textContent=fmtMan(c.loan);
-document.getElementById('calcMonthly').textContent='約'+fmtMan1(c.monthlyMan)+'／月（'+c.years+'年返済）';
-var want=num('monthly'), row=document.getElementById('calcDiffRow');
-if(want!==null){
-row.style.display='flex';
+function row(id,on){document.getElementById(id).style.display=on?'flex':'none';}
+row('calcPurchaseRow',c.purchasePossible!==null);
+row('calcAffordableRow',c.affordableLoan!==null);
+row('calcLoanRow',c.loan!==null);
+row('calcMonthlyRow',c.monthlyMan!==null);
+if(c.purchasePossible!==null)document.getElementById('calcPurchase').textContent='約'+fmtMan(c.purchasePossible);
+if(c.affordableLoan!==null)document.getElementById('calcAffordable').textContent='約'+fmtMan(c.affordableLoan)+'（'+c.years+'年返済）';
+if(c.loan!==null)document.getElementById('calcLoan').textContent=fmtMan(c.loan);
+if(c.monthlyMan!==null)document.getElementById('calcMonthly').textContent='約'+fmtMan1(c.monthlyMan)+'／月'+(c.bonus?'＋ボーナス'+fmtMan(c.bonus)+'×年2回':'')+'（'+c.years+'年返済）';
+var want=num('monthly'), drow=document.getElementById('calcDiffRow');
+if(want!==null&&c.monthlyMan!==null){
+drow.style.display='flex';
 var diff=c.monthlyMan-want;
-var sign=diff>0?'概算が約'+fmtMan(diff)+'上回ります':(diff<0?'希望月額の範囲内です（約'+fmtMan(-diff)+'の余裕）':'ほぼ一致します');
-document.getElementById('calcDiff').textContent=sign;
-}else{row.style.display='none';}
+document.getElementById('calcDiff').textContent=diff>0.05?'概算が約'+fmtMan(diff)+'上回ります':(diff<-0.05?'希望月額の範囲内です（約'+fmtMan(-diff)+'の余裕）':'ほぼ一致します');
+}else{drow.style.display='none';}
 }
 function syncPets(changed){
 var none=form.querySelector('input[name="pet"][value="なし"]');
@@ -761,7 +789,9 @@ else{el.checked=Array.isArray(v)&&v.indexOf(el.value)>-1;}
 });
 });
 }
-restore(); syncAll();
+restore();
+if(!val('rate')){var dr=form.querySelector('input[name="rate"][value="2.0％"]');if(dr)dr.checked=true;}
+syncAll();
 form.addEventListener('input',function(){syncCalc();save();});
 form.addEventListener('change',function(e){
 if(e.target.name==='pet')syncPets(e.target);
@@ -821,13 +851,18 @@ L.push('■ 希望価格（上限）：'+(num('priceMax')!==null?fmtMan(num('pri
 L.push('■ 予定頭金：'+(num('downPayment')!==null?fmtMan(num('downPayment')):'—（未記入）'));
 if(val('payment')==='住宅ローン希望'){
 var c=loanCalc();
-if(c){
+if(c&&c.loan!==null){
 L.push('■ 借入希望額（価格－頭金）：'+fmtMan(c.loan));
-L.push('■ 概算月額返済額：約'+fmtMan1(c.monthlyMan)+'／月（金利年1.0％・'+c.years+'年・元利均等の概算）');
+L.push('■ 概算月額返済額：約'+fmtMan1(c.monthlyMan)+'／月（金利年'+(c.rate*100).toFixed(1)+'％・'+c.years+'年・元利均等の概算）');
 }
 L.push('■ 希望月額支払額：'+(num('monthly')!==null?fmtMan(num('monthly'))+'／月':'—（未記入）'));
+L.push('■ ボーナス払い：'+(num('bonus')!==null?fmtMan(num('bonus'))+'／回（年2回）':'—（なし・未記入）'));
+var c2=loanCalc();
+if(c2.affordableLoan!==null)L.push('■ 借入可能額の目安：約'+fmtMan(c2.affordableLoan)+'（月額・ボーナス払いから逆算、金利年'+(c2.rate*100).toFixed(1)+'％・'+c2.years+'年）');
+if(c2.purchasePossible!==null)L.push('■ 購入可能額の目安：約'+fmtMan(c2.purchasePossible)+'（頭金＋借入可能額、諸費用別途）');
 L.push('■ 希望月額に管理費等を含むか：'+dash(val('monthlyIncludes')));
 L.push('■ 希望返済期間：'+dash(val('term')));
+L.push('■ 想定金利：'+dash(val('rate')));
 L.push('■ 昨年度年収：'+(num('income')!==null?fmtMan(num('income')):'—（未記入）'));
 L.push('■ 勤続年数：'+(txt('tenure')?txt('tenure')+'年':'—（未記入）'));
 L.push('■ 雇用形態：'+dash(val('employment')));
@@ -861,6 +896,9 @@ if(val('ptype')!=='戸建')add('希望階数',val('floor'));
 if(num('priceMax')!==null)add('希望価格（上限）',fmtMan(num('priceMax')));
 if(num('downPayment')!==null)add('予定頭金',fmtMan(num('downPayment')));
 if(val('payment')==='住宅ローン希望'&&num('monthly')!==null)add('希望月額',fmtMan(num('monthly'))+'／月');
+if(val('payment')==='住宅ローン希望'&&num('bonus')!==null)add('ボーナス払い',fmtMan(num('bonus'))+'／回（年2回）');
+var lc=loanCalc();
+if(val('payment')==='住宅ローン希望'&&lc.purchasePossible!==null)add('購入可能額の目安','約'+fmtMan(lc.purchasePossible));
 add('その他',txt('notes'));
 L.push('※年収等の詳細はフォーム送信内容をご確認ください');
 return L.join('\n');
