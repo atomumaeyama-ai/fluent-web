@@ -13,3 +13,5 @@ All photos below are used under the Unsplash License or Pexels License
 - img28.jpg (modern residence) — Alex Zhao, Unsplash: https://unsplash.com/photos/s5dBQmg_9Tk
 
 Images were cropped and colour-graded (slightly warmer, saturation reduced) for a unified tone.
+- img29.jpg (GREEN, greenery and residence) — Vivian Mora, Unsplash: https://unsplash.com/photos/JgBRwmjsblA
+- img18.jpg (URBAN, Tokyo Skytree dusk skyline) — Ramses Cabello, Unsplash: https://unsplash.com/photos/aIb4wWC03cI
