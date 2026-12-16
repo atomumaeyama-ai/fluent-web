@@ -1,6 +1,6 @@
 /* FLUENT 紹介ページ（/ja/）・英語LP（/lp/） 2026-11-23。公式サイトと同じ色・文字・余白（Quiet Luxury）。点滅や大きな動きは使わない */
 :root{
-  --paper:#EAE5DB;--paper-2:#F1ECE3;--paper-3:#E1DBCF;
+  --paper:#FFFFFF;--paper-2:#F3EEE6;--paper-3:#EAE5DB;
   --ink:#211E19;--ink-soft:#5A544B;--ink-faint:#8C8578;
   --line:rgba(33,30,25,.14);--line-soft:rgba(33,30,25,.08);
   --accent:#5B4A38;--accent-deep:#463829;--shadow:rgba(33,30,25,.10);
