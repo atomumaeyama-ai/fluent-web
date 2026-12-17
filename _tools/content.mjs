@@ -288,7 +288,7 @@ export const PAGES = {
 };
 
 // AI Concierge の入口。公開を承認するまでは open:false（ボタンは「まもなく公開」の案内になる）
-export const CONCIERGE = { url: 'https://concierge.fluent.co.jp/', open: false };
+export const CONCIERGE = { url: 'https://concierge.fluent.co.jp/', open: true };
 
 // 日本語（確認用）の見出し：言葉の途中で改行しないよう、まとまりごとに区切る（.nw は折り返さない）
 export const JA_PHRASED = {
