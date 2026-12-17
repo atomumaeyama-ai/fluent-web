@@ -183,7 +183,7 @@ export const KO_T = {
  "foot.img": "이미지는 예시용입니다.",
  "foot.s5": "전문가 네트워크",
  "foot.privacy": "개인정보 처리방침",
- "foot.addr": "153-0042 일본 도쿄도 메구로구 아오바다이 3-1-1-902"
+ "foot.addr": "153-0042 일본 도쿄도 메구로구 아오바다이 3-1-1"
 };
 
 export const KO_SVC_DETAIL = {

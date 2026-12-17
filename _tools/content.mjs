@@ -158,7 +158,7 @@ export const TEXT = {
   'foot.tagline': L('Your trusted partner for life in Japan.', '日本での暮らしの、信頼できるパートナー。', '您在日本生活的可信赖伙伴。', '您在日本生活的可信賴夥伴。'),
   'foot.parent': L('FLUENT is a service brand of EIGHTY ONE Inc. (株式会社EIGHTY ONE).', 'FLUENTは株式会社EIGHTY ONEのサービスブランドです。', 'FLUENT 是株式会社EIGHTY ONE（EIGHTY ONE Inc.）旗下的服务品牌。', 'FLUENT 是株式會社EIGHTY ONE（EIGHTY ONE Inc.）旗下的服務品牌。'),
   // 株式会社EIGHTY ONE の所在地（2026-11-17 本人確認）
-  'foot.addr': L('902, 3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan', '〒153-0042 東京都目黒区青葉台3-1-1-902', '〒153-0042 东京都目黑区青叶台3-1-1-902', '〒153-0042 東京都目黑區青葉台3-1-1-902'),
+  'foot.addr': L('3-1-1 Aobadai, Meguro-ku, Tokyo 153-0042, Japan', '〒153-0042 東京都目黒区青葉台3-1-1', '〒153-0042 东京都目黑区青叶台3-1-1', '〒153-0042 東京都目黑區青葉台3-1-1'),
   'foot.broker': L('FLUENT does not act as a real estate broker. Real estate transactions are handled by licensed partner companies.',
     'FLUENT（株式会社EIGHTY ONE）は不動産の仲介は行いません。不動産の取引は、宅地建物取引業の免許を持つ提携会社が行います。',
     'FLUENT（株式会社EIGHTY ONE）不从事不动产中介。不动产交易由持有执照的合作公司负责。',

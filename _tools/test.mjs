@@ -14,7 +14,7 @@ function serve(root) { const srv = http.createServer((q, s) => { let p = decodeU
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end('404'); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
   return new Promise(r => srv.listen(0, '127.0.0.1', () => r({ srv, base: 'http://127.0.0.1:' + srv.address().port }))); }
 const PAGES = [['en', '/', 'en', 'en'], ['zh-cn', '/zh-cn/', 'zh-Hans', 'hans'], ['zh-tw', '/zh-tw/', 'zh-Hant', 'hant'], ['ja', '/ja/', 'ja', 'ja'], ['ko', '/ko/', 'ko', 'en']];
-const FORBID = [[/99657/, '免許番号'], [/宅地建物取引業免許|宅建業免許/, '免許の表示'], [/division of Abax|Abax|アバックス|阿巴克斯/i, 'アバックス'], [/Atomu|前山亜杜武|亜杜武/, '個人名（あとむ）'],
+const FORBID = [[/99657/, '免許番号'], [/902/, '部屋番号'], [/宅地建物取引業免許|宅建業免許/, '免許の表示'], [/division of Abax|Abax|アバックス|阿巴克斯/i, 'アバックス'], [/Atomu|前山亜杜武|亜杜武/, '個人名（あとむ）'],
   [/¥\s?\d|\d[\d,]*\s?(円|yen|JPY|USD|日元|日圓)|\$\s?\d/i, '料金'], [/guarantor included|off-market|privately marketed|guarantee[ds]?\b|保证|保證|必ず|確実に/i, '保証する表現'], [/Wealth|Investment advisory|资产增值|資產增值/i, '資産運用の案内']];
 const KANA = /[ぁ-ゖァ-ヺ]/;
 // 2026-11-26 表示の件数のスクリプト（3つ・決まった形）だけを許す

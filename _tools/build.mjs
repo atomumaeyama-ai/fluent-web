@@ -53,7 +53,7 @@ function headFor(p) {
     { '@type': 'Organization', '@id': SITE + '#organization', name: 'FLUENT', url: SITE, logo: SITE + 'assets/img/img01.png', email: 'hello@fluent.co.jp',
       description: PAGES.en.desc, areaServed: { '@type': 'City', name: 'Tokyo' }, knowsLanguage: ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko'],
       parentOrganization: { '@type': 'Organization', name: 'EIGHTY ONE Inc.', alternateName: '株式会社EIGHTY ONE',
-        address: { '@type': 'PostalAddress', streetAddress: '3-1-1 Aobadai, 902', addressLocality: 'Meguro-ku', addressRegion: 'Tokyo', postalCode: '153-0042', addressCountry: 'JP' } } },
+        address: { '@type': 'PostalAddress', streetAddress: '3-1-1 Aobadai', addressLocality: 'Meguro-ku', addressRegion: 'Tokyo', postalCode: '153-0042', addressCountry: 'JP' } } },
     { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'FLUENT', inLanguage: p.htmlLang, publisher: { '@id': SITE + '#organization' } },
     { '@type': 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: p.htmlLang, isPartOf: { '@id': SITE + '#website' } } ] };
   const alt = Object.values(PAGES).map(x => `<link rel="alternate" hreflang="${x.htmlLang}" href="${SITE + x.dir}">`).join('\n');
